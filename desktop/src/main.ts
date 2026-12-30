@@ -648,6 +648,9 @@ const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(
 const zipFilter = [{ name: 'ZIP file', extensions: ['zip'] }]
 const serverError = async (answer: Response, fallback: string) => new Error((await answer.json().catch(() => null) as { error?: string } | null)?.error ?? fallback)
 
+/** Shows on the program's button in the taskbar that it works. Not on a Mac: there the call never comes back on some computers with Intel (macOS 26, Electron 45). */
+const busyMark = (on: boolean) => { if (process.platform !== 'darwin') window?.setProgressBar(on ? 2 : -1) }
+
 async function backUp() {
   if (state !== 'open') return
   const { filePath } = await dialog.showSaveDialog({ title: 'Back up', defaultPath: path.join(app.getPath('documents'), `${product.name}-backup-${today()}.zip`), filters: zipFilter })
@@ -672,14 +675,14 @@ async function backUp() {
         state = 'open'
       }
     } else {
-      window?.setProgressBar(2)
+      busyMark(true)
       const told = setTimeout(() => new Notification({ title: product.title, body: 'The backup is being made. You can go on working.', icon: program.logo }).show(), 3000)
       try {
         if (postgres.gone()) throw new Error(`The database has stopped. Start ${product.title} again, then make the backup.`)
         await backupCommand('backup', filePath, { program, server: places.server, databaseUrl, logs: places.logs })
       } finally {
         clearTimeout(told)
-        window?.setProgressBar(-1)
+        busyMark(false)
         state = 'open'
       }
     }

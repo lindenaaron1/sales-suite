@@ -142,6 +142,9 @@ export class World {
   /** What a page asked, by method and the end of its path. */
   sent(method: string, path: string): Asked[] { return this.asked.filter((a) => a.method === method && a.path === path); }
   signOut(): void { this.step = 'sign-in'; }
+  /** Signed out in the moment of the page's next request of this method, so that no question the page asks by itself is before it. */
+  signOutAt(method: string): void { this.endsAt = method; }
+  private endsAt: string | null = null;
   /** The person as somebody without the rights of an admin. */
   as(permissions: readonly string[], apps: readonly string[] | null = null): void {
     this.permissions = permissions;
@@ -163,6 +166,7 @@ export class World {
       return send(this.door(method, path, body));
     }
     if (url.pathname !== '/api/this-computer' && !url.pathname.startsWith('/api/crm/')) return route.fallback();
+    if (method === this.endsAt) { this.endsAt = null; this.signOut(); }
     if (this.step !== 'in') return send(refuse(401, 'Sign in first.'));
     if (url.pathname === '/api/this-computer') return send({ body: { ai: this.here, joined: true, mainName: 'FRONT-DESK' } satisfies ThisComputerView });
     const path = url.pathname.slice('/api/crm'.length);

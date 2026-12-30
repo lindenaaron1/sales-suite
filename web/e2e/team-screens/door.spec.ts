@@ -240,7 +240,7 @@ test('signed out in the middle of a form: the sign-in comes over it, and what wa
   await page.locator('.dl-highlights').getByRole('button', { name: 'Edit', exact: true }).click();
   const window = page.locator('.slds-modal').filter({ has: page.getByRole('button', { name: 'Save', exact: true }) });
   await window.getByRole('textbox', { name: 'Title', exact: true }).fill('Typed before the sign-in');
-  world.signOut();
+  world.signOutAt('PATCH');
   await window.getByRole('button', { name: 'Save', exact: true }).click();
   const over = page.getByRole('dialog', { name: 'Sign in' });
   await expect(over).toBeVisible();
@@ -288,7 +288,7 @@ test('text that is not sent yet stays behind the sign-in too, and comes back wit
 
 test('somebody else signs in over a page: nothing of the person before stays', async ({ page, world, errors }) => {
   await open(page, '/sales/o/Lead/list');
-  world.signOut();
+  world.signOutAt('POST');
   await page.getByRole('button', { name: 'Refresh' }).click();
   await signIn(page, 'ben@example.com');
   // From here on the program answers for Ben.

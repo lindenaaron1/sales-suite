@@ -1,0 +1,38 @@
+[
+ {
+  "kind": "field",
+  "name": "UserDefinedLabelAssignment.LabelId",
+  "label": "Label",
+  "body": {
+   "fullName": "LabelId",
+   "label": "Label",
+   "custom": false,
+   "type": "Lookup",
+   "referenceTo": "UserDefinedLabel",
+   "required": true,
+   "deleteConstraint": "Cascade"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "UserDefinedLabelAssignment.RecordId",
+  "label": "Record",
+  "body": {
+   "fullName": "RecordId",
+   "label": "Record",
+   "custom": false,
+   "type": "Lookup",
+   "referenceTo": [
+    "Lead",
+    "Contact",
+    "Opportunity",
+    "Account",
+    "Campaign",
+    "Task",
+    "Event"
+   ],
+   "required": true,
+   "deleteConstraint": "Cascade"
+  }
+ }
+]

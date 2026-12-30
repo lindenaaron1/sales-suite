@@ -1,0 +1,10 @@
+{
+ "kind": "tab",
+ "name": "standard-home",
+ "label": "Home",
+ "body": {
+  "label": "Home",
+  "component": "home",
+  "icon": "standard:home"
+ }
+}

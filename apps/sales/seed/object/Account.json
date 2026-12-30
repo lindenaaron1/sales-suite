@@ -1,0 +1,21 @@
+{
+ "kind": "object",
+ "name": "Account",
+ "label": "Account",
+ "body": {
+  "label": "Account",
+  "pluralLabel": "Accounts",
+  "keyPrefix": "001",
+  "nameField": {
+   "label": "Account Name",
+   "type": "Text",
+   "length": 255
+  },
+  "icon": "standard:account",
+  "enableActivities": true,
+  "enableHistory": true,
+  "enableFeeds": true,
+  "compactLayoutAssignment": "Highlights",
+  "layoutAssignment": "Account Layout"
+ }
+}

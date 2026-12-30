@@ -1,0 +1,56 @@
+/* Convert: each part has "Create New" at the left and "Choose Existing" at the right. */
+.sf-area .dl-convert-words { margin-bottom: 12px; }
+.dl-convert-part { padding: 12px 0; border-top: 1px solid var(--sf-line); }
+.sf-area .dl-convert-part > h3 { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 16px; font-weight: 700; color: var(--sf-title); }
+.dl-convert-sides { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 16px; }
+.dl-convert-side { min-width: 0; padding: 12px; border: 1px solid var(--sf-line-strong); border-radius: 8px; background: var(--sf-card); }
+.dl-convert-side_off { border-color: var(--sf-line); background: var(--sf-section-bar); }
+.dl-convert-or { align-self: center; color: var(--sf-weak); font-weight: 700; }
+.sf-area .dl-convert-name { margin-top: 8px; font-weight: 600; }
+.sf-area .dl-convert-matches { max-height: 180px; margin: 8px 0 0; padding: 0; overflow-y: auto; list-style: none; }
+.dl-convert-matches > li { display: flex; flex-wrap: wrap; column-gap: 8px; padding: 6px 0; border-top: 1px solid var(--sf-line); }
+.dl-convert-matches > li > :first-child { flex-basis: 100%; }
+.dl-converted { padding: 16px 0; text-align: center; }
+.dl-converted-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--sf-gutter); margin-top: 16px; text-align: left; }
+.dl-converted-cards > * { min-width: 0; padding: 12px; border: 1px solid var(--sf-line-strong); border-radius: 8px; }
+.dl-converted-kind { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; color: var(--sf-weak); }
+
+/* Manage Campaign Members: what happens to the ticked rows. */
+.dl-members-bar { display: flex; align-items: flex-end; gap: 12px; margin-bottom: 12px; }
+
+/* Intelligence View. */
+.dl-view-strip { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px; padding: 8px 16px; border-top: 1px solid var(--sf-line); }
+.dl-view-strip > * { flex: none; }
+.dl-view-strip > .slds-form-element { min-width: 160px; }
+.dl-view-funnel { margin-left: auto; }
+.dl-metrics { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; padding: 8px 16px 12px; }
+.dl-metric { position: relative; min-width: 0; border: 1px solid var(--sf-line-strong); border-radius: 8px; background: var(--sf-card); }
+.dl-metric > button { display: flex; flex-direction: column; width: 100%; padding: 8px 32px 8px 12px; border: 0; border-radius: 8px; background: transparent; text-align: left; color: var(--sf-value); cursor: pointer; }
+.dl-metric > button:hover { background: var(--sf-neutral-hover); }
+.dl-metric > button:focus-visible { outline: 2px solid var(--sf-input-focus); }
+.dl-metric b { font-size: 20px; font-weight: 400; color: var(--sf-title); }
+.dl-metric > .sf-help { position: absolute; top: 6px; right: 8px; }
+.dl-metric_on { border-color: var(--sf-brand); box-shadow: 0 0 0 1px var(--sf-brand); }
+
+/* The Notes tab. */
+.sf-area .dl-note-page.slds-card { display: flex; flex-direction: column; gap: 12px; min-height: 100%; margin: 0; padding: 16px; }
+.dl-list > .sf-list-header + .sf-split { flex: 1; height: auto; }
+.dl-list .sf-split-record > .dl-note-page { min-width: 0; }
+.dl-note-head { display: flex; align-items: flex-end; gap: 12px; }
+.dl-note-head > .slds-form-element { flex: 1; }
+.dl-note-foot { display: flex; align-items: center; gap: 8px; margin: auto -16px -16px; padding: 12px 16px; border-top: 1px solid var(--sf-line); }
+.dl-note-foot > [role='status'] { flex: 1; }
+.dl-note-records { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; padding: 0; list-style: none; }
+.dl-note-records > li { display: flex; align-items: center; gap: 6px; }
+.dl-note-versions { display: grid; grid-template-columns: 240px 1fr; gap: 16px; min-height: 320px; }
+.dl-note-versions > ul { margin: 0; padding: 0 8px 0 0; border-right: 1px solid var(--sf-line); list-style: none; max-height: 60vh; overflow-y: auto; }
+.dl-note-versions button { display: flex; flex-direction: column; width: 100%; padding: 8px; border: 0; border-radius: 4px; background: transparent; text-align: left; cursor: pointer; }
+.dl-note-versions button:hover { background: var(--sf-neutral-hover); }
+.dl-note-versions button.dl-note-version_on { box-shadow: inset 3px 0 0 var(--sf-brand); background: var(--sf-neutral-hover); }
+
+/* A feed. The look's own rule for a card takes the space of a post away. */
+.sf-area .dl-post.slds-card { padding: 12px 16px; }
+.dl-feed-bar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 12px; }
+.dl-feed-bar > .slds-form-element { width: 200px; }
+.dl-feed-bar > :nth-last-child(3) { flex: 1; min-width: 160px; }
+.dl-feed-end { text-align: center; }

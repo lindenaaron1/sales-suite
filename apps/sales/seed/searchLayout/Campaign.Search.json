@@ -1,0 +1,26 @@
+{
+ "kind": "searchLayout",
+ "name": "Campaign.Search",
+ "label": "Campaign Search",
+ "body": {
+  "object": "Campaign",
+  "searchFields": [
+   "Name"
+  ],
+  "searchResults": {
+   "fields": [
+    "Name",
+    "Type",
+    "Status",
+    "StartDate",
+    "EndDate"
+   ]
+  },
+  "lookupDialog": {
+   "fields": [
+    "Name",
+    "Status"
+   ]
+  }
+ }
+}

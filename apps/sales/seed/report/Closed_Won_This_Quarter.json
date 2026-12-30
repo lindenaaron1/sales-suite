@@ -1,0 +1,53 @@
+{
+ "kind": "report",
+ "name": "Closed_Won_This_Quarter",
+ "label": "Closed won this quarter",
+ "body": {
+  "name": "Closed won this quarter",
+  "description": "Opportunities that were won and closed in this quarter.",
+  "folder": "Sales_Reports",
+  "format": "Summary",
+  "scope": "organization",
+  "showDetails": true,
+  "showGrandTotal": true,
+  "showSubTotals": true,
+  "reportType": "Opportunity",
+  "columns": [
+   {
+    "field": "Name"
+   },
+   {
+    "field": "Account.Name"
+   },
+   {
+    "field": "Amount",
+    "aggregateTypes": [
+     "Sum"
+    ]
+   },
+   {
+    "field": "Type"
+   }
+  ],
+  "groupingsDown": [
+   {
+    "field": "CloseDate",
+    "sortOrder": "Asc",
+    "dateGranularity": "Month"
+   }
+  ],
+  "filter": {
+   "criteriaItems": [
+    {
+     "column": "IsWon",
+     "operator": "equals",
+     "value": "True"
+    }
+   ]
+  },
+  "timeFrameFilter": {
+   "dateColumn": "CloseDate",
+   "interval": "INTERVAL_CURRENTQ"
+  }
+ }
+}

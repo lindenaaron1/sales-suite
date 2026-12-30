@@ -1,0 +1,60 @@
+{
+ "kind": "layout",
+ "name": "UserDefinedLabel.Label Layout",
+ "label": "Label Layout",
+ "body": {
+  "layoutSections": [
+   {
+    "label": "Details",
+    "customLabel": true,
+    "detailHeading": true,
+    "editHeading": true,
+    "style": "OneColumn",
+    "layoutColumns": [
+     {
+      "layoutItems": [
+       {
+        "behavior": "Required",
+        "field": "Name"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "System Information",
+    "customLabel": true,
+    "detailHeading": true,
+    "editHeading": true,
+    "style": "TwoColumnsTopToBottom",
+    "layoutColumns": [
+     {
+      "layoutItems": [
+       {
+        "behavior": "Readonly",
+        "field": "CreatedById"
+       }
+      ]
+     },
+     {
+      "layoutItems": [
+       {
+        "behavior": "Readonly",
+        "field": "LastModifiedById"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "relatedLists": [
+   {
+    "relatedList": "UserDefinedLabelAssignment.LabelId",
+    "fields": [
+     "RecordId",
+     "CreatedDate"
+    ]
+   }
+  ]
+ }
+}

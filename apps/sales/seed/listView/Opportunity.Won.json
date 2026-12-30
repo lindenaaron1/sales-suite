@@ -1,0 +1,26 @@
+{
+ "kind": "listView",
+ "name": "Opportunity.Won",
+ "label": "Won",
+ "body": {
+  "label": "Won",
+  "filterScope": "Everything",
+  "columns": [
+   "Name",
+   "Account.Name",
+   "Amount",
+   "CloseDate",
+   "StageName",
+   "Owner.Alias"
+  ],
+  "filters": [
+   {
+    "field": "IsWon",
+    "operation": "equals",
+    "value": "True"
+   }
+  ],
+  "sortField": "CloseDate",
+  "sortOrder": "Desc"
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "kind": "report",
+ "name": "Tasks_Due",
+ "label": "Tasks due",
+ "body": {
+  "name": "Tasks due",
+  "description": "Open tasks that are due today or were due before.",
+  "folder": "Sales_Reports",
+  "format": "Summary",
+  "scope": "organization",
+  "showDetails": true,
+  "showGrandTotal": true,
+  "showSubTotals": true,
+  "reportType": "Activity",
+  "columns": [
+   {
+    "field": "Subject"
+   },
+   {
+    "field": "ActivityDate"
+   },
+   {
+    "field": "Who.Name"
+   },
+   {
+    "field": "What.Name"
+   },
+   {
+    "field": "Status"
+   }
+  ],
+  "groupingsDown": [
+   {
+    "field": "Priority",
+    "sortOrder": "Asc"
+   }
+  ],
+  "filter": {
+   "criteriaItems": [
+    {
+     "column": "IsClosed",
+     "operator": "equals",
+     "value": "False"
+    },
+    {
+     "column": "ActivityDate",
+     "operator": "lessOrEqual",
+     "value": "TODAY"
+    }
+   ]
+  }
+ }
+}

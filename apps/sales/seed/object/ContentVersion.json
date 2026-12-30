@@ -1,0 +1,20 @@
+{
+ "kind": "object",
+ "name": "ContentVersion",
+ "label": "File Version",
+ "body": {
+  "label": "File Version",
+  "pluralLabel": "File Versions",
+  "keyPrefix": "068",
+  "nameField": {
+   "label": "Title",
+   "type": "Text",
+   "length": 255,
+   "name": "Title",
+   "required": true
+  },
+  "icon": "standard:file",
+  "enableSearch": false,
+  "hasOwner": false
+ }
+}

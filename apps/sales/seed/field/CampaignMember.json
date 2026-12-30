@@ -1,0 +1,235 @@
+[
+ {
+  "kind": "field",
+  "name": "CampaignMember.CampaignId",
+  "label": "Campaign",
+  "body": {
+   "fullName": "CampaignId",
+   "label": "Campaign",
+   "custom": false,
+   "type": "Lookup",
+   "referenceTo": "Campaign",
+   "relationshipName": "Campaign",
+   "required": true,
+   "updateable": false,
+   "deleteConstraint": "Cascade"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "CampaignMember.LeadId",
+  "label": "Lead",
+  "body": {
+   "fullName": "LeadId",
+   "label": "Lead",
+   "custom": false,
+   "type": "Lookup",
+   "referenceTo": "Lead",
+   "relationshipName": "Lead",
+   "updateable": false,
+   "deleteConstraint": "Cascade"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "CampaignMember.ContactId",
+  "label": "Contact",
+  "body": {
+   "fullName": "ContactId",
+   "label": "Contact",
+   "custom": false,
+   "type": "Lookup",
+   "referenceTo": "Contact",
+   "relationshipName": "Contact",
+   "updateable": false,
+   "deleteConstraint": "Cascade"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "CampaignMember.Status",
+  "label": "Status",
+  "body": {
+   "fullName": "Status",
+   "label": "Status",
+   "custom": false,
+   "type": "Picklist",
+   "valueSet": {
+    "restricted": false,
+    "valueSetDefinition": {
+     "sorted": false,
+     "value": [
+      {
+       "valueName": "Sent",
+       "label": "Sent",
+       "default": true
+      },
+      {
+       "valueName": "Responded",
+       "label": "Responded",
+       "default": false,
+       "responded": true
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "kind": "field",
+  "name": "CampaignMember.HasResponded",
+  "label": "Responded",
+  "body": {
+   "fullName": "HasResponded",
+   "label": "Responded",
+   "custom": false,
+   "type": "Checkbox",
+   "defaultValue": "false",
+   "createable": false,
+   "updateable": false
+  }
+ },
+ {
+  "kind": "field",
+  "name": "CampaignMember.FirstRespondedDate",
+  "label": "First Responded Date",
+  "body": {
+   "fullName": "FirstRespondedDate",
+   "label": "First Responded Date",
+   "custom": false,
+   "type": "Date",
+   "createable": false,
+   "updateable": false
+  }
+ },
+ {
+  "kind": "field",
+  "name": "CampaignMember.Name",
+  "label": "Name",
+  "body": {
+   "fullName": "Name",
+   "label": "Name",
+   "custom": false,
+   "type": "Text",
+   "formula": "IF(ISBLANK(LeadId),Contact.Name,Lead.Name)",
+   "formulaTreatBlanksAs": "BlankAsBlank"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "CampaignMember.FirstName",
+  "label": "First Name",
+  "body": {
+   "fullName": "FirstName",
+   "label": "First Name",
+   "custom": false,
+   "type": "Text",
+   "formula": "IF(ISBLANK(LeadId),Contact.FirstName,Lead.FirstName)",
+   "formulaTreatBlanksAs": "BlankAsBlank"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "CampaignMember.LastName",
+  "label": "Last Name",
+  "body": {
+   "fullName": "LastName",
+   "label": "Last Name",
+   "custom": false,
+   "type": "Text",
+   "formula": "IF(ISBLANK(LeadId),Contact.LastName,Lead.LastName)",
+   "formulaTreatBlanksAs": "BlankAsBlank"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "CampaignMember.Title",
+  "label": "Title",
+  "body": {
+   "fullName": "Title",
+   "label": "Title",
+   "custom": false,
+   "type": "Text",
+   "formula": "IF(ISBLANK(LeadId),Contact.Title,Lead.Title)",
+   "formulaTreatBlanksAs": "BlankAsBlank"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "CampaignMember.Email",
+  "label": "Email",
+  "body": {
+   "fullName": "Email",
+   "label": "Email",
+   "custom": false,
+   "type": "Text",
+   "formula": "IF(ISBLANK(LeadId),Contact.Email,Lead.Email)",
+   "formulaTreatBlanksAs": "BlankAsBlank"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "CampaignMember.Phone",
+  "label": "Phone",
+  "body": {
+   "fullName": "Phone",
+   "label": "Phone",
+   "custom": false,
+   "type": "Text",
+   "formula": "IF(ISBLANK(LeadId),Contact.Phone,Lead.Phone)",
+   "formulaTreatBlanksAs": "BlankAsBlank"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "CampaignMember.City",
+  "label": "City",
+  "body": {
+   "fullName": "City",
+   "label": "City",
+   "custom": false,
+   "type": "Text",
+   "formula": "IF(ISBLANK(LeadId),Contact.MailingCity,Lead.City)",
+   "formulaTreatBlanksAs": "BlankAsBlank"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "CampaignMember.State",
+  "label": "State/Province",
+  "body": {
+   "fullName": "State",
+   "label": "State/Province",
+   "custom": false,
+   "type": "Text",
+   "formula": "IF(ISBLANK(LeadId),Contact.MailingState,Lead.State)",
+   "formulaTreatBlanksAs": "BlankAsBlank"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "CampaignMember.CompanyOrAccount",
+  "label": "Company",
+  "body": {
+   "fullName": "CompanyOrAccount",
+   "label": "Company",
+   "custom": false,
+   "type": "Text",
+   "formula": "IF(ISBLANK(LeadId),Contact.Account.Name,Lead.Company)",
+   "formulaTreatBlanksAs": "BlankAsBlank"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "CampaignMember.Type",
+  "label": "Type",
+  "body": {
+   "fullName": "Type",
+   "label": "Type",
+   "custom": false,
+   "type": "Text",
+   "formula": "IF(ISBLANK(LeadId),\"Contact\",\"Lead\")",
+   "formulaTreatBlanksAs": "BlankAsBlank"
+  }
+ }
+]

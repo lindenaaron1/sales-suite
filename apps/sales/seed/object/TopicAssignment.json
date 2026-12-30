@@ -1,0 +1,18 @@
+{
+ "kind": "object",
+ "name": "TopicAssignment",
+ "label": "Topic Assignment",
+ "body": {
+  "label": "Topic Assignment",
+  "pluralLabel": "Topic Assignments",
+  "keyPrefix": "0to",
+  "nameField": {
+   "label": "Assignment",
+   "type": "Text",
+   "required": false
+  },
+  "icon": "standard:topic",
+  "enableSearch": false,
+  "hasOwner": false
+ }
+}

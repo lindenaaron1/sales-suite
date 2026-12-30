@@ -1,0 +1,21 @@
+{
+ "kind": "listView",
+ "name": "Lead.AllLeads",
+ "label": "All Leads",
+ "body": {
+  "label": "All Leads",
+  "filterScope": "Everything",
+  "columns": [
+   "Name",
+   "Title",
+   "Company",
+   "Phone",
+   "Email",
+   "Status",
+   "Owner.Alias"
+  ],
+  "filters": [],
+  "sortField": "Name",
+  "sortOrder": "Asc"
+ }
+}

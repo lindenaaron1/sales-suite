@@ -1,0 +1,31 @@
+Licences of the programs that this installer brings along.
+
+"This program.txt" is the licence of the program itself. "Third-party notices.txt" lists the packages inside its
+server and pages, "Window program packages.txt" those inside the window program.
+Window: Electron and Chromium. Server: Node.js.
+Database: PostgreSQL 16, with the libraries it uses: ICU, OpenSSL, libxml2, zlib, LZ4, Zstandard and libiconv,
+on Windows also gettext and Microsoft's Visual C++ runtime, on a Mac also MIT Kerberos.
+The stemmers for searching text inside PostgreSQL come from the Snowball project ("Snowball.txt").
+On Windows, "Installer (NSIS and its plug-ins).txt" names what Setup and the uninstaller are made with.
+
+Parts under the GNU Lesser General Public License, version 2.1 or later
+(its text: "libiconv and gettext (LGPL 2.1).txt")
+
+libiconv and gettext (libintl). They are separate, unchanged files in the folder of the database
+(runtime/postgres), and you may replace them by other builds of the same libraries.
+  Windows: libiconv 1.15 (libiconv-2.dll) and gettext 0.19.8 (libintl-9.dll)
+  Mac: libiconv 1.19 (libiconv.2.dylib)
+The source code of exactly these versions is attached to every release of this program, beside the installers:
+libiconv-1.15.tar.gz, gettext-0.19.8.tar.gz and libiconv-1.19.tar.gz, as the GNU project published them, on
+https://github.com/lindenaaron1/sales-suite/releases
+They also are at https://ftp.gnu.org/gnu/libiconv/ and https://ftp.gnu.org/gnu/gettext/
+
+FFmpeg, inside Electron (ffmpeg.dll on Windows, libffmpeg.dylib on a Mac). It is a separate, unchanged file of
+Electron beside the window program, and you may replace it by another build. Its notice and the way to its
+source code are in "Chromium.html", under "ffmpeg". The source code of exactly this version is attached to every
+release too: ffmpeg-electron-45.8.2-source.tar.gz, and Electron's changes to it, ffmpeg-electron-45.8.2-changes.tar.gz.
+
+Files of WebKit and a few others, inside Chromium itself: see "Chromium.html". Their source code is in that of
+Chromium 156.0.8078.159: https://chromium.googlesource.com/chromium/src/+/refs/tags/156.0.8078.159
+
+StdUtils and Nsis7z, inside Setup and the uninstaller for Windows: see "Installer (NSIS and its plug-ins).txt".

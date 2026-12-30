@@ -1,0 +1,128 @@
+{
+ "kind": "dashboard",
+ "name": "Sales_Overview",
+ "label": "Sales Overview",
+ "body": {
+  "title": "Sales Overview",
+  "folder": "Sales_Dashboards",
+  "description": "Open leads, the pipeline, what was won this quarter and the tasks that are due.",
+  "dashboardType": "LoggedInUser",
+  "gridColumns": 12,
+  "theme": "light",
+  "dashboardGridComponents": [
+   {
+    "columnIndex": 0,
+    "rowIndex": 0,
+    "colSpan": 3,
+    "rowSpan": 4,
+    "dashboardComponent": {
+     "displayUnits": "Auto",
+     "showValues": true,
+     "showPercentage": false,
+     "showTotal": false,
+     "title": "Closed won this quarter",
+     "componentType": "Metric",
+     "report": "Closed_Won_This_Quarter",
+     "chartSummary": {
+      "aggregate": "Sum",
+      "column": "Amount"
+     }
+    }
+   },
+   {
+    "columnIndex": 3,
+    "rowIndex": 0,
+    "colSpan": 3,
+    "rowSpan": 4,
+    "dashboardComponent": {
+     "displayUnits": "Auto",
+     "showValues": true,
+     "showPercentage": false,
+     "showTotal": false,
+     "title": "Open pipeline",
+     "componentType": "Metric",
+     "report": "Pipeline_by_Stage",
+     "chartSummary": {
+      "aggregate": "Sum",
+      "column": "Amount"
+     }
+    }
+   },
+   {
+    "columnIndex": 6,
+    "rowIndex": 0,
+    "colSpan": 3,
+    "rowSpan": 4,
+    "dashboardComponent": {
+     "displayUnits": "Auto",
+     "showValues": true,
+     "showPercentage": false,
+     "showTotal": false,
+     "title": "Open leads",
+     "componentType": "Metric",
+     "report": "Open_Leads_by_Status",
+     "chartSummary": {
+      "aggregate": "RowCount"
+     }
+    }
+   },
+   {
+    "columnIndex": 9,
+    "rowIndex": 0,
+    "colSpan": 3,
+    "rowSpan": 4,
+    "dashboardComponent": {
+     "displayUnits": "Auto",
+     "showValues": true,
+     "showPercentage": false,
+     "showTotal": false,
+     "title": "Tasks due",
+     "componentType": "Metric",
+     "report": "Tasks_Due",
+     "chartSummary": {
+      "aggregate": "RowCount"
+     }
+    }
+   },
+   {
+    "columnIndex": 0,
+    "rowIndex": 4,
+    "colSpan": 6,
+    "rowSpan": 8,
+    "dashboardComponent": {
+     "displayUnits": "Auto",
+     "showValues": true,
+     "showPercentage": false,
+     "showTotal": false,
+     "title": "Pipeline by stage",
+     "componentType": "Bar",
+     "report": "Pipeline_by_Stage",
+     "chartSummary": {
+      "aggregate": "Sum",
+      "column": "Amount"
+     },
+     "groupingColumn": "StageName"
+    }
+   },
+   {
+    "columnIndex": 6,
+    "rowIndex": 4,
+    "colSpan": 6,
+    "rowSpan": 8,
+    "dashboardComponent": {
+     "displayUnits": "Auto",
+     "showValues": true,
+     "showPercentage": false,
+     "showTotal": true,
+     "title": "Open leads by status",
+     "componentType": "Donut",
+     "report": "Open_Leads_by_Status",
+     "chartSummary": {
+      "aggregate": "RowCount"
+     },
+     "groupingColumn": "Status"
+    }
+   }
+  ]
+ }
+}

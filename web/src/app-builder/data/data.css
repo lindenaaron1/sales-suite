@@ -1,0 +1,94 @@
+.dt-top { padding: 0 4px; }
+.dt-tabs > .slds-tabs_default__content { padding: 0; }
+.dt-page { display: flex; flex-direction: column; gap: var(--sf-gutter); padding-top: var(--sf-gutter); }
+.dt-page .sf-table { min-width: 100%; }
+.dt-alone { padding-top: 0; }
+.dt-back { margin-bottom: 8px; }
+.dt-pad { padding: 12px 16px; }
+.dt-wait { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; min-height: 120px; }
+.dt-weak { color: var(--sf-weak); }
+.dt-bad { color: var(--sf-destructive); }
+.dt-big { font-size: 20px; }
+.dt-lead { margin-bottom: 12px; }
+.sf-area .slds-card.dt-card > .slds-card__body { margin: 0; padding: 0; }
+
+/* .sf-area: the look's own rules for h2, h4 and footer would win otherwise. */
+.sf-area .dt-heading { color: var(--sf-title); font-size: var(--sf-section-title-size); line-height: 1.25; }
+.sf-area .dt-heading:focus { outline: none; }
+.sf-area .dt-title { margin: 16px 0 8px; color: var(--sf-label); font-weight: 600; }
+
+.dt-launch { display: flex; align-items: center; gap: 16px; }
+.dt-launch > div { flex: 1; }
+
+.dt-earlier { padding: 8px 24px 0; text-align: right; }
+
+/* The wizard: its steps and buttons stay in sight while the page between them scrolls. */
+.dt-wizard { display: flex; flex-direction: column; }
+.dt-steps { padding: 16px 24px 8px; border-bottom: 1px solid var(--sf-line); }
+.dt-body { display: flex; flex-direction: column; gap: 12px; padding: 16px 24px 24px; }
+.sf-area .dt-footer { position: sticky; bottom: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; padding: 12px 24px; border-top: 1px solid var(--sf-line); border-radius: 0 0 var(--sf-card-radius) var(--sf-card-radius); background: var(--sf-section-bar); }
+/* Down over the 16px around the Builder's page, where the rows behind it would show. */
+.sf-area .dt-card .dt-footer { bottom: -16px; }
+.sf-area .slds-modal__content .dt-footer { border-radius: 0; }
+.dt-footer-end { position: relative; display: flex; align-items: center; gap: 8px; }
+
+.dt-columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.dt-column { display: flex; flex-direction: column; gap: 12px; min-height: 320px; padding: 16px; border: 1px solid var(--sf-line-strong); border-radius: var(--sf-popup-radius); }
+.dt-column > h3 { color: var(--sf-title); font-size: 16px; }
+.dt-column_closed { background: var(--sf-section-bar); }
+.dt-column_closed > h3 { color: var(--sf-weak); }
+.dt-kinds { max-height: 420px; overflow-y: auto; }
+.dt-kinds button, .dt-pick button { display: flex; align-items: center; gap: 8px; width: 100%; padding: 6px 8px; border: 1px solid transparent; border-radius: 4px; background: none; color: var(--sf-value); font: inherit; text-align: left; cursor: pointer; }
+.dt-kinds button:hover, .dt-pick button:hover { background: var(--sf-table-row-hover); }
+.dt-kinds button:focus-visible, .dt-pick button:focus-visible { border-color: var(--sf-input-focus); outline: none; }
+.dt-kinds button[aria-pressed='true'], .dt-pick button[aria-pressed='true'] { background: var(--sf-selection); font-weight: 600; }
+.dt-pick { height: 320px; margin-top: 12px; overflow-y: auto; }
+.dt-pick button { justify-content: space-between; }
+.dt-badges { display: flex; gap: 4px; }
+
+.dt-form { display: flex; flex-direction: column; gap: 12px; }
+.dt-form > .slds-form-element { margin: 0; }
+.dt-limited { max-width: 760px; }
+.dt-short { max-width: 360px; }
+.dt-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
+.dt-pair > .slds-form-element { margin: 0; }
+
+.dt-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.dt-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.dt-maps { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; }
+.dt-maps > .slds-form-element { width: 280px; margin: 0; }
+.dt-progress { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 16px; border: 1px solid var(--sf-line); border-radius: var(--sf-popup-radius); }
+.dt-progress > .slds-progress, .dt-progress > .slds-progress-bar { width: 100%; }
+
+.dt-facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px 24px; }
+.dt-limited > .dt-facts { margin-top: 12px; }
+.dt-facts dt {color: var(--sf-weak); }
+.dt-facts dd { margin: 0; overflow-wrap: anywhere; }
+.dt-counts { display: flex; flex-wrap: wrap; gap: 8px; }
+.dt-counts > li { min-width: 110px; padding: 8px 12px; border: 1px solid var(--sf-line); border-radius: var(--sf-popup-radius); }
+.dt-counts strong { display: block; font-size: 20px; font-weight: 400; }
+.dt-confirm { padding: 12px 16px; border: 1px solid var(--sf-orange-70); border-radius: var(--sf-popup-radius); }
+.dt-confirm > legend { float: left; width: 100%; margin-bottom: 8px; font-weight: 600; }
+.dt-confirm > * { clear: both; }
+
+.dt-list { margin: 0 0 8px 20px; padding-left: 0; list-style: decimal; }
+.dt-list li { margin-bottom: 6px; list-style: decimal; }
+.dt-table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.dt-table thead th { height: 32px; background: var(--sf-table-head); color: var(--sf-table-head-text); font-weight: 600; }
+.dt-table th, .dt-table td { padding: 6px 8px; border-bottom: 1px solid var(--sf-line); overflow-wrap: anywhere; text-align: left; vertical-align: middle; }
+.dt-table td > .slds-button { min-height: 0; line-height: var(--sf-line-height); }
+.dt-table_groups tbody th, .dt-table_groups tbody td { vertical-align: top; }
+.dt-table tbody th { color: var(--sf-table-text); font-weight: 400; }
+.dt-table .dt-narrow { width: 72px; }
+.dt-table .dt-action { width: 100px; }
+.dt-table .dt-number { width: 90px; text-align: right; }
+.dt-table_groups td:not([rowspan]) { border-bottom-color: transparent; }
+.dt-table_groups tbody tr:last-child td { border-bottom-color: var(--sf-line); }
+
+@media (max-width: 900px) {
+  .dt-columns { grid-template-columns: minmax(0, 1fr); }
+  .dt-column { min-height: 0; }
+}
+@media (max-width: 600px) {
+  .dt-pair { grid-template-columns: minmax(0, 1fr); }
+}

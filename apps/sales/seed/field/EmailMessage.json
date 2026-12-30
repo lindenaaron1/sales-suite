@@ -1,0 +1,173 @@
+[
+ {
+  "kind": "field",
+  "name": "EmailMessage.RelatedToId",
+  "label": "Related To",
+  "body": {
+   "fullName": "RelatedToId",
+   "label": "Related To",
+   "custom": false,
+   "type": "Lookup",
+   "referenceTo": [
+    "Opportunity",
+    "Account",
+    "Campaign"
+   ],
+   "deleteConstraint": "Cascade"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "EmailMessage.WhoId",
+  "label": "Name",
+  "body": {
+   "fullName": "WhoId",
+   "label": "Name",
+   "custom": false,
+   "type": "Lookup",
+   "referenceTo": [
+    "Lead",
+    "Contact"
+   ],
+   "deleteConstraint": "Cascade"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "EmailMessage.ActivityId",
+  "label": "Task",
+  "body": {
+   "fullName": "ActivityId",
+   "label": "Task",
+   "custom": false,
+   "type": "Lookup",
+   "referenceTo": "Task",
+   "relationshipName": "Activity"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "EmailMessage.FromAddress",
+  "label": "From",
+  "body": {
+   "fullName": "FromAddress",
+   "label": "From",
+   "custom": false,
+   "type": "Email"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "EmailMessage.ToAddress",
+  "label": "To",
+  "body": {
+   "fullName": "ToAddress",
+   "label": "To",
+   "custom": false,
+   "type": "LongTextArea",
+   "length": 4000,
+   "visibleLines": 4
+  }
+ },
+ {
+  "kind": "field",
+  "name": "EmailMessage.CcAddress",
+  "label": "CC",
+  "body": {
+   "fullName": "CcAddress",
+   "label": "CC",
+   "custom": false,
+   "type": "LongTextArea",
+   "length": 4000,
+   "visibleLines": 4
+  }
+ },
+ {
+  "kind": "field",
+  "name": "EmailMessage.BccAddress",
+  "label": "BCC",
+  "body": {
+   "fullName": "BccAddress",
+   "label": "BCC",
+   "custom": false,
+   "type": "LongTextArea",
+   "length": 4000,
+   "visibleLines": 4
+  }
+ },
+ {
+  "kind": "field",
+  "name": "EmailMessage.HtmlBody",
+  "label": "HTML Body",
+  "body": {
+   "fullName": "HtmlBody",
+   "label": "HTML Body",
+   "custom": false,
+   "type": "Html",
+   "length": 131072
+  }
+ },
+ {
+  "kind": "field",
+  "name": "EmailMessage.TextBody",
+  "label": "Text Body",
+  "body": {
+   "fullName": "TextBody",
+   "label": "Text Body",
+   "custom": false,
+   "type": "LongTextArea",
+   "length": 131072,
+   "visibleLines": 4
+  }
+ },
+ {
+  "kind": "field",
+  "name": "EmailMessage.MessageDate",
+  "label": "Message Date",
+  "body": {
+   "fullName": "MessageDate",
+   "label": "Message Date",
+   "custom": false,
+   "type": "DateTime"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "EmailMessage.Status",
+  "label": "Status",
+  "body": {
+   "fullName": "Status",
+   "label": "Status",
+   "custom": false,
+   "type": "Picklist",
+   "valueSet": {
+    "restricted": true,
+    "valueSetDefinition": {
+     "sorted": false,
+     "value": [
+      {
+       "valueName": "Draft",
+       "label": "Draft",
+       "default": true
+      },
+      {
+       "valueName": "Not Sent",
+       "label": "Not Sent",
+       "default": false
+      },
+      {
+       "valueName": "Sent",
+       "label": "Sent",
+       "default": false
+      },
+      {
+       "valueName": "Failed",
+       "label": "Failed",
+       "default": false
+      }
+     ]
+    }
+   }
+  }
+ }
+]

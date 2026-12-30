@@ -1,0 +1,19 @@
+{
+ "kind": "object",
+ "name": "ActionableList",
+ "label": "Actionable List",
+ "body": {
+  "label": "Actionable List",
+  "pluralLabel": "Actionable Lists",
+  "keyPrefix": "11z",
+  "nameField": {
+   "label": "List Name",
+   "type": "Text",
+   "length": 255
+  },
+  "icon": "standard:actions_and_buttons",
+  "enableSearch": false,
+  "compactLayoutAssignment": "Highlights",
+  "layoutAssignment": "Actionable List Layout"
+ }
+}

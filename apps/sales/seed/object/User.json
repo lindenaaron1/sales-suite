@@ -1,0 +1,19 @@
+{
+ "kind": "object",
+ "name": "User",
+ "label": "User",
+ "body": {
+  "label": "User",
+  "pluralLabel": "Users",
+  "keyPrefix": "005",
+  "nameField": {
+   "label": "Name",
+   "type": "PersonName",
+   "name": "Name"
+  },
+  "icon": "standard:user",
+  "hasOwner": false,
+  "compactLayoutAssignment": "Highlights",
+  "layoutAssignment": "User Layout"
+ }
+}

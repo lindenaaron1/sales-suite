@@ -1,0 +1,19 @@
+{
+ "kind": "listView",
+ "name": "Task.RecentlyViewedTasks",
+ "label": "Recently Viewed Tasks",
+ "body": {
+  "label": "Recently Viewed Tasks",
+  "filterScope": "RecentlyViewed",
+  "columns": [
+   "Subject",
+   "Who.Name",
+   "What.Name",
+   "ActivityDate",
+   "Status",
+   "Priority",
+   "Owner.Alias"
+  ],
+  "filters": []
+ }
+}

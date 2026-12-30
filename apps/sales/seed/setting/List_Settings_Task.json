@@ -1,0 +1,32 @@
+{
+ "kind": "setting",
+ "name": "List_Settings_Task",
+ "label": "List view settings: Task",
+ "body": {
+  "object": "Task",
+  "description": "How the lists of this object start out: the display, the board, the charts and the Intelligence View.",
+  "display": "split",
+  "kanban": {
+   "groupBy": "Status",
+   "summarizeBy": null
+  },
+  "charts": [
+   {
+    "name": "",
+    "type": "column",
+    "aggregate": "Count",
+    "field": null,
+    "groupBy": "Status"
+   },
+   {
+    "name": "",
+    "type": "donut",
+    "aggregate": "Count",
+    "field": null,
+    "groupBy": "OwnerId"
+   }
+  ],
+  "pickColumns": [],
+  "intelligence": null
+ }
+}

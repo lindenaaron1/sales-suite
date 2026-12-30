@@ -1,0 +1,33 @@
+{
+ "kind": "searchLayout",
+ "name": "Lead.Search",
+ "label": "Lead Search",
+ "body": {
+  "object": "Lead",
+  "searchFields": [
+   "Name",
+   "Company",
+   "Email",
+   "Phone",
+   "Title"
+  ],
+  "searchResults": {
+   "fields": [
+    "Name",
+    "Title",
+    "Company",
+    "Phone",
+    "Email",
+    "Status",
+    "Owner.Alias"
+   ]
+  },
+  "lookupDialog": {
+   "fields": [
+    "Name",
+    "Company",
+    "Status"
+   ]
+  }
+ }
+}

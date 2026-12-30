@@ -1,0 +1,631 @@
+[
+ {
+  "kind": "field",
+  "name": "Lead.LastName",
+  "label": "Last Name",
+  "body": {
+   "fullName": "LastName",
+   "label": "Last Name",
+   "custom": false,
+   "type": "Text",
+   "length": 80,
+   "required": true
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Lead.FirstName",
+  "label": "First Name",
+  "body": {
+   "fullName": "FirstName",
+   "label": "First Name",
+   "custom": false,
+   "type": "Text",
+   "length": 40
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Lead.Salutation",
+  "label": "Salutation",
+  "body": {
+   "fullName": "Salutation",
+   "label": "Salutation",
+   "custom": false,
+   "type": "Picklist",
+   "valueSet": {
+    "restricted": false,
+    "valueSetDefinition": {
+     "sorted": false,
+     "value": [
+      {
+       "valueName": "Mr.",
+       "label": "Mr.",
+       "default": false
+      },
+      {
+       "valueName": "Ms.",
+       "label": "Ms.",
+       "default": false
+      },
+      {
+       "valueName": "Mrs.",
+       "label": "Mrs.",
+       "default": false
+      },
+      {
+       "valueName": "Dr.",
+       "label": "Dr.",
+       "default": false
+      },
+      {
+       "valueName": "Prof.",
+       "label": "Prof.",
+       "default": false
+      },
+      {
+       "valueName": "Mx.",
+       "label": "Mx.",
+       "default": false
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Lead.Title",
+  "label": "Title",
+  "body": {
+   "fullName": "Title",
+   "label": "Title",
+   "custom": false,
+   "type": "Text",
+   "length": 128
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Lead.Company",
+  "label": "Company",
+  "body": {
+   "fullName": "Company",
+   "label": "Company",
+   "custom": false,
+   "type": "Text",
+   "length": 255,
+   "required": true
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Lead.Phone",
+  "label": "Phone",
+  "body": {
+   "fullName": "Phone",
+   "label": "Phone",
+   "custom": false,
+   "type": "Phone"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Lead.Email",
+  "label": "Email",
+  "body": {
+   "fullName": "Email",
+   "label": "Email",
+   "custom": false,
+   "type": "Email"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Lead.Website",
+  "label": "Website",
+  "body": {
+   "fullName": "Website",
+   "label": "Website",
+   "custom": false,
+   "type": "Url"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Lead.Street",
+  "label": "Street",
+  "body": {
+   "fullName": "Street",
+   "label": "Street",
+   "custom": false,
+   "type": "TextArea",
+   "length": 255
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Lead.City",
+  "label": "City",
+  "body": {
+   "fullName": "City",
+   "label": "City",
+   "custom": false,
+   "type": "Text",
+   "length": 40
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Lead.State",
+  "label": "State/Province",
+  "body": {
+   "fullName": "State",
+   "label": "State/Province",
+   "custom": false,
+   "type": "Text",
+   "length": 80
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Lead.PostalCode",
+  "label": "Postal Code",
+  "body": {
+   "fullName": "PostalCode",
+   "label": "Postal Code",
+   "custom": false,
+   "type": "Text",
+   "length": 20
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Lead.Country",
+  "label": "Country",
+  "body": {
+   "fullName": "Country",
+   "label": "Country",
+   "custom": false,
+   "type": "Text",
+   "length": 80
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Lead.Address",
+  "label": "Address",
+  "body": {
+   "fullName": "Address",
+   "label": "Address",
+   "custom": false,
+   "type": "Address"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Lead.LeadSource",
+  "label": "Lead Source",
+  "body": {
+   "fullName": "LeadSource",
+   "label": "Lead Source",
+   "custom": false,
+   "type": "Picklist",
+   "valueSet": {
+    "restricted": false,
+    "valueSetDefinition": {
+     "sorted": false,
+     "value": [
+      {
+       "valueName": "Website",
+       "label": "Website",
+       "default": false
+      },
+      {
+       "valueName": "Referral",
+       "label": "Referral",
+       "default": false
+      },
+      {
+       "valueName": "Event",
+       "label": "Event",
+       "default": false
+      },
+      {
+       "valueName": "Advertisement",
+       "label": "Advertisement",
+       "default": false
+      },
+      {
+       "valueName": "Phone Inquiry",
+       "label": "Phone Inquiry",
+       "default": false
+      },
+      {
+       "valueName": "Partner",
+       "label": "Partner",
+       "default": false
+      },
+      {
+       "valueName": "Social Media",
+       "label": "Social Media",
+       "default": false
+      },
+      {
+       "valueName": "Other",
+       "label": "Other",
+       "default": false
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Lead.Status",
+  "label": "Lead Status",
+  "body": {
+   "fullName": "Status",
+   "label": "Lead Status",
+   "custom": false,
+   "type": "Picklist",
+   "valueSet": {
+    "restricted": false,
+    "valueSetDefinition": {
+     "sorted": false,
+     "value": [
+      {
+       "valueName": "New",
+       "label": "New",
+       "default": true
+      },
+      {
+       "valueName": "Contacted",
+       "label": "Contacted",
+       "default": false
+      },
+      {
+       "valueName": "Qualified",
+       "label": "Qualified",
+       "default": false
+      },
+      {
+       "valueName": "Converted",
+       "label": "Converted",
+       "default": false,
+       "converted": true
+      },
+      {
+       "valueName": "Unqualified",
+       "label": "Unqualified",
+       "default": false
+      }
+     ]
+    }
+   },
+   "required": true,
+   "trackHistory": true
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Lead.Rating",
+  "label": "Rating",
+  "body": {
+   "fullName": "Rating",
+   "label": "Rating",
+   "custom": false,
+   "type": "Picklist",
+   "valueSet": {
+    "restricted": false,
+    "valueSetDefinition": {
+     "sorted": false,
+     "value": [
+      {
+       "valueName": "Hot",
+       "label": "Hot",
+       "default": false
+      },
+      {
+       "valueName": "Warm",
+       "label": "Warm",
+       "default": false
+      },
+      {
+       "valueName": "Cold",
+       "label": "Cold",
+       "default": false
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Lead.Industry",
+  "label": "Industry",
+  "body": {
+   "fullName": "Industry",
+   "label": "Industry",
+   "custom": false,
+   "type": "Picklist",
+   "valueSet": {
+    "restricted": false,
+    "valueSetDefinition": {
+     "sorted": false,
+     "value": [
+      {
+       "valueName": "Agriculture",
+       "label": "Agriculture",
+       "default": false
+      },
+      {
+       "valueName": "Construction",
+       "label": "Construction",
+       "default": false
+      },
+      {
+       "valueName": "Consulting",
+       "label": "Consulting",
+       "default": false
+      },
+      {
+       "valueName": "Education",
+       "label": "Education",
+       "default": false
+      },
+      {
+       "valueName": "Energy",
+       "label": "Energy",
+       "default": false
+      },
+      {
+       "valueName": "Finance",
+       "label": "Finance",
+       "default": false
+      },
+      {
+       "valueName": "Food & Beverage",
+       "label": "Food & Beverage",
+       "default": false
+      },
+      {
+       "valueName": "Government",
+       "label": "Government",
+       "default": false
+      },
+      {
+       "valueName": "Healthcare",
+       "label": "Healthcare",
+       "default": false
+      },
+      {
+       "valueName": "Hospitality",
+       "label": "Hospitality",
+       "default": false
+      },
+      {
+       "valueName": "Insurance",
+       "label": "Insurance",
+       "default": false
+      },
+      {
+       "valueName": "Legal",
+       "label": "Legal",
+       "default": false
+      },
+      {
+       "valueName": "Manufacturing",
+       "label": "Manufacturing",
+       "default": false
+      },
+      {
+       "valueName": "Media",
+       "label": "Media",
+       "default": false
+      },
+      {
+       "valueName": "Nonprofit",
+       "label": "Nonprofit",
+       "default": false
+      },
+      {
+       "valueName": "Real Estate",
+       "label": "Real Estate",
+       "default": false
+      },
+      {
+       "valueName": "Retail",
+       "label": "Retail",
+       "default": false
+      },
+      {
+       "valueName": "Technology",
+       "label": "Technology",
+       "default": false
+      },
+      {
+       "valueName": "Telecommunications",
+       "label": "Telecommunications",
+       "default": false
+      },
+      {
+       "valueName": "Transportation",
+       "label": "Transportation",
+       "default": false
+      },
+      {
+       "valueName": "Utilities",
+       "label": "Utilities",
+       "default": false
+      },
+      {
+       "valueName": "Other",
+       "label": "Other",
+       "default": false
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Lead.NumberOfEmployees",
+  "label": "No. of Employees",
+  "body": {
+   "fullName": "NumberOfEmployees",
+   "label": "No. of Employees",
+   "custom": false,
+   "type": "Number",
+   "precision": 9,
+   "scale": 0
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Lead.AnnualRevenue",
+  "label": "Annual Revenue",
+  "body": {
+   "fullName": "AnnualRevenue",
+   "label": "Annual Revenue",
+   "custom": false,
+   "type": "Currency",
+   "precision": 18,
+   "scale": 0
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Lead.Description",
+  "label": "Description",
+  "body": {
+   "fullName": "Description",
+   "label": "Description",
+   "custom": false,
+   "type": "LongTextArea",
+   "length": 32000,
+   "visibleLines": 4
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Lead.OwnerId",
+  "label": "Lead Owner",
+  "body": {
+   "fullName": "OwnerId",
+   "label": "Lead Owner",
+   "custom": false,
+   "type": "Lookup",
+   "referenceTo": "User",
+   "relationshipName": "Owner",
+   "required": true,
+   "trackHistory": true
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Lead.HasOptedOutOfEmail",
+  "label": "Email Opt Out",
+  "body": {
+   "fullName": "HasOptedOutOfEmail",
+   "label": "Email Opt Out",
+   "custom": false,
+   "type": "Checkbox",
+   "defaultValue": "false"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Lead.IsConverted",
+  "label": "Converted",
+  "body": {
+   "fullName": "IsConverted",
+   "label": "Converted",
+   "custom": false,
+   "type": "Checkbox",
+   "defaultValue": "false",
+   "updateable": false
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Lead.ConvertedDate",
+  "label": "Converted Date",
+  "body": {
+   "fullName": "ConvertedDate",
+   "label": "Converted Date",
+   "custom": false,
+   "type": "Date",
+   "updateable": false
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Lead.ConvertedAccountId",
+  "label": "Converted Account",
+  "body": {
+   "fullName": "ConvertedAccountId",
+   "label": "Converted Account",
+   "custom": false,
+   "type": "Lookup",
+   "referenceTo": "Account",
+   "relationshipName": "ConvertedAccount",
+   "createable": false,
+   "updateable": false
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Lead.ConvertedContactId",
+  "label": "Converted Contact",
+  "body": {
+   "fullName": "ConvertedContactId",
+   "label": "Converted Contact",
+   "custom": false,
+   "type": "Lookup",
+   "referenceTo": "Contact",
+   "relationshipName": "ConvertedContact",
+   "createable": false,
+   "updateable": false
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Lead.ConvertedOpportunityId",
+  "label": "Converted Opportunity",
+  "body": {
+   "fullName": "ConvertedOpportunityId",
+   "label": "Converted Opportunity",
+   "custom": false,
+   "type": "Lookup",
+   "referenceTo": "Opportunity",
+   "relationshipName": "ConvertedOpportunity",
+   "createable": false,
+   "updateable": false
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Lead.LastActivityDate",
+  "label": "Last Activity",
+  "body": {
+   "fullName": "LastActivityDate",
+   "label": "Last Activity",
+   "custom": false,
+   "type": "Summary",
+   "summaryForeignKey": "Task.WhoId",
+   "summaryOperation": "max",
+   "summarizedField": "Task.ActivityDate",
+   "summaryFilterItems": [
+    {
+     "field": "Task.IsClosed",
+     "operation": "equals",
+     "value": "True"
+    }
+   ]
+  }
+ }
+]

@@ -1,0 +1,14 @@
+{
+ "kind": "compactLayout",
+ "name": "User.Highlights",
+ "label": "Highlights",
+ "body": {
+  "label": "Highlights",
+  "fields": [
+   "Name",
+   "Title",
+   "Email",
+   "Phone"
+  ]
+ }
+}

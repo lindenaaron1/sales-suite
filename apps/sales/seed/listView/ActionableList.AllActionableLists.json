@@ -1,0 +1,18 @@
+{
+ "kind": "listView",
+ "name": "ActionableList.AllActionableLists",
+ "label": "All Actionable Lists",
+ "body": {
+  "label": "All Actionable Lists",
+  "filterScope": "Everything",
+  "columns": [
+   "Name",
+   "ObjectName",
+   "MemberCount",
+   "CreatedDate"
+  ],
+  "filters": [],
+  "sortField": "Name",
+  "sortOrder": "Asc"
+ }
+}

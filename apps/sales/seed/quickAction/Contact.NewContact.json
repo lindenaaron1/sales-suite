@@ -1,0 +1,39 @@
+{
+ "kind": "quickAction",
+ "name": "Contact.NewContact",
+ "label": "New Contact",
+ "body": {
+  "label": "New Contact",
+  "type": "Create",
+  "targetObject": "Contact",
+  "quickActionLayout": {
+   "layoutSectionStyle": "OneColumn",
+   "quickActionLayoutColumns": [
+    {
+     "quickActionLayoutItems": [
+      {
+       "field": "Name",
+       "uiBehavior": "Required"
+      },
+      {
+       "field": "AccountId",
+       "uiBehavior": "Edit"
+      },
+      {
+       "field": "Title",
+       "uiBehavior": "Edit"
+      },
+      {
+       "field": "Email",
+       "uiBehavior": "Edit"
+      },
+      {
+       "field": "Phone",
+       "uiBehavior": "Edit"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

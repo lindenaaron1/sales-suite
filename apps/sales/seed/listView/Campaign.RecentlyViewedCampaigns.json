@@ -1,0 +1,19 @@
+{
+ "kind": "listView",
+ "name": "Campaign.RecentlyViewedCampaigns",
+ "label": "Recently Viewed Campaigns",
+ "body": {
+  "label": "Recently Viewed Campaigns",
+  "filterScope": "RecentlyViewed",
+  "columns": [
+   "Name",
+   "Type",
+   "Status",
+   "StartDate",
+   "EndDate",
+   "NumberOfResponses",
+   "Owner.Alias"
+  ],
+  "filters": []
+ }
+}

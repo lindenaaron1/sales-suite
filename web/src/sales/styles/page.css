@@ -1,0 +1,61 @@
+/* Regions: 12px between everything. */
+.dl-page, .dl-stack, .dl-region { display: flex; flex-direction: column; gap: var(--sf-gutter); min-width: 0; }
+.dl-row { display: grid; gap: var(--sf-gutter); align-items: start; min-width: 0; }
+.dl-component { min-width: 0; }
+.dl-component:empty { display: none; }
+.dl-region_group { padding: 12px; }
+.dl-page_edit .dl-component[inert] { user-select: none; }
+.sf-area .slds-card .dl-region .slds-card, .sf-area .dl-tabs .slds-card, .sf-area .dl-accordion .slds-card { border-radius: 8px; }
+
+/* Fields in one or two columns. */
+.dl-columns { display: grid; grid-template-columns: minmax(0, 1fr); }
+.dl-columns_2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 32px; }
+.dl-column { min-width: 0; }
+.dl-blank { min-height: 48px; }
+.dl-field-section { background: var(--sf-card); border-radius: var(--sf-card-radius); padding: 8px 16px 12px; }
+.dl-tabs .dl-field-section, .dl-accordion .dl-field-section { padding: 0; }
+.sf-area .dl-tabs > .slds-card__body, .sf-area .dl-accordion > .slds-card__body, .sf-area .dl-detail > .slds-card__body { padding: 8px 16px 12px; margin: 0; }
+.dl-detail-section + .dl-detail-section { margin-top: 9px; }
+.sf-area .dl-detail .sf-section { margin: 0; }
+.dl-line { display: block; }
+.dl-long-text { white-space: pre-wrap; }
+/* A tick, or a dotted box where there is none. */
+.dl-tick { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; vertical-align: middle; }
+.dl-tick:not(.dl-tick_on) { width: 14px; height: 14px; border: 1.5px dotted var(--sf-value); border-radius: 3px; }
+.sf-area .dl-tick .slds-icon { width: 16px; height: 16px; fill: var(--sf-value); }
+.sf-area .dl-lookup { border-bottom: 1px dotted currentColor; }
+.sf-area .dl-lookup:hover { text-decoration: none; }
+.dl-by { display: inline-flex; align-items: center; gap: 4px; }
+.dl-flagged { display: inline-flex; align-items: flex-start; gap: 4px; }
+.dl-flag { flex: none; margin-top: 3px; }
+/* Text that is cut off gets its "..." only when it stands in the line itself, not in a box of its own. */
+.sf-area .slds-truncate .dl-flagged, .sf-area .slds-truncate .dl-html { display: inline; }
+.sf-area .slds-truncate .dl-flag { vertical-align: -1px; }
+.dl-flag-pole { fill: var(--sf-neutral-50); }
+.dl-flag_red { fill: var(--sf-red-50); }
+.dl-flag_green { fill: var(--sf-green-60); }
+.dl-flag_yellow { fill: var(--sf-yellow-80); }
+.dl-html > :last-child { margin-bottom: 0; }
+
+/* Editing in place. */
+.dl-editing { padding: 4px; }
+.dl-editing_changed .slds-input, .dl-editing_changed .slds-textarea { background: var(--sf-highlight); }
+.dl-compound { border: 0; margin: 0; padding: 0; }
+.dl-compound > legend { color: var(--sf-label); font-size: 13px; font-weight: 600; padding: 4px 0; }
+.dl-compound .dl-input, .dl-compound > div { margin-bottom: 8px; }
+.dl-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin-bottom: 8px; }
+.dl-edit-footer { position: sticky; bottom: -16px; z-index: 40; display: flex; justify-content: center; align-items: center; gap: 8px; margin: 12px -16px -16px; padding: 12px 16px; background: var(--sf-page); border-top: 1px solid var(--sf-line-strong); box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.1); }
+.sf-area .dl-error-button { flex: none; width: 2rem; height: 2rem; }
+.sf-area .dl-error-button .slds-button__icon { fill: var(--sf-required); }
+.dl-error-said { min-width: 0; max-width: 28rem; overflow: hidden; color: var(--sf-required); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; text-align: left; }
+
+/* While something loads. */
+.dl-stencil { padding: 4px 0; }
+.sf-area .dl-stencil-card { padding: 16px; }
+.dl-stencil-row { display: flex; gap: 24px; padding: 8px 0; }
+.dl-stencil-cell { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.dl-stencil-bar { height: 8px; border-radius: 8px; background: linear-gradient(90deg, var(--sf-line) 25%, var(--sf-page) 50%, var(--sf-line) 75%); background-size: 300% 100%; animation: dl-wait 1.6s ease-in-out infinite; }
+@keyframes dl-wait { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .dl-stencil-bar { animation: none; } }
+/* In a very narrow window the columns stand under each other. !important, because the page writes its columns on the element. */
+@media (max-width: 560px) { .dl-page .dl-row { grid-template-columns: minmax(0, 1fr) !important; } }

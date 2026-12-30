@@ -1,0 +1,19 @@
+{
+ "kind": "object",
+ "name": "UserDefinedLabel",
+ "label": "Label",
+ "body": {
+  "label": "Label",
+  "pluralLabel": "Labels",
+  "keyPrefix": "1ab",
+  "nameField": {
+   "label": "Label Name",
+   "type": "Text",
+   "length": 80
+  },
+  "icon": "standard:topic2",
+  "enableSearch": false,
+  "compactLayoutAssignment": "Highlights",
+  "layoutAssignment": "Label Layout"
+ }
+}

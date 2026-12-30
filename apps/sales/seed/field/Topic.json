@@ -1,0 +1,14 @@
+[
+ {
+  "kind": "field",
+  "name": "Topic.Description",
+  "label": "Description",
+  "body": {
+   "fullName": "Description",
+   "label": "Description",
+   "custom": false,
+   "type": "Text",
+   "length": 255
+  }
+ }
+]

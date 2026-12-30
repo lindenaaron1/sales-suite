@@ -1,0 +1,103 @@
+/* Tables (header #F3F3F3, rows 37px, black 13px text) */
+.sf-table-box { position: relative; overflow: auto; background: #fff; }
+.sf-table { table-layout: fixed; border-collapse: separate; border-spacing: 0; font-size: 13px; color: var(--sf-table-text); }
+.sf-table th, .sf-table td { padding: 0; font-weight: 400; text-align: left; vertical-align: middle; }
+.sf-table thead th { position: sticky; top: 0; z-index: 3; height: 32px; background: var(--sf-table-head); color: var(--sf-table-head-text); font-size: 13px; font-weight: 600; border-bottom: 1px solid var(--sf-line); }
+.sf-th-inner { display: flex; align-items: center; height: 32px; min-width: 0; padding: 0 8px; }
+.sf-th-sort, .sf-th-text { display: flex; align-items: center; gap: 4px; min-width: 0; flex: 1; height: 100%; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: inherit; cursor: pointer; }
+.sf-th-text { cursor: default; }
+.sf-th-sort:focus-visible { outline: 2px solid var(--sf-blue-40); outline-offset: -2px; border-radius: 4px; }
+.sf-table thead th.sf-th:hover { background: #fff; }
+.sf-sort-arrow { width: 12px; height: 12px; fill: currentColor; flex: none; }
+.sf-th-menu { flex: none; margin-left: 4px; }
+.sf-th-edge { position: absolute; top: 0; right: 0; bottom: 0; width: 8px; cursor: col-resize; border-right: 1px solid var(--sf-line-strong); touch-action: none; }
+.sf-th-edge:hover, .sf-th-edge:focus { border-right: 2px solid var(--sf-input-focus); outline: 0; }
+.sf-align-center { text-align: center !important; }
+.sf-align-right { text-align: right !important; }
+.sf-align-center .sf-th-sort, .sf-align-center .sf-th-text { justify-content: center; }
+.sf-align-right .sf-th-sort, .sf-align-right .sf-th-text { justify-content: flex-end; }
+.sf-td { position: relative; height: var(--sf-table-row-height); background: #fff; border-bottom: 1px solid var(--sf-line) !important; }
+.sf-td-inner { display: flex; align-items: center; padding: 0 8px; min-width: 0; }
+.sf-td-inner > div { flex: 1; min-width: 0; }
+.sf-td_wrap .sf-td-inner { padding: 8px; }
+.sf-wrap { white-space: normal; overflow-wrap: anywhere; }
+.sf-tr:hover > .sf-td { background: var(--sf-table-row-hover); }
+.sf-tr_selected > .sf-td { background: var(--sf-table-row-hover); box-shadow: inset 0 1px 0 var(--sf-table-row-selected), inset 0 -1px 0 var(--sf-table-row-selected); }
+.sf-tr_active > .sf-td:first-child { box-shadow: inset 3px 0 0 var(--sf-brand); }
+.sf-td:focus { outline: 0; box-shadow: inset 0 0 0 2px var(--sf-input-focus) !important; z-index: 1; }
+.sf-tr > .sf-td.sf-changed { background: var(--sf-highlight); }
+.sf-td-number { text-align: center !important; color: var(--sf-weak); }
+.sf-row-error.slds-button_icon .slds-button__icon { fill: var(--sf-required); }
+.sf-lines { white-space: pre-line; }
+.sf-td-tick .slds-form-element__control { justify-content: center; }
+/* Shift-click would select text, and Chrome then does not tick the box. */
+.sf-td-tick { user-select: none; }
+.sf-td-actions { text-align: center !important; }
+/* The Builder's lists are wider than a laptop's window, and Edit and Delete are in the last column. */
+:root.sf-builder-look .sf-td-actions, :root.sf-builder-look .sf-table thead th.sf-th-actions { position: sticky; right: 0; box-shadow: -1px 0 0 var(--sf-line); }
+:root.sf-builder-look .sf-td-actions { z-index: 1; }
+.sf-td-pencil { flex: none; opacity: 0; }
+.sf-tr .sf-td:hover .sf-td-pencil, .sf-td:focus .sf-td-pencil, .sf-td-pencil:focus { opacity: 1; }
+.sf-cell-editor { position: absolute; left: 0; top: 0; min-width: 100%; width: max-content; max-width: 320px; padding: 4px; background: #fff; border: 1px solid var(--sf-line-strong); border-radius: 8px; box-shadow: var(--sf-popup-shadow); z-index: 5; text-align: left; }
+.sf-spacer td { height: 0; padding: 0; border: 0; }
+.sf-table-empty { padding: 48px 16px; text-align: center; color: var(--sf-weak); }
+.sf-table-loading { display: flex; justify-content: center; padding: 16px; position: relative; min-height: 48px; }
+.sf-inline-edit-bar { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px; background: #fff; border-top: 1px solid var(--sf-line); }
+:root.sf-density-compact { --sf-table-row-height: 29px; }
+
+/* Kanban (blue arrows #0176D3 with white text, the sum in large green-teal) */
+.sf-kanban { display: flex; height: 100%; overflow-x: auto; background: #fff; }
+.sf-kanban-column { flex: 1 0 220px; display: flex; flex-direction: column; min-width: 0; border-right: 1px solid var(--sf-line); }
+.sf-kanban-column:last-child { border-right: 0; }
+.sf-kanban-head { display: flex; align-items: center; justify-content: center; height: 37px; padding: 0 20px; margin-right: -10px; background: var(--sf-kanban-head); color: #fff; font-size: 13px; font-weight: 400; clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%, 12px 50%); }
+.sf-kanban-head span { white-space: pre; }
+.sf-kanban-head_first { border-radius: 18px 0 0 18px; clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%); }
+.sf-kanban-head_last { margin-right: 0; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 12px 50%); }
+.sf-kanban-sum { height: 56px; line-height: 56px; color: var(--sf-kanban-sum); font-size: 28px; font-weight: 300; text-align: center; }
+.sf-kanban-cards { flex: 1; overflow-y: auto; padding: 8px; min-height: 80px; }
+.sf-kanban-cards_over { background: var(--sf-blue-95); }
+.sf-kanban-card { position: relative; padding: 8px; margin-bottom: 8px; background: #fff; border: 2.67px solid var(--sf-line-strong); border-radius: 8px; color: var(--sf-title); cursor: grab; font-size: 13px; touch-action: none; }
+.sf-kanban-card_selected { border-color: var(--sf-brand); }
+/* The name stands beside the grip where it fits, otherwise under it. */
+.sf-kanban-grip { display: inline-block; height: 20px; line-height: 1; vertical-align: middle; }
+.sf-kanban-grip .slds-icon { width: 14px; height: 14px; fill: var(--sf-brand); }
+.sf-kanban-title { display: inline-flex; gap: 4px; max-width: calc(100% - 28px); font-weight: 400; vertical-align: middle; }
+.sf-kanban-title a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sf-kanban-line { padding-top: 4px; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sf-kanban-menu { position: absolute; top: 6px; right: 6px; }
+.sf-dragging { opacity: 0.4; }
+.sf-drag-preview { position: fixed; z-index: 9999; pointer-events: none; padding: 8px 12px; background: #fff; border: 1px solid var(--sf-brand); border-radius: 8px; box-shadow: var(--sf-popup-shadow); font-size: 13px; overflow: hidden; }
+.sf-drop-line { height: 2px; margin: 2px 0; border-radius: 2px; background: var(--sf-brand); }
+.sf-drop-line_x { width: 2px; height: auto; align-self: stretch; margin: 0 2px; }
+
+/* Split View, trees */
+.sf-split { display: flex; height: 100%; min-height: 0; background: #fff; }
+.sf-split-list.slds-split-view_container { flex: none; width: 399px; padding-right: 23px; position: relative; }
+.sf-split-list.slds-is-closed { width: 23px; }
+.sf-split-list > .slds-split-view { height: 100%; min-height: 0; flex-wrap: nowrap; background: var(--sf-page); }
+.sf-split-list .slds-split-view__header { padding: 0; }
+/* The narrow list shows its whole name, with the pin under it. */
+.sf-split-list .sf-list-title-row { flex-wrap: wrap; }
+.sf-split-list .sf-list-title { white-space: normal; }
+.sf-split-list .sf-list-header > .slds-page-header__row:first-child { align-items: center; }
+.sf-split-list .slds-split-view__toggle-button.slds-button { right: 0; width: 23px; border-radius: 0; border: 0; background: #fff; z-index: 2; }
+.sf-split-head { align-items: center; gap: 8px; padding: 8px 16px; font-size: 14px; font-weight: 700; color: var(--sf-weak); }
+.sf-split-list .slds-split-view__list-item { align-items: flex-start; }
+.sf-split-list .slds-split-view__list-item > .slds-form-element { flex: none; padding: 8px 0 0 16px; }
+.sf-split-list .slds-split-view__list-item > .slds-form-element + .slds-split-view__list-item-action { padding-left: 8px; }
+.sf-split-list .slds-split-view__list-item.sf-split-item_on { background: #fff; }
+.sf-split-body { min-height: 0; flex-wrap: nowrap; }
+.sf-split-body > ul { flex: 1; min-height: 0; overflow-y: auto; }
+.sf-split-line { gap: 8px; flex-wrap: nowrap; }
+.sf-split-line > .slds-col_bump-left { flex: none; }
+.sf-split-record { flex: 1; min-width: 0; overflow: auto; background: var(--sf-page); }
+.sf-split-list .slds-split-view__list-item-action { min-width: 0; padding: 10px 16px; color: var(--sf-title); font-size: 13px; }
+.sf-split-list .slds-split-view__list-item-action .slds-text-color_default { color: inherit; }
+.sf-split-line + .sf-split-line { color: var(--sf-weak); font-size: 12px; }
+.sf-split-empty { padding: 24px; text-align: center; color: var(--sf-weak); }
+.slds-tree__item { font-size: 13px; line-height: 1.75rem; }
+.slds-tree [role='treeitem']:focus { outline: 0; }
+.slds-tree [role='treeitem']:focus > .slds-tree__item { box-shadow: inset 0 0 0 2px var(--sf-blue-40); }
+.slds-tree [role='treeitem'] > .slds-tree__item.slds-is-selected { background: var(--sf-selection); box-shadow: inset 4px 0 0 var(--sf-brand); }
+.slds-tree .slds-tree__item { padding-top: 0; padding-bottom: 0; }
+.slds-tree .slds-tree__item .slds-is-disabled { visibility: hidden; }

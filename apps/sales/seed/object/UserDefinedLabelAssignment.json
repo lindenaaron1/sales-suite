@@ -1,0 +1,17 @@
+{
+ "kind": "object",
+ "name": "UserDefinedLabelAssignment",
+ "label": "Label Assignment",
+ "body": {
+  "label": "Label Assignment",
+  "pluralLabel": "Label Assignments",
+  "keyPrefix": "1ac",
+  "nameField": {
+   "label": "Assignment",
+   "type": "Text",
+   "required": false
+  },
+  "icon": "standard:topic2",
+  "enableSearch": false
+ }
+}

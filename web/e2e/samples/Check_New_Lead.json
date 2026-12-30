@@ -1,0 +1,138 @@
+{
+ "kind": "flow",
+ "name": "Check_New_Lead",
+ "label": "Check a new lead",
+ "active": false,
+ "body": {
+  "apiVersion": 62,
+  "label": "Check a new lead",
+  "interviewLabel": "Check a new lead {!$Flow.CurrentDateTime}",
+  "processType": "AutoLaunchedFlow",
+  "environments": [
+   "Default"
+  ],
+  "status": "Draft",
+  "description": "A task at once, and another one when the lead is still new after three days.",
+  "triggerOrder": 500,
+  "start": {
+   "connector": {
+    "targetReference": "First_Task"
+   },
+   "locationX": 50,
+   "locationY": 0,
+   "object": "Lead",
+   "recordTriggerType": "Create",
+   "triggerType": "RecordAfterSave",
+   "scheduledPaths": [
+    {
+     "connector": {
+      "targetReference": "Still_New"
+     },
+     "label": "Three days later",
+     "name": "Three_days_later",
+     "offsetNumber": 3,
+     "offsetUnit": "Days",
+     "timeSource": "RecordTriggerEvent"
+    }
+   ]
+  },
+  "decisions": [
+   {
+    "defaultConnectorLabel": "No",
+    "label": "Still New",
+    "locationX": 400,
+    "locationY": 200,
+    "name": "Still_New",
+    "rules": [
+     {
+      "conditionLogic": "and",
+      "conditions": [
+       {
+        "leftValueReference": "$Record.Status",
+        "operator": "EqualTo",
+        "rightValue": {
+         "stringValue": "New"
+        }
+       }
+      ],
+      "connector": {
+       "targetReference": "Second_Task"
+      },
+      "label": "Yes",
+      "name": "Is_New"
+     }
+    ]
+   }
+  ],
+  "recordCreates": [
+   {
+    "inputAssignments": [
+     {
+      "field": "Subject",
+      "value": {
+       "stringValue": "Look at this new lead"
+      }
+     },
+     {
+      "field": "WhoId",
+      "value": {
+       "elementReference": "$Record.Id"
+      }
+     },
+     {
+      "field": "Status",
+      "value": {
+       "stringValue": "Not Started"
+      }
+     },
+     {
+      "field": "Priority",
+      "value": {
+       "stringValue": "Normal"
+      }
+     }
+    ],
+    "label": "First Task",
+    "locationX": 200,
+    "locationY": 100,
+    "name": "First_Task",
+    "object": "Task",
+    "storeOutputAutomatically": true
+   },
+   {
+    "inputAssignments": [
+     {
+      "field": "Subject",
+      "value": {
+       "stringValue": "This lead is still new"
+      }
+     },
+     {
+      "field": "WhoId",
+      "value": {
+       "elementReference": "$Record.Id"
+      }
+     },
+     {
+      "field": "Status",
+      "value": {
+       "stringValue": "Not Started"
+      }
+     },
+     {
+      "field": "Priority",
+      "value": {
+       "stringValue": "Normal"
+      }
+     }
+    ],
+    "label": "Second Task",
+    "locationX": 600,
+    "locationY": 300,
+    "name": "Second_Task",
+    "object": "Task",
+    "storeOutputAutomatically": true
+   }
+  ]
+ }
+}

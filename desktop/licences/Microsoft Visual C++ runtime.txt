@@ -1,0 +1,14 @@
+vcruntime140.dll, vcruntime140_1.dll and msvcp140.dll (only in the Windows installer)
+Copyright (c) Microsoft Corporation. All rights reserved.
+
+These three files are Microsoft's Visual C++ runtime, version 14.51. The programs of the database need them.
+They are "Distributable Code" of Microsoft Visual Studio 2026: whoever has a validly licensed copy of it may pass
+them on, unchanged, with a program, subject to the Microsoft Software License Terms for Visual Studio:
+https://visualstudio.microsoft.com/license-terms/
+Microsoft's list of the files that may be passed on names them under "Visual C++ Runtime Files" (the folder
+VC\redist) and says: "You may not modify these files."
+https://learn.microsoft.com/en-us/visualstudio/releases/2026/redistribution
+
+These three files are not under the MIT licence of this program, nor under any other open-source licence.
+You may use them with this program. You may not change them, and whoever passes them on has to keep to
+Microsoft's terms above.

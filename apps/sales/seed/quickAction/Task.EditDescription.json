@@ -1,0 +1,23 @@
+{
+ "kind": "quickAction",
+ "name": "Task.EditDescription",
+ "label": "Edit Comments",
+ "body": {
+  "label": "Edit Comments",
+  "type": "Update",
+  "targetObject": "Task",
+  "quickActionLayout": {
+   "layoutSectionStyle": "OneColumn",
+   "quickActionLayoutColumns": [
+    {
+     "quickActionLayoutItems": [
+      {
+       "field": "Description",
+       "uiBehavior": "Edit"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

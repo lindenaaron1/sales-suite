@@ -1,0 +1,203 @@
+{
+ "kind": "page",
+ "name": "Sales_Home",
+ "label": "Sales Home",
+ "body": {
+  "type": "HomePage",
+  "sobjectType": null,
+  "masterLabel": "Sales Home",
+  "description": "The first page of the Sales app.",
+  "template": {
+   "name": "home:desktopTemplate"
+  },
+  "flexiPageRegions": [
+   {
+    "name": "top",
+    "type": "Region",
+    "itemInstances": [
+     {
+      "componentInstance": {
+       "componentName": "flexipage:reportChart",
+       "identifier": "flexipage_reportChart",
+       "componentInstanceProperties": [
+        {
+         "name": "showRefreshButton",
+         "value": "true",
+         "valueList": null
+        },
+        {
+         "name": "cacheAge",
+         "value": "1440",
+         "valueList": null
+        },
+        {
+         "name": "reportName",
+         "value": "Pipeline_by_Stage",
+         "valueList": null
+        },
+        {
+         "name": "label",
+         "value": "Pipeline by stage",
+         "valueList": null
+        }
+       ],
+       "visibilityRule": null
+      },
+      "fieldInstance": null
+     }
+    ]
+   },
+   {
+    "name": "bottomLeft",
+    "type": "Region",
+    "itemInstances": [
+     {
+      "componentInstance": {
+       "componentName": "home:taskContainer",
+       "identifier": "home_taskContainer",
+       "componentInstanceProperties": [
+        {
+         "name": "title",
+         "value": "Today's Tasks",
+         "valueList": null
+        },
+        {
+         "name": "rowsToDisplay",
+         "value": "5",
+         "valueList": null
+        },
+        {
+         "name": "startList",
+         "value": "today",
+         "valueList": null
+        },
+        {
+         "name": "todayLabel",
+         "value": "Today's Tasks",
+         "valueList": null
+        },
+        {
+         "name": "overdueLabel",
+         "value": "Overdue",
+         "valueList": null
+        },
+        {
+         "name": "allLabel",
+         "value": "All Open",
+         "valueList": null
+        },
+        {
+         "name": "emptyText",
+         "value": "No tasks due today.",
+         "valueList": null
+        }
+       ],
+       "visibilityRule": null
+      },
+      "fieldInstance": null
+     }
+    ]
+   },
+   {
+    "name": "bottomRight",
+    "type": "Region",
+    "itemInstances": [
+     {
+      "componentInstance": {
+       "componentName": "home:eventContainer",
+       "identifier": "home_eventContainer",
+       "componentInstanceProperties": [
+        {
+         "name": "title",
+         "value": "Today's Events",
+         "valueList": null
+        },
+        {
+         "name": "rowsToDisplay",
+         "value": "5",
+         "valueList": null
+        },
+        {
+         "name": "showNew",
+         "value": "true",
+         "valueList": null
+        },
+        {
+         "name": "emptyText",
+         "value": "No more events today.",
+         "valueList": null
+        }
+       ],
+       "visibilityRule": null
+      },
+      "fieldInstance": null
+     }
+    ]
+   },
+   {
+    "name": "sidebar",
+    "type": "Region",
+    "itemInstances": [
+     {
+      "componentInstance": {
+       "componentName": "home:recentRecordContainer",
+       "identifier": "home_recentRecordContainer",
+       "componentInstanceProperties": [
+        {
+         "name": "title",
+         "value": "Recent Records",
+         "valueList": null
+        },
+        {
+         "name": "entityNames",
+         "value": null,
+         "valueList": {
+          "valueListItems": []
+         }
+        },
+        {
+         "name": "rowsToDisplay",
+         "value": "5",
+         "valueList": null
+        },
+        {
+         "name": "emptyText",
+         "value": "Records you view show here.",
+         "valueList": null
+        }
+       ],
+       "visibilityRule": null
+      },
+      "fieldInstance": null
+     },
+     {
+      "componentInstance": {
+       "componentName": "home:topDealsContainer",
+       "identifier": "home_topDealsContainer",
+       "componentInstanceProperties": [
+        {
+         "name": "title",
+         "value": "Key Deals - Recent Opportunities",
+         "valueList": null
+        },
+        {
+         "name": "rowsToDisplay",
+         "value": "5",
+         "valueList": null
+        },
+        {
+         "name": "emptyText",
+         "value": "Records you view show here.",
+         "valueList": null
+        }
+       ],
+       "visibilityRule": null
+      },
+      "fieldInstance": null
+     }
+    ]
+   }
+  ]
+ },
+ "active": true
+}

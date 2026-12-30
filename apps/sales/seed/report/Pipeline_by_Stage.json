@@ -1,0 +1,63 @@
+{
+ "kind": "report",
+ "name": "Pipeline_by_Stage",
+ "label": "Pipeline by stage",
+ "body": {
+  "name": "Pipeline by stage",
+  "description": "Open opportunities with their amounts, grouped by stage.",
+  "folder": "Sales_Reports",
+  "format": "Summary",
+  "scope": "organization",
+  "showDetails": true,
+  "showGrandTotal": true,
+  "showSubTotals": true,
+  "reportType": "Opportunity",
+  "columns": [
+   {
+    "field": "Name"
+   },
+   {
+    "field": "Account.Name"
+   },
+   {
+    "field": "Amount",
+    "aggregateTypes": [
+     "Sum"
+    ]
+   },
+   {
+    "field": "CloseDate"
+   },
+   {
+    "field": "Probability"
+   }
+  ],
+  "groupingsDown": [
+   {
+    "field": "StageName",
+    "sortOrder": "Asc"
+   }
+  ],
+  "filter": {
+   "criteriaItems": [
+    {
+     "column": "IsClosed",
+     "operator": "equals",
+     "value": "False"
+    }
+   ]
+  },
+  "chart": {
+   "chartType": "Bar",
+   "groupingColumn": "StageName",
+   "chartSummaries": [
+    {
+     "aggregate": "Sum",
+     "column": "Amount"
+    }
+   ],
+   "title": "Pipeline by stage",
+   "showValues": true
+  }
+ }
+}

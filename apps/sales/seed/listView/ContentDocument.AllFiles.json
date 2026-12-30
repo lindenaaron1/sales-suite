@@ -1,0 +1,19 @@
+{
+ "kind": "listView",
+ "name": "ContentDocument.AllFiles",
+ "label": "All Files",
+ "body": {
+  "label": "All Files",
+  "filterScope": "Everything",
+  "columns": [
+   "Title",
+   "Owner.Name",
+   "LastModifiedDate",
+   "FileType",
+   "ContentSize"
+  ],
+  "filters": [],
+  "sortField": "LastModifiedDate",
+  "sortOrder": "Desc"
+ }
+}

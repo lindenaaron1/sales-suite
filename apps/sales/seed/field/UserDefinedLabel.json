@@ -1,0 +1,15 @@
+[
+ {
+  "kind": "field",
+  "name": "UserDefinedLabel.TotalAssignments",
+  "label": "Total Assignments",
+  "body": {
+   "fullName": "TotalAssignments",
+   "label": "Total Assignments",
+   "custom": false,
+   "type": "Summary",
+   "summaryForeignKey": "UserDefinedLabelAssignment.LabelId",
+   "summaryOperation": "count"
+  }
+ }
+]

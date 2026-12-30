@@ -1,0 +1,171 @@
+{
+ "kind": "flow",
+ "name": "Tell_Owner",
+ "label": "Tell the owner about new leads",
+ "active": true,
+ "body": {
+  "apiVersion": 62,
+  "label": "Tell the owner about new leads",
+  "interviewLabel": "Tell the owner {!$Flow.CurrentDateTime}",
+  "processType": "AutoLaunchedFlow",
+  "environments": [
+   "Default"
+  ],
+  "status": "Active",
+  "description": "Writes one e-mail with the new leads. When it fails, a task says so.",
+  "start": {
+   "connector": {
+    "targetReference": "Get_Leads"
+   },
+   "locationX": 50,
+   "locationY": 0
+  },
+  "variables": [
+   {
+    "dataType": "String",
+    "isCollection": false,
+    "isInput": true,
+    "isOutput": false,
+    "name": "address"
+   },
+   {
+    "dataType": "String",
+    "isCollection": false,
+    "isInput": false,
+    "isOutput": true,
+    "name": "lines"
+   }
+  ],
+  "recordLookups": [
+   {
+    "assignNullValuesIfNoRecordsFound": false,
+    "connector": {
+     "targetReference": "Each_Lead"
+    },
+    "filterLogic": "and",
+    "filters": [
+     {
+      "field": "Status",
+      "operator": "EqualTo",
+      "value": {
+       "stringValue": "New"
+      }
+     }
+    ],
+    "getFirstRecordOnly": false,
+    "label": "Get Leads",
+    "locationX": 200,
+    "locationY": 100,
+    "name": "Get_Leads",
+    "object": "Lead",
+    "storeOutputAutomatically": true
+   }
+  ],
+  "loops": [
+   {
+    "collectionReference": "Get_Leads",
+    "iterationOrder": "Asc",
+    "label": "Each Lead",
+    "locationX": 400,
+    "locationY": 100,
+    "name": "Each_Lead",
+    "nextValueConnector": {
+     "targetReference": "Add_Line"
+    },
+    "noMoreValuesConnector": {
+     "targetReference": "Write_Mail"
+    }
+   }
+  ],
+  "assignments": [
+   {
+    "assignmentItems": [
+     {
+      "assignToReference": "lines",
+      "operator": "Add",
+      "value": {
+       "stringValue": "{!Each_Lead.Company}: {!Each_Lead.Name}\n"
+      }
+     }
+    ],
+    "connector": {
+     "targetReference": "Each_Lead"
+    },
+    "label": "Add Line",
+    "locationX": 400,
+    "locationY": 300,
+    "name": "Add_Line"
+   }
+  ],
+  "actionCalls": [
+   {
+    "actionName": "emailSimple",
+    "actionType": "emailSimple",
+    "faultConnector": {
+     "targetReference": "Say_So"
+    },
+    "inputParameters": [
+     {
+      "name": "emailAddresses",
+      "value": {
+       "elementReference": "address"
+      }
+     },
+     {
+      "name": "emailSubject",
+      "value": {
+       "stringValue": "New leads"
+      }
+     },
+     {
+      "name": "emailBody",
+      "value": {
+       "elementReference": "lines"
+      }
+     }
+    ],
+    "label": "Write the e-mail",
+    "locationX": 600,
+    "locationY": 100,
+    "name": "Write_Mail",
+    "storeOutputAutomatically": true
+   }
+  ],
+  "recordCreates": [
+   {
+    "inputAssignments": [
+     {
+      "field": "Subject",
+      "value": {
+       "stringValue": "The e-mail about new leads failed"
+      }
+     },
+     {
+      "field": "Description",
+      "value": {
+       "elementReference": "$Flow.FaultMessage"
+      }
+     },
+     {
+      "field": "Status",
+      "value": {
+       "stringValue": "Not Started"
+      }
+     },
+     {
+      "field": "Priority",
+      "value": {
+       "stringValue": "High"
+      }
+     }
+    ],
+    "label": "Say So",
+    "locationX": 800,
+    "locationY": 200,
+    "name": "Say_So",
+    "object": "Task",
+    "storeOutputAutomatically": true
+   }
+  ]
+ }
+}

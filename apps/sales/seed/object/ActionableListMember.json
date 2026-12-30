@@ -1,0 +1,18 @@
+{
+ "kind": "object",
+ "name": "ActionableListMember",
+ "label": "Actionable List Member",
+ "body": {
+  "label": "Actionable List Member",
+  "pluralLabel": "Actionable List Members",
+  "keyPrefix": "11y",
+  "nameField": {
+   "label": "Member",
+   "type": "Text",
+   "required": false
+  },
+  "icon": "standard:actions_and_buttons",
+  "enableSearch": false,
+  "hasOwner": false
+ }
+}

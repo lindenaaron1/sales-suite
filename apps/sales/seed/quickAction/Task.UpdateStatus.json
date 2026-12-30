@@ -1,0 +1,23 @@
+{
+ "kind": "quickAction",
+ "name": "Task.UpdateStatus",
+ "label": "Change Status",
+ "body": {
+  "label": "Change Status",
+  "type": "Update",
+  "targetObject": "Task",
+  "quickActionLayout": {
+   "layoutSectionStyle": "OneColumn",
+   "quickActionLayoutColumns": [
+    {
+     "quickActionLayoutItems": [
+      {
+       "field": "Status",
+       "uiBehavior": "Required"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

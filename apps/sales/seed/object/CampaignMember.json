@@ -1,0 +1,18 @@
+{
+ "kind": "object",
+ "name": "CampaignMember",
+ "label": "Campaign Member",
+ "body": {
+  "label": "Campaign Member",
+  "pluralLabel": "Campaign Members",
+  "keyPrefix": "00v",
+  "nameField": {
+   "name": "Name",
+   "label": "Name"
+  },
+  "icon": "standard:campaign_members",
+  "enableSearch": false,
+  "hasOwner": false,
+  "layoutAssignment": "Campaign Member Layout"
+ }
+}

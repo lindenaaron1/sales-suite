@@ -1,0 +1,10 @@
+{
+ "kind": "tab",
+ "name": "standard-Account",
+ "label": "Accounts",
+ "body": {
+  "label": "Accounts",
+  "object": "Account",
+  "icon": "standard:account"
+ }
+}

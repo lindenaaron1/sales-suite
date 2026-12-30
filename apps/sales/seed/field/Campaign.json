@@ -1,0 +1,383 @@
+[
+ {
+  "kind": "field",
+  "name": "Campaign.ParentId",
+  "label": "Parent Campaign",
+  "body": {
+   "fullName": "ParentId",
+   "label": "Parent Campaign",
+   "custom": false,
+   "type": "Lookup",
+   "referenceTo": "Campaign",
+   "relationshipName": "Parent"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Campaign.Type",
+  "label": "Type",
+  "body": {
+   "fullName": "Type",
+   "label": "Type",
+   "custom": false,
+   "type": "Picklist",
+   "valueSet": {
+    "restricted": false,
+    "valueSetDefinition": {
+     "sorted": false,
+     "value": [
+      {
+       "valueName": "Advertisement",
+       "label": "Advertisement",
+       "default": false
+      },
+      {
+       "valueName": "Email",
+       "label": "Email",
+       "default": true
+      },
+      {
+       "valueName": "Event",
+       "label": "Event",
+       "default": false
+      },
+      {
+       "valueName": "Webinar",
+       "label": "Webinar",
+       "default": false
+      },
+      {
+       "valueName": "Direct Mail",
+       "label": "Direct Mail",
+       "default": false
+      },
+      {
+       "valueName": "Referral Program",
+       "label": "Referral Program",
+       "default": false
+      },
+      {
+       "valueName": "Other",
+       "label": "Other",
+       "default": false
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Campaign.Status",
+  "label": "Status",
+  "body": {
+   "fullName": "Status",
+   "label": "Status",
+   "custom": false,
+   "type": "Picklist",
+   "valueSet": {
+    "restricted": false,
+    "valueSetDefinition": {
+     "sorted": false,
+     "value": [
+      {
+       "valueName": "Planned",
+       "label": "Planned",
+       "default": true
+      },
+      {
+       "valueName": "In Progress",
+       "label": "In Progress",
+       "default": false
+      },
+      {
+       "valueName": "Completed",
+       "label": "Completed",
+       "default": false
+      },
+      {
+       "valueName": "Canceled",
+       "label": "Canceled",
+       "default": false
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Campaign.IsActive",
+  "label": "Active",
+  "body": {
+   "fullName": "IsActive",
+   "label": "Active",
+   "custom": false,
+   "type": "Checkbox",
+   "defaultValue": "false"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Campaign.StartDate",
+  "label": "Start Date",
+  "body": {
+   "fullName": "StartDate",
+   "label": "Start Date",
+   "custom": false,
+   "type": "Date"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Campaign.EndDate",
+  "label": "End Date",
+  "body": {
+   "fullName": "EndDate",
+   "label": "End Date",
+   "custom": false,
+   "type": "Date"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Campaign.NumberSent",
+  "label": "Number Sent",
+  "body": {
+   "fullName": "NumberSent",
+   "label": "Number Sent",
+   "custom": false,
+   "type": "Number",
+   "precision": 18,
+   "scale": 0
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Campaign.ExpectedResponse",
+  "label": "Expected Response (%)",
+  "body": {
+   "fullName": "ExpectedResponse",
+   "label": "Expected Response (%)",
+   "custom": false,
+   "type": "Percent",
+   "precision": 10,
+   "scale": 2
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Campaign.ExpectedRevenue",
+  "label": "Expected Revenue",
+  "body": {
+   "fullName": "ExpectedRevenue",
+   "label": "Expected Revenue",
+   "custom": false,
+   "type": "Currency",
+   "precision": 18,
+   "scale": 0
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Campaign.BudgetedCost",
+  "label": "Budgeted Cost",
+  "body": {
+   "fullName": "BudgetedCost",
+   "label": "Budgeted Cost",
+   "custom": false,
+   "type": "Currency",
+   "precision": 18,
+   "scale": 0
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Campaign.ActualCost",
+  "label": "Actual Cost",
+  "body": {
+   "fullName": "ActualCost",
+   "label": "Actual Cost",
+   "custom": false,
+   "type": "Currency",
+   "precision": 18,
+   "scale": 0
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Campaign.Description",
+  "label": "Description",
+  "body": {
+   "fullName": "Description",
+   "label": "Description",
+   "custom": false,
+   "type": "LongTextArea",
+   "length": 32000,
+   "visibleLines": 4
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Campaign.OwnerId",
+  "label": "Campaign Owner",
+  "body": {
+   "fullName": "OwnerId",
+   "label": "Campaign Owner",
+   "custom": false,
+   "type": "Lookup",
+   "referenceTo": "User",
+   "relationshipName": "Owner",
+   "required": true
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Campaign.NumberOfLeads",
+  "label": "Leads in Campaign",
+  "body": {
+   "fullName": "NumberOfLeads",
+   "label": "Leads in Campaign",
+   "custom": false,
+   "type": "Summary",
+   "summaryForeignKey": "CampaignMember.CampaignId",
+   "summaryOperation": "count",
+   "summaryFilterItems": [
+    {
+     "field": "CampaignMember.LeadId",
+     "operation": "notEqual",
+     "value": ""
+    }
+   ]
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Campaign.NumberOfContacts",
+  "label": "Contacts in Campaign",
+  "body": {
+   "fullName": "NumberOfContacts",
+   "label": "Contacts in Campaign",
+   "custom": false,
+   "type": "Summary",
+   "summaryForeignKey": "CampaignMember.CampaignId",
+   "summaryOperation": "count",
+   "summaryFilterItems": [
+    {
+     "field": "CampaignMember.ContactId",
+     "operation": "notEqual",
+     "value": ""
+    }
+   ]
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Campaign.NumberOfResponses",
+  "label": "Responses in Campaign",
+  "body": {
+   "fullName": "NumberOfResponses",
+   "label": "Responses in Campaign",
+   "custom": false,
+   "type": "Summary",
+   "summaryForeignKey": "CampaignMember.CampaignId",
+   "summaryOperation": "count",
+   "summaryFilterItems": [
+    {
+     "field": "CampaignMember.HasResponded",
+     "operation": "equals",
+     "value": "True"
+    }
+   ]
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Campaign.NumberOfOpportunities",
+  "label": "Opportunities in Campaign",
+  "body": {
+   "fullName": "NumberOfOpportunities",
+   "label": "Opportunities in Campaign",
+   "custom": false,
+   "type": "Summary",
+   "summaryForeignKey": "Opportunity.CampaignId",
+   "summaryOperation": "count"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Campaign.NumberOfWonOpportunities",
+  "label": "Won Opportunities in Campaign",
+  "body": {
+   "fullName": "NumberOfWonOpportunities",
+   "label": "Won Opportunities in Campaign",
+   "custom": false,
+   "type": "Summary",
+   "summaryForeignKey": "Opportunity.CampaignId",
+   "summaryOperation": "count",
+   "summaryFilterItems": [
+    {
+     "field": "Opportunity.IsWon",
+     "operation": "equals",
+     "value": "True"
+    }
+   ]
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Campaign.AmountAllOpportunities",
+  "label": "Value of Opportunities in Campaign",
+  "body": {
+   "fullName": "AmountAllOpportunities",
+   "label": "Value of Opportunities in Campaign",
+   "custom": false,
+   "type": "Summary",
+   "summaryForeignKey": "Opportunity.CampaignId",
+   "summaryOperation": "sum",
+   "summarizedField": "Opportunity.Amount"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Campaign.AmountWonOpportunities",
+  "label": "Value of Won Opportunities in Campaign",
+  "body": {
+   "fullName": "AmountWonOpportunities",
+   "label": "Value of Won Opportunities in Campaign",
+   "custom": false,
+   "type": "Summary",
+   "summaryForeignKey": "Opportunity.CampaignId",
+   "summaryOperation": "sum",
+   "summarizedField": "Opportunity.Amount",
+   "summaryFilterItems": [
+    {
+     "field": "Opportunity.IsWon",
+     "operation": "equals",
+     "value": "True"
+    }
+   ]
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Campaign.LastActivityDate",
+  "label": "Last Activity",
+  "body": {
+   "fullName": "LastActivityDate",
+   "label": "Last Activity",
+   "custom": false,
+   "type": "Summary",
+   "summaryForeignKey": "Task.WhatId",
+   "summaryOperation": "max",
+   "summarizedField": "Task.ActivityDate",
+   "summaryFilterItems": [
+    {
+     "field": "Task.IsClosed",
+     "operation": "equals",
+     "value": "True"
+    }
+   ]
+  }
+ }
+]

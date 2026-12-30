@@ -1,0 +1,133 @@
+{
+ "kind": "layout",
+ "name": "Task.Task Layout",
+ "label": "Task Layout",
+ "body": {
+  "layoutSections": [
+   {
+    "label": "Task Information",
+    "customLabel": true,
+    "detailHeading": true,
+    "editHeading": true,
+    "style": "TwoColumnsTopToBottom",
+    "layoutColumns": [
+     {
+      "layoutItems": [
+       {
+        "behavior": "Required",
+        "field": "OwnerId"
+       },
+       {
+        "behavior": "Required",
+        "field": "Subject"
+       },
+       {
+        "behavior": "Edit",
+        "field": "ActivityDate"
+       },
+       {
+        "behavior": "Edit",
+        "field": "Type"
+       }
+      ]
+     },
+     {
+      "layoutItems": [
+       {
+        "behavior": "Edit",
+        "field": "WhoId"
+       },
+       {
+        "behavior": "Edit",
+        "field": "WhatId"
+       },
+       {
+        "behavior": "Required",
+        "field": "Status"
+       },
+       {
+        "behavior": "Required",
+        "field": "Priority"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Comments",
+    "customLabel": true,
+    "detailHeading": true,
+    "editHeading": true,
+    "style": "OneColumn",
+    "layoutColumns": [
+     {
+      "layoutItems": [
+       {
+        "behavior": "Edit",
+        "field": "Description"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Contact Details",
+    "customLabel": true,
+    "detailHeading": true,
+    "editHeading": true,
+    "style": "TwoColumnsTopToBottom",
+    "layoutColumns": [
+     {
+      "layoutItems": [
+       {
+        "behavior": "Readonly",
+        "field": "Phone"
+       }
+      ]
+     },
+     {
+      "layoutItems": [
+       {
+        "behavior": "Readonly",
+        "field": "Email"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "System Information",
+    "customLabel": true,
+    "detailHeading": true,
+    "editHeading": true,
+    "style": "TwoColumnsTopToBottom",
+    "layoutColumns": [
+     {
+      "layoutItems": [
+       {
+        "behavior": "Readonly",
+        "field": "CreatedById"
+       }
+      ]
+     },
+     {
+      "layoutItems": [
+       {
+        "behavior": "Readonly",
+        "field": "LastModifiedById"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "relatedLists": [
+   {
+    "relatedList": "RelatedEntityHistoryList"
+   },
+   {
+    "relatedList": "RelatedFileList"
+   }
+  ]
+ }
+}

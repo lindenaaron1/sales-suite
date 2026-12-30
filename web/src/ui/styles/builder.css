@@ -1,0 +1,61 @@
+/* The App Builder's frame */
+.sf-builder { display: grid; grid-template-rows: var(--sf-builder-top-height) var(--sf-builder-toolbar-height) minmax(0, 1fr); height: 100vh; }
+.sf-builder-header { display: flex; align-items: stretch; height: var(--sf-builder-top-height); background: var(--sf-builder-top); color: #fff; font-size: 13px; }
+.sf-builder-header button, .slds-button.sf-builder-menu { display: flex; align-items: center; gap: 6px; padding: 0 16px; border: 0; border-radius: 0; background: transparent; color: #fff; font-size: 13px; line-height: 1; height: 100%; cursor: pointer; }
+.sf-builder-header button:hover, .sf-builder-header button:focus, .slds-button.sf-builder-menu:hover, .slds-button.sf-builder-menu:focus { background: rgba(255, 255, 255, 0.12); color: #fff; }
+.sf-builder-header button:focus-visible { box-shadow: inset 0 0 0 2px #fff; outline: 0; }
+.sf-builder-back { border-right: 1px solid rgba(255, 255, 255, 0.24) !important; }
+.sf-builder-back .slds-button__icon { fill: #fff; width: 16px; height: 16px; }
+.sf-builder-name { display: flex; align-items: center; gap: 8px; padding: 0 16px; border-right: 1px solid rgba(255, 255, 255, 0.24); }
+.sf-builder-header .slds-icon { fill: #fff; }
+.slds-button.sf-builder-menu { border-right: 1px solid rgba(255, 255, 255, 0.24); }
+.slds-button.sf-builder-menu .slds-button__icon { width: 14px; height: 14px; }
+.sf-builder-dropdown .slds-dropdown__item > a { padding-left: 36px; }
+.sf-builder-dropdown .sf-menu-header { font-weight: 400; letter-spacing: 1px; }
+.sf-builder-dropdown .slds-has-divider_top-space { margin-bottom: 0; padding: 0; }
+.sf-builder-dropdown .slds-has-divider_top-space ~ .slds-dropdown__item { background: var(--sf-neutral-95); }
+.sf-builder-dropdown .slds-has-divider_top-space ~ .slds-dropdown__item > a { padding-left: 12px; color: var(--sf-link); }
+.sf-builder-dropdown .slds-has-divider_top-space ~ .slds-dropdown__item .slds-icon { fill: var(--sf-neutral-10); }
+.sf-builder-title { flex: 1; align-self: center; padding: 0 16px; font-size: 13px; }
+.sf-builder-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; height: var(--sf-builder-toolbar-height); padding: 0 16px; background: #fff; border-bottom: 1px solid var(--sf-line-strong); color: var(--sf-builder-toolbar-text); font-size: 13px; }
+.sf-toolbar-part { display: flex; align-items: center; gap: 8px; min-width: 0; }
+
+.sf-panel { position: relative; display: flex; flex-direction: column; min-height: 0; height: 100%; background: #fff; color: var(--sf-value); }
+.sf-panel_left { border-right: 1px solid var(--sf-line-strong); }
+.sf-panel_right { border-left: 1px solid var(--sf-line-strong); }
+.sf-panel-head { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 12px; border-bottom: 1px solid var(--sf-line); }
+.sf-panel-head h2 { flex: 1; color: var(--sf-title); font-size: 16px; }
+.sf-panel-body { flex: 1; min-height: 0; overflow-y: auto; padding: 12px; }
+/* A component in the palette: drag it, or pick it up with the space bar. */
+.sf-palette-item.slds-button { display: flex; align-items: center; gap: 8px; width: 100%; padding: 6px 4px; border-radius: 4px; color: var(--sf-builder-panel-text); font-size: 13px; font-weight: 400; line-height: 1.5; text-align: left; cursor: grab; touch-action: none; }
+.sf-palette-item.slds-button:hover { background: var(--sf-neutral-hover); }
+.sf-panel-foot { padding: 12px; border-top: 1px solid var(--sf-line); }
+.sf-panel-resizer { position: absolute; top: 0; bottom: 0; width: 8px; cursor: col-resize; touch-action: none; z-index: 2; }
+.sf-panel-resizer_left { right: -4px; }
+.sf-panel-resizer_right { left: -4px; }
+.sf-panel-resizer:hover, .sf-panel-resizer:focus { background: linear-gradient(90deg, transparent 3px, var(--sf-brand) 3px, var(--sf-brand) 5px, transparent 5px); outline: 0; }
+:root.sf-builder-look .sf-panel .slds-form-element__label { color: var(--sf-builder-panel-text); font-weight: 400; }
+.sf-builder-toolbar .slds-button_neutral:not(:disabled) { border-color: var(--sf-toolbar-button-border); }
+
+.sf-canvas-item { position: relative; }
+.sf-canvas-item:focus { outline: 0; }
+.sf-canvas-content { pointer-events: none; }
+.sf-canvas-content [data-dnd-drop], .sf-canvas-content .sf-canvas-item { pointer-events: auto; }
+.sf-canvas-item::after { content: ''; position: absolute; inset: 0; border: 2px solid transparent; pointer-events: none; }
+.sf-canvas-item:hover::after, .sf-canvas-item:focus-visible::after { border: 1px dashed var(--sf-builder-selected); }
+.sf-canvas-item_on::after { border: 2px solid var(--sf-builder-selected) !important; }
+.sf-canvas-item > i { display: none; position: absolute; width: 8px; height: 8px; border-radius: 50%; background: #fff; border: 2px solid var(--sf-builder-selected); z-index: 3; }
+.sf-canvas-item_on > i { display: block; }
+.sf-canvas-item > i:nth-of-type(1) { left: -3px; top: -3px; }
+.sf-canvas-item > i:nth-of-type(2) { right: -3px; top: -3px; }
+.sf-canvas-item > i:nth-of-type(3) { left: -3px; bottom: -3px; }
+.sf-canvas-item > i:nth-of-type(4) { right: -3px; bottom: -3px; }
+.sf-canvas-tag { display: none; position: absolute; right: 8px; top: 0; z-index: 4; align-items: center; background: var(--sf-builder-selected); color: var(--sf-neutral-10); font-size: 12px; border-radius: 0 0 4px 4px; }
+.sf-canvas-item_on > .sf-canvas-tag { display: flex; }
+.sf-canvas-item:hover > .sf-canvas-tag { display: flex; }
+.sf-canvas-item:has(.sf-canvas-item:hover) > .sf-canvas-tag { display: none; }
+.sf-canvas-item_on:has(.sf-canvas-item:hover) > .sf-canvas-tag { display: flex; }
+.sf-canvas-handle { display: flex; align-items: center; gap: 4px; padding: 2px 8px; cursor: grab; touch-action: none; }
+.sf-canvas-tag button { display: flex; padding: 4px; border: 0; background: transparent; cursor: pointer; }
+.sf-empty-region { display: flex; align-items: center; justify-content: center; min-height: 80px; padding: 16px; border: 1px dashed var(--sf-line-strong); background: var(--sf-neutral-90); color: var(--sf-weak); }
+.sf-empty-region_over { border-color: var(--sf-builder-selected); background: var(--sf-blue-95); }

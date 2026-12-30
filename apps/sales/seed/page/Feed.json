@@ -1,0 +1,47 @@
+{
+ "kind": "page",
+ "name": "Feed",
+ "label": "Feed",
+ "body": {
+  "type": "AppPage",
+  "sobjectType": null,
+  "masterLabel": "Feed",
+  "description": "The newest posts about all records.",
+  "template": {
+   "name": "flexipage:defaultAppHomeTemplate"
+  },
+  "flexiPageRegions": [
+   {
+    "name": "main",
+    "type": "Region",
+    "itemInstances": [
+     {
+      "componentInstance": {
+       "componentName": "forceChatter:publisher",
+       "identifier": "forceChatter_publisher",
+       "componentInstanceProperties": [],
+       "visibilityRule": null
+      },
+      "fieldInstance": null
+     },
+     {
+      "componentInstance": {
+       "componentName": "forceChatter:exposedFeed",
+       "identifier": "forceChatter_exposedFeed",
+       "componentInstanceProperties": [
+        {
+         "name": "feedType",
+         "value": "Company",
+         "valueList": null
+        }
+       ],
+       "visibilityRule": null
+      },
+      "fieldInstance": null
+     }
+    ]
+   }
+  ]
+ },
+ "active": true
+}

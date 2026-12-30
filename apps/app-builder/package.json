@@ -1,0 +1,23 @@
+{
+  "name": "@sales-suite/app-builder",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The App Builder: the routes that change designs.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@sales-suite/platform": "1.0.0",
+    "fastify": "5.12.10"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@electric-sql/pglite": "0.6.4"
+  },
+  "license": "MIT"
+}

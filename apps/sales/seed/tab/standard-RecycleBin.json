@@ -1,0 +1,10 @@
+{
+ "kind": "tab",
+ "name": "standard-RecycleBin",
+ "label": "Recycle Bin",
+ "body": {
+  "label": "Recycle Bin",
+  "component": "recyclebin",
+  "icon": "standard:recycle_bin"
+ }
+}

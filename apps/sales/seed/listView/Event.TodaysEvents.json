@@ -1,0 +1,27 @@
+{
+ "kind": "listView",
+ "name": "Event.TodaysEvents",
+ "label": "Today's Events",
+ "body": {
+  "label": "Today's Events",
+  "filterScope": "Everything",
+  "columns": [
+   "Subject",
+   "Who.Name",
+   "What.Name",
+   "StartDateTime",
+   "EndDateTime",
+   "Location",
+   "Owner.Alias"
+  ],
+  "filters": [
+   {
+    "field": "StartDateTime",
+    "operation": "equals",
+    "value": "TODAY"
+   }
+  ],
+  "sortField": "StartDateTime",
+  "sortOrder": "Asc"
+ }
+}

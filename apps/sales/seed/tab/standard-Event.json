@@ -1,0 +1,10 @@
+{
+ "kind": "tab",
+ "name": "standard-Event",
+ "label": "Calendar",
+ "body": {
+  "label": "Calendar",
+  "object": "Event",
+  "icon": "standard:event"
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "kind": "listView",
+ "name": "Task.OpenTasks",
+ "label": "Open Tasks",
+ "body": {
+  "label": "Open Tasks",
+  "filterScope": "Everything",
+  "columns": [
+   "Subject",
+   "Who.Name",
+   "What.Name",
+   "ActivityDate",
+   "Status",
+   "Priority",
+   "Owner.Alias"
+  ],
+  "filters": [
+   {
+    "field": "IsClosed",
+    "operation": "equals",
+    "value": "False"
+   }
+  ],
+  "sortField": "ActivityDate",
+  "sortOrder": "Asc"
+ }
+}

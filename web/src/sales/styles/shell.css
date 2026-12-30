@@ -1,0 +1,60 @@
+/* The frame around the pages. */
+.dl-app { display: flex; flex-direction: column; height: 100vh; }
+/* Printable View: the page alone, in its whole length. */
+@media print {
+  .sf-area .dl-app, .sf-area .dl-app > .sf-frame, .dl-list, .sf-area .dl-list-card.slds-card, .dl-list-body, .dl-list-main, .dl-list-table-box, .dl-list-table-box > .dl-list-table { display: block; height: auto; min-height: 0; }
+  .sf-area .dl-app .sf-frame > :not(.sf-frame-main), .sf-composer, .sf-toasts, .sf-area .slds-backdrop, .sf-area .slds-button-group-list, .sf-area .slds-button-group, .dl-side-panel, .dl-list-search { display: none !important; }
+  .sf-area .sf-frame-main, .sf-area .sf-table-box { overflow: visible !important; height: auto !important; max-height: none !important; padding: 0; background: #fff; }
+  .sf-area .sf-table-box table { width: 100% !important; table-layout: auto; }
+  .sf-area .sf-table-box th, .sf-area .sf-table-box td { position: static !important; width: auto !important; }
+}
+.sf-area .dl-app > .sf-frame { flex: 1; min-height: 0; height: auto; }
+.dl-waiting { grid-row: 1 / -1; }
+/* An app without utilities has no bar at the bottom. */
+.sf-area .dl-app > .sf-frame:has(> .dl-utilities_none) { grid-template-rows: var(--sf-header-height) var(--sf-nav-height) minmax(0, 1fr) 0; }
+.sf-area .dl-utilities_centered .slds-utility-bar { justify-content: center; }
+.dl-nav { display: flex; align-items: stretch; background: var(--sf-nav); }
+.dl-nav > .sf-nav-bar { flex: 1; min-width: 0; }
+.dl-app-menu { display: flex; align-items: center; padding-left: 12px; }
+.sf-area .dl-app-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 16px 0; }
+/* The colour of the app's own settings. */
+.sf-area .dl-branded .sf-nav-tab_on::after { background: var(--dl-app-color); }
+.sf-area .dl-branded .dl-app-menu .slds-button__icon { fill: var(--dl-app-color); }
+.dl-app-logo { display: block; max-width: 140px; max-height: 32px; }
+.sf-area .dl-logo { font-size: 16px; font-weight: 700; color: var(--sf-title); text-decoration: none; white-space: nowrap; }
+.sf-area .dl-avatar { border-radius: 50%; line-height: 1; }
+.dl-person-card.slds-popover { width: 352px; max-width: none; }
+.dl-person-card > .slds-popover__body { padding: 0 0 8px; }
+.dl-person { display: flex; gap: 12px; padding: 12px 12px 24px; color: var(--sf-title); }
+.dl-person p:last-child { display: flex; align-items: center; gap: 16px; }
+.sf-area .dl-person p > * + * { margin-left: 0; }
+.sf-area .dl-person-name { font-size: 16px; color: var(--sf-title); }
+.sf-area .dl-person-card h3 { padding: 5px 16px; border-block: 1px solid var(--sf-line-strong); background: var(--sf-page); color: var(--sf-title); font-size: 12px; text-transform: uppercase; }
+.dl-density { display: flex; align-items: center; gap: 8px; width: 100%; height: 33px; padding: 0 12px; border: 0; background: transparent; color: var(--sf-title); font-weight: 700; text-align: left; cursor: pointer; }
+.dl-density:hover, .dl-density:focus-visible { background: var(--sf-neutral-hover); outline: 0; }
+.dl-density > span { width: 16px; }
+.dl-notices-all { text-align: right; }
+.sf-area .dl-notice { display: flex; flex-direction: column; align-items: flex-start; width: 100%; padding-left: 16px; line-height: 1.4; text-align: left; color: var(--sf-value); white-space: normal; }
+.sf-area .dl-notice .slds-indicator_unread { left: 0; top: 5px; }
+.dl-held { padding: 8px 16px; overflow-wrap: anywhere; }
+.dl-held .sf-inline-alert { max-height: 40vh; overflow-y: auto; }
+.dl-held-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+.dl-notices { max-height: 60vh; overflow-y: auto; }
+.sf-area .dl-notice-at { font-size: 12px; color: var(--sf-weak); }
+
+/* "Edit Sales App Navigation Items". */
+.dl-nav-edit-head { display: flex; align-items: center; justify-content: space-between; margin: 16px 0 8px; }
+.sf-area .dl-nav-edit-head h3 { font-weight: 700; text-transform: uppercase; font-size: 12px; color: var(--sf-weak); }
+.dl-nav-edit-row { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 4px 8px; border: 1px solid var(--sf-line); border-radius: 4px; background: var(--sf-card); margin-bottom: 4px; }
+.dl-nav-grip { cursor: grab; display: inline-flex; padding: 4px; }
+.dl-add-items { display: grid; grid-template-columns: 192px minmax(0, 1fr); gap: 16px; min-height: 360px; }
+.dl-add-list { max-height: 320px; overflow-y: auto; border: 1px solid var(--sf-line); border-radius: 4px; }
+
+/* The other panels of the utility bar. */
+.dl-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--sf-line); }
+.sf-area .dl-panel-head > .slds-select { width: auto; }
+.sf-area .dl-panel-note { display: flex; flex-direction: column; min-height: 100%; }
+.sf-area .dl-panel-note > .dl-note-page.slds-card { flex: 1; min-height: 0; border: 0; box-shadow: none; }
+.dl-panel-note .dl-note-foot { flex-wrap: wrap; }
+
+.sf-area .dl-starred .slds-button__icon { fill: var(--sf-star); }

@@ -1,0 +1,31 @@
+{
+ "kind": "searchLayout",
+ "name": "Contact.Search",
+ "label": "Contact Search",
+ "body": {
+  "object": "Contact",
+  "searchFields": [
+   "Name",
+   "Email",
+   "Phone",
+   "MobilePhone",
+   "Title"
+  ],
+  "searchResults": {
+   "fields": [
+    "Name",
+    "Account.Name",
+    "Title",
+    "Phone",
+    "Email",
+    "Owner.Alias"
+   ]
+  },
+  "lookupDialog": {
+   "fields": [
+    "Name",
+    "Account.Name"
+   ]
+  }
+ }
+}

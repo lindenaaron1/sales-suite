@@ -1,0 +1,23 @@
+{
+ "kind": "quickAction",
+ "name": "Task.Defer",
+ "label": "Change Date",
+ "body": {
+  "label": "Change Date",
+  "type": "Update",
+  "targetObject": "Task",
+  "quickActionLayout": {
+   "layoutSectionStyle": "OneColumn",
+   "quickActionLayoutColumns": [
+    {
+     "quickActionLayoutItems": [
+      {
+       "field": "ActivityDate",
+       "uiBehavior": "Edit"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

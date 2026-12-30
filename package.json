@@ -1,0 +1,55 @@
+{
+  "name": "sales-suite",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Sales Suite: a CRM with an App Builder.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "start": "node dist/server/server.mjs",
+    "typecheck:server": "npm run typecheck --workspaces --if-present",
+    "typecheck:web": "tsc --noEmit -p web/tsconfig.json",
+    "typecheck": "npm run typecheck:server && npm run typecheck:web",
+    "test:server": "npm run test --workspaces --if-present",
+    "test:web": "vitest run --root web",
+    "test": "npm run test:server && npm run test:web",
+    "build:server": "node scripts/build-server.mjs",
+    "build:web": "vite build web && node web/build/check-build.mjs",
+    "build:mcp": "node apps/mcp/scripts/build.mjs",
+    "build:mcpb": "npm run build:mcp && node apps/mcp/scripts/build-mcpb.mjs",
+    "build": "npm run build:server && npm run build:mcp && npm run build:web",
+    "test:built": "node scripts/try-server.mjs",
+    "notices": "node scripts/notices.mjs",
+    "test:browser": "playwright test -c web/playwright.config.ts",
+    "test:ui": "playwright test -c web/e2e/ui/playwright.config.ts",
+    "web:dev": "vite web",
+    "check": "npm run typecheck && npm run test && npm run build"
+  },
+  "dependencies": {
+    "dompurify": "3.5.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-router-dom": "7.18.5"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.2.1",
+    "esbuild": "0.28.2",
+    "jsdom": "31.3.0",
+    "postcss": "8.5.35",
+    "typescript": "7.0.2",
+    "vite": "8.4.5",
+    "vitest": "5.1.0",
+    "zod": "4.6.7"
+  }
+}

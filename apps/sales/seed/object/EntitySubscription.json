@@ -1,0 +1,18 @@
+{
+ "kind": "object",
+ "name": "EntitySubscription",
+ "label": "Follow",
+ "body": {
+  "label": "Follow",
+  "pluralLabel": "Follows",
+  "keyPrefix": "0E8",
+  "nameField": {
+   "label": "Follow",
+   "type": "Text",
+   "required": false
+  },
+  "icon": "standard:user",
+  "enableSearch": false,
+  "hasOwner": false
+ }
+}

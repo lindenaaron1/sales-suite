@@ -1,0 +1,68 @@
+[
+ {
+  "kind": "field",
+  "name": "EventRelation.EventId",
+  "label": "Event",
+  "body": {
+   "fullName": "EventId",
+   "label": "Event",
+   "custom": false,
+   "type": "Lookup",
+   "referenceTo": "Event",
+   "required": true,
+   "deleteConstraint": "Cascade"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "EventRelation.RelationId",
+  "label": "Attendee",
+  "body": {
+   "fullName": "RelationId",
+   "label": "Attendee",
+   "custom": false,
+   "type": "Lookup",
+   "referenceTo": [
+    "Contact",
+    "Lead",
+    "User"
+   ],
+   "required": true,
+   "deleteConstraint": "Cascade"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "EventRelation.Status",
+  "label": "Status",
+  "body": {
+   "fullName": "Status",
+   "label": "Status",
+   "custom": false,
+   "type": "Picklist",
+   "valueSet": {
+    "restricted": true,
+    "valueSetDefinition": {
+     "sorted": false,
+     "value": [
+      {
+       "valueName": "New",
+       "label": "New",
+       "default": true
+      },
+      {
+       "valueName": "Accepted",
+       "label": "Accepted",
+       "default": false
+      },
+      {
+       "valueName": "Declined",
+       "label": "Declined",
+       "default": false
+      }
+     ]
+    }
+   }
+  }
+ }
+]

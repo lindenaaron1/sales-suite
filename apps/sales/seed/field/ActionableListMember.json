@@ -1,0 +1,69 @@
+[
+ {
+  "kind": "field",
+  "name": "ActionableListMember.ActionableListId",
+  "label": "Actionable List",
+  "body": {
+   "fullName": "ActionableListId",
+   "label": "Actionable List",
+   "custom": false,
+   "type": "Lookup",
+   "referenceTo": "ActionableList",
+   "required": true,
+   "deleteConstraint": "Cascade"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "ActionableListMember.ReferenceRecordId",
+  "label": "Record",
+  "body": {
+   "fullName": "ReferenceRecordId",
+   "label": "Record",
+   "custom": false,
+   "type": "Lookup",
+   "referenceTo": [
+    "Lead",
+    "Contact",
+    "Opportunity",
+    "Account"
+   ],
+   "required": true,
+   "deleteConstraint": "Cascade"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "ActionableListMember.Status",
+  "label": "Status",
+  "body": {
+   "fullName": "Status",
+   "label": "Status",
+   "custom": false,
+   "type": "Picklist",
+   "valueSet": {
+    "restricted": true,
+    "valueSetDefinition": {
+     "sorted": false,
+     "value": [
+      {
+       "valueName": "New",
+       "label": "New",
+       "default": true
+      },
+      {
+       "valueName": "In Progress",
+       "label": "In Progress",
+       "default": false
+      },
+      {
+       "valueName": "Completed",
+       "label": "Completed",
+       "default": false
+      }
+     ]
+    }
+   }
+  }
+ }
+]

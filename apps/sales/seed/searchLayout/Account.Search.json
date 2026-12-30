@@ -1,0 +1,28 @@
+{
+ "kind": "searchLayout",
+ "name": "Account.Search",
+ "label": "Account Search",
+ "body": {
+  "object": "Account",
+  "searchFields": [
+   "Name",
+   "Phone",
+   "Website"
+  ],
+  "searchResults": {
+   "fields": [
+    "Name",
+    "BillingCity",
+    "Phone",
+    "Type",
+    "Owner.Alias"
+   ]
+  },
+  "lookupDialog": {
+   "fields": [
+    "Name",
+    "BillingCity"
+   ]
+  }
+ }
+}

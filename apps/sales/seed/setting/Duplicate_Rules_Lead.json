@@ -1,0 +1,39 @@
+{
+ "kind": "setting",
+ "name": "Duplicate_Rules_Lead",
+ "label": "Duplicate rules: Lead",
+ "body": {
+  "object": "Lead",
+  "description": "When a record looks like one that is already here. It warns and never stops a save.",
+  "rules": [
+   {
+    "fields": [
+     "Email"
+    ]
+   },
+   {
+    "fields": [
+     "FirstName",
+     "LastName",
+     "Company"
+    ]
+   },
+   {
+    "fields": [
+     "LastName",
+     "Company",
+     "City"
+    ]
+   }
+  ],
+  "columns": [
+   "Name",
+   "Company",
+   "City",
+   "Email",
+   "Phone",
+   "Status",
+   "OwnerId"
+  ]
+ }
+}

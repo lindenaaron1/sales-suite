@@ -1,0 +1,21 @@
+{
+ "kind": "object",
+ "name": "Task",
+ "label": "Task",
+ "body": {
+  "label": "Task",
+  "pluralLabel": "Tasks",
+  "keyPrefix": "00T",
+  "nameField": {
+   "label": "Subject",
+   "type": "Text",
+   "length": 255,
+   "name": "Subject",
+   "required": false
+  },
+  "icon": "standard:task",
+  "enableHistory": true,
+  "compactLayoutAssignment": "Highlights",
+  "layoutAssignment": "Task Layout"
+ }
+}

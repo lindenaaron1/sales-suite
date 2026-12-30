@@ -1,0 +1,32 @@
+{
+ "kind": "listView",
+ "name": "Task.TodaysTasks",
+ "label": "Today's Tasks",
+ "body": {
+  "label": "Today's Tasks",
+  "filterScope": "Everything",
+  "columns": [
+   "Subject",
+   "Who.Name",
+   "What.Name",
+   "ActivityDate",
+   "Status",
+   "Priority",
+   "Owner.Alias"
+  ],
+  "filters": [
+   {
+    "field": "IsClosed",
+    "operation": "equals",
+    "value": "False"
+   },
+   {
+    "field": "ActivityDate",
+    "operation": "equals",
+    "value": "TODAY"
+   }
+  ],
+  "sortField": "ActivityDate",
+  "sortOrder": "Asc"
+ }
+}

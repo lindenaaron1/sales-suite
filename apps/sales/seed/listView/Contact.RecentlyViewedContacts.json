@@ -1,0 +1,18 @@
+{
+ "kind": "listView",
+ "name": "Contact.RecentlyViewedContacts",
+ "label": "Recently Viewed Contacts",
+ "body": {
+  "label": "Recently Viewed Contacts",
+  "filterScope": "RecentlyViewed",
+  "columns": [
+   "Name",
+   "Account.Name",
+   "Title",
+   "Phone",
+   "Email",
+   "Owner.Alias"
+  ],
+  "filters": []
+ }
+}

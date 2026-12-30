@@ -1,0 +1,3 @@
+.dl-confetti { position: fixed; inset: 0; z-index: 9999; overflow: hidden; pointer-events: none; }
+.dl-confetti > i { position: absolute; top: -16px; width: 9px; height: 14px; animation: dl-confetti 2.3s ease-in forwards; }
+@keyframes dl-confetti { to { transform: translateY(105vh) rotate(var(--turn)); opacity: 0.6; } }

@@ -1,0 +1,67 @@
+[
+ {
+  "kind": "field",
+  "name": "ActionableList.Description",
+  "label": "Description",
+  "body": {
+   "fullName": "Description",
+   "label": "Description",
+   "custom": false,
+   "type": "Text",
+   "length": 255
+  }
+ },
+ {
+  "kind": "field",
+  "name": "ActionableList.ObjectName",
+  "label": "Object Name",
+  "body": {
+   "fullName": "ObjectName",
+   "label": "Object Name",
+   "custom": false,
+   "type": "Picklist",
+   "valueSet": {
+    "restricted": true,
+    "valueSetDefinition": {
+     "sorted": false,
+     "value": [
+      {
+       "valueName": "Lead",
+       "label": "Lead",
+       "default": false
+      },
+      {
+       "valueName": "Contact",
+       "label": "Contact",
+       "default": false
+      },
+      {
+       "valueName": "Opportunity",
+       "label": "Opportunity",
+       "default": false
+      },
+      {
+       "valueName": "Account",
+       "label": "Account",
+       "default": false
+      }
+     ]
+    }
+   },
+   "required": true
+  }
+ },
+ {
+  "kind": "field",
+  "name": "ActionableList.MemberCount",
+  "label": "Member Count",
+  "body": {
+   "fullName": "MemberCount",
+   "label": "Member Count",
+   "custom": false,
+   "type": "Summary",
+   "summaryForeignKey": "ActionableListMember.ActionableListId",
+   "summaryOperation": "count"
+  }
+ }
+]

@@ -1,0 +1,371 @@
+{
+ "kind": "globalValueSet",
+ "name": "States",
+ "label": "States and Provinces",
+ "body": {
+  "masterLabel": "States and Provinces",
+  "sorted": false,
+  "customValue": [
+   {
+    "fullName": "AL",
+    "label": "Alabama",
+    "country": "US"
+   },
+   {
+    "fullName": "AK",
+    "label": "Alaska",
+    "country": "US"
+   },
+   {
+    "fullName": "AZ",
+    "label": "Arizona",
+    "country": "US"
+   },
+   {
+    "fullName": "AR",
+    "label": "Arkansas",
+    "country": "US"
+   },
+   {
+    "fullName": "CA",
+    "label": "California",
+    "country": "US"
+   },
+   {
+    "fullName": "CO",
+    "label": "Colorado",
+    "country": "US"
+   },
+   {
+    "fullName": "CT",
+    "label": "Connecticut",
+    "country": "US"
+   },
+   {
+    "fullName": "DE",
+    "label": "Delaware",
+    "country": "US"
+   },
+   {
+    "fullName": "DC",
+    "label": "District of Columbia",
+    "country": "US"
+   },
+   {
+    "fullName": "FL",
+    "label": "Florida",
+    "country": "US"
+   },
+   {
+    "fullName": "GA",
+    "label": "Georgia",
+    "country": "US"
+   },
+   {
+    "fullName": "HI",
+    "label": "Hawaii",
+    "country": "US"
+   },
+   {
+    "fullName": "ID",
+    "label": "Idaho",
+    "country": "US"
+   },
+   {
+    "fullName": "IL",
+    "label": "Illinois",
+    "country": "US"
+   },
+   {
+    "fullName": "IN",
+    "label": "Indiana",
+    "country": "US"
+   },
+   {
+    "fullName": "IA",
+    "label": "Iowa",
+    "country": "US"
+   },
+   {
+    "fullName": "KS",
+    "label": "Kansas",
+    "country": "US"
+   },
+   {
+    "fullName": "KY",
+    "label": "Kentucky",
+    "country": "US"
+   },
+   {
+    "fullName": "LA",
+    "label": "Louisiana",
+    "country": "US"
+   },
+   {
+    "fullName": "ME",
+    "label": "Maine",
+    "country": "US"
+   },
+   {
+    "fullName": "MD",
+    "label": "Maryland",
+    "country": "US"
+   },
+   {
+    "fullName": "MA",
+    "label": "Massachusetts",
+    "country": "US"
+   },
+   {
+    "fullName": "MI",
+    "label": "Michigan",
+    "country": "US"
+   },
+   {
+    "fullName": "MN",
+    "label": "Minnesota",
+    "country": "US"
+   },
+   {
+    "fullName": "MS",
+    "label": "Mississippi",
+    "country": "US"
+   },
+   {
+    "fullName": "MO",
+    "label": "Missouri",
+    "country": "US"
+   },
+   {
+    "fullName": "MT",
+    "label": "Montana",
+    "country": "US"
+   },
+   {
+    "fullName": "NE",
+    "label": "Nebraska",
+    "country": "US"
+   },
+   {
+    "fullName": "NV",
+    "label": "Nevada",
+    "country": "US"
+   },
+   {
+    "fullName": "NH",
+    "label": "New Hampshire",
+    "country": "US"
+   },
+   {
+    "fullName": "NJ",
+    "label": "New Jersey",
+    "country": "US"
+   },
+   {
+    "fullName": "NM",
+    "label": "New Mexico",
+    "country": "US"
+   },
+   {
+    "fullName": "NY",
+    "label": "New York",
+    "country": "US"
+   },
+   {
+    "fullName": "NC",
+    "label": "North Carolina",
+    "country": "US"
+   },
+   {
+    "fullName": "ND",
+    "label": "North Dakota",
+    "country": "US"
+   },
+   {
+    "fullName": "OH",
+    "label": "Ohio",
+    "country": "US"
+   },
+   {
+    "fullName": "OK",
+    "label": "Oklahoma",
+    "country": "US"
+   },
+   {
+    "fullName": "OR",
+    "label": "Oregon",
+    "country": "US"
+   },
+   {
+    "fullName": "PA",
+    "label": "Pennsylvania",
+    "country": "US"
+   },
+   {
+    "fullName": "RI",
+    "label": "Rhode Island",
+    "country": "US"
+   },
+   {
+    "fullName": "SC",
+    "label": "South Carolina",
+    "country": "US"
+   },
+   {
+    "fullName": "SD",
+    "label": "South Dakota",
+    "country": "US"
+   },
+   {
+    "fullName": "TN",
+    "label": "Tennessee",
+    "country": "US"
+   },
+   {
+    "fullName": "TX",
+    "label": "Texas",
+    "country": "US"
+   },
+   {
+    "fullName": "UT",
+    "label": "Utah",
+    "country": "US"
+   },
+   {
+    "fullName": "VT",
+    "label": "Vermont",
+    "country": "US"
+   },
+   {
+    "fullName": "VA",
+    "label": "Virginia",
+    "country": "US"
+   },
+   {
+    "fullName": "WA",
+    "label": "Washington",
+    "country": "US"
+   },
+   {
+    "fullName": "WV",
+    "label": "West Virginia",
+    "country": "US"
+   },
+   {
+    "fullName": "WI",
+    "label": "Wisconsin",
+    "country": "US"
+   },
+   {
+    "fullName": "WY",
+    "label": "Wyoming",
+    "country": "US"
+   },
+   {
+    "fullName": "AB",
+    "label": "Alberta",
+    "country": "CA"
+   },
+   {
+    "fullName": "BC",
+    "label": "British Columbia",
+    "country": "CA"
+   },
+   {
+    "fullName": "MB",
+    "label": "Manitoba",
+    "country": "CA"
+   },
+   {
+    "fullName": "NB",
+    "label": "New Brunswick",
+    "country": "CA"
+   },
+   {
+    "fullName": "NL",
+    "label": "Newfoundland and Labrador",
+    "country": "CA"
+   },
+   {
+    "fullName": "NT",
+    "label": "Northwest Territories",
+    "country": "CA"
+   },
+   {
+    "fullName": "NS",
+    "label": "Nova Scotia",
+    "country": "CA"
+   },
+   {
+    "fullName": "NU",
+    "label": "Nunavut",
+    "country": "CA"
+   },
+   {
+    "fullName": "ON",
+    "label": "Ontario",
+    "country": "CA"
+   },
+   {
+    "fullName": "PE",
+    "label": "Prince Edward Island",
+    "country": "CA"
+   },
+   {
+    "fullName": "QC",
+    "label": "Quebec",
+    "country": "CA"
+   },
+   {
+    "fullName": "SK",
+    "label": "Saskatchewan",
+    "country": "CA"
+   },
+   {
+    "fullName": "YT",
+    "label": "Yukon",
+    "country": "CA"
+   },
+   {
+    "fullName": "ACT",
+    "label": "Australian Capital Territory",
+    "country": "AU"
+   },
+   {
+    "fullName": "NSW",
+    "label": "New South Wales",
+    "country": "AU"
+   },
+   {
+    "fullName": "NT",
+    "label": "Northern Territory",
+    "country": "AU"
+   },
+   {
+    "fullName": "QLD",
+    "label": "Queensland",
+    "country": "AU"
+   },
+   {
+    "fullName": "SA",
+    "label": "South Australia",
+    "country": "AU"
+   },
+   {
+    "fullName": "TAS",
+    "label": "Tasmania",
+    "country": "AU"
+   },
+   {
+    "fullName": "VIC",
+    "label": "Victoria",
+    "country": "AU"
+   },
+   {
+    "fullName": "WA",
+    "label": "Western Australia",
+    "country": "AU"
+   }
+  ]
+ }
+}

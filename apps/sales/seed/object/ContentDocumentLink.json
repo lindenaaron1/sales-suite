@@ -1,0 +1,18 @@
+{
+ "kind": "object",
+ "name": "ContentDocumentLink",
+ "label": "File Link",
+ "body": {
+  "label": "File Link",
+  "pluralLabel": "File Links",
+  "keyPrefix": "06A",
+  "nameField": {
+   "label": "Link",
+   "type": "Text",
+   "required": false
+  },
+  "icon": "standard:file",
+  "enableSearch": false,
+  "hasOwner": false
+ }
+}

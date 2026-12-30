@@ -1,0 +1,18 @@
+{
+ "kind": "object",
+ "name": "Topic",
+ "label": "Topic",
+ "body": {
+  "label": "Topic",
+  "pluralLabel": "Topics",
+  "keyPrefix": "0TO",
+  "nameField": {
+   "label": "Topic",
+   "type": "Text",
+   "length": 99
+  },
+  "icon": "standard:topic",
+  "enableSearch": false,
+  "hasOwner": false
+ }
+}

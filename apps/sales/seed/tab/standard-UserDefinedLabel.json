@@ -1,0 +1,10 @@
+{
+ "kind": "tab",
+ "name": "standard-UserDefinedLabel",
+ "label": "Labels",
+ "body": {
+  "label": "Labels",
+  "object": "UserDefinedLabel",
+  "icon": "standard:topic2"
+ }
+}

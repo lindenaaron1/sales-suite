@@ -1,0 +1,10 @@
+{
+ "kind": "tab",
+ "name": "standard-Contact",
+ "label": "Contacts",
+ "body": {
+  "label": "Contacts",
+  "object": "Contact",
+  "icon": "standard:contact"
+ }
+}

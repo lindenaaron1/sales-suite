@@ -1,0 +1,113 @@
+{
+ "kind": "layout",
+ "name": "CampaignMember.Campaign Member Layout",
+ "label": "Campaign Member Layout",
+ "body": {
+  "layoutSections": [
+   {
+    "label": "Campaign Member Information",
+    "customLabel": true,
+    "detailHeading": true,
+    "editHeading": true,
+    "style": "TwoColumnsTopToBottom",
+    "layoutColumns": [
+     {
+      "layoutItems": [
+       {
+        "behavior": "Required",
+        "field": "CampaignId"
+       },
+       {
+        "behavior": "Edit",
+        "field": "LeadId"
+       },
+       {
+        "behavior": "Edit",
+        "field": "ContactId"
+       },
+       {
+        "behavior": "Required",
+        "field": "Status"
+       }
+      ]
+     },
+     {
+      "layoutItems": [
+       {
+        "behavior": "Readonly",
+        "field": "HasResponded"
+       },
+       {
+        "behavior": "Readonly",
+        "field": "FirstRespondedDate"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Details",
+    "customLabel": true,
+    "detailHeading": true,
+    "editHeading": true,
+    "style": "TwoColumnsTopToBottom",
+    "layoutColumns": [
+     {
+      "layoutItems": [
+       {
+        "behavior": "Readonly",
+        "field": "Name"
+       },
+       {
+        "behavior": "Readonly",
+        "field": "CompanyOrAccount"
+       },
+       {
+        "behavior": "Readonly",
+        "field": "Title"
+       }
+      ]
+     },
+     {
+      "layoutItems": [
+       {
+        "behavior": "Readonly",
+        "field": "Phone"
+       },
+       {
+        "behavior": "Readonly",
+        "field": "Email"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "System Information",
+    "customLabel": true,
+    "detailHeading": true,
+    "editHeading": true,
+    "style": "TwoColumnsTopToBottom",
+    "layoutColumns": [
+     {
+      "layoutItems": [
+       {
+        "behavior": "Readonly",
+        "field": "CreatedById"
+       }
+      ]
+     },
+     {
+      "layoutItems": [
+       {
+        "behavior": "Readonly",
+        "field": "LastModifiedById"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "relatedLists": []
+ }
+}

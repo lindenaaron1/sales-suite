@@ -1,0 +1,238 @@
+[
+ {
+  "kind": "field",
+  "name": "Event.WhoId",
+  "label": "Name",
+  "body": {
+   "fullName": "WhoId",
+   "label": "Name",
+   "custom": false,
+   "type": "Lookup",
+   "referenceTo": [
+    "Lead",
+    "Contact"
+   ],
+   "relationshipName": "Who"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Event.WhatId",
+  "label": "Related To",
+  "body": {
+   "fullName": "WhatId",
+   "label": "Related To",
+   "custom": false,
+   "type": "Lookup",
+   "referenceTo": [
+    "Opportunity",
+    "Account",
+    "Campaign"
+   ],
+   "relationshipName": "What"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Event.StartDateTime",
+  "label": "Start",
+  "body": {
+   "fullName": "StartDateTime",
+   "label": "Start",
+   "custom": false,
+   "type": "DateTime",
+   "required": true
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Event.EndDateTime",
+  "label": "End",
+  "body": {
+   "fullName": "EndDateTime",
+   "label": "End",
+   "custom": false,
+   "type": "DateTime",
+   "required": true
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Event.IsAllDayEvent",
+  "label": "All-Day Event",
+  "body": {
+   "fullName": "IsAllDayEvent",
+   "label": "All-Day Event",
+   "custom": false,
+   "type": "Checkbox",
+   "defaultValue": "false"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Event.IsPrivate",
+  "label": "Private",
+  "body": {
+   "fullName": "IsPrivate",
+   "label": "Private",
+   "inlineHelpText": "Only you and the people you invite see this event. Admins see every event.",
+   "custom": false,
+   "type": "Checkbox",
+   "defaultValue": "false",
+   "access": {
+    "owner": "hidden"
+   }
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Event.ActivityDate",
+  "label": "Date",
+  "body": {
+   "fullName": "ActivityDate",
+   "label": "Date",
+   "custom": false,
+   "type": "Date"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Event.Location",
+  "label": "Location",
+  "body": {
+   "fullName": "Location",
+   "label": "Location",
+   "custom": false,
+   "type": "Text",
+   "length": 255
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Event.Type",
+  "label": "Type",
+  "body": {
+   "fullName": "Type",
+   "label": "Type",
+   "custom": false,
+   "type": "Picklist",
+   "valueSet": {
+    "restricted": false,
+    "valueSetDefinition": {
+     "sorted": false,
+     "value": [
+      {
+       "valueName": "Meeting",
+       "label": "Meeting",
+       "default": false
+      },
+      {
+       "valueName": "Call",
+       "label": "Call",
+       "default": false
+      },
+      {
+       "valueName": "Demo",
+       "label": "Demo",
+       "default": false
+      },
+      {
+       "valueName": "Other",
+       "label": "Other",
+       "default": false
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Event.Description",
+  "label": "Description",
+  "body": {
+   "fullName": "Description",
+   "label": "Description",
+   "custom": false,
+   "type": "LongTextArea",
+   "length": 32000,
+   "visibleLines": 4
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Event.OwnerId",
+  "label": "Assigned To",
+  "body": {
+   "fullName": "OwnerId",
+   "label": "Assigned To",
+   "custom": false,
+   "type": "Lookup",
+   "referenceTo": "User",
+   "relationshipName": "Owner",
+   "required": true
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Event.ReminderDateTime",
+  "label": "Reminder Date/Time",
+  "body": {
+   "fullName": "ReminderDateTime",
+   "label": "Reminder Date/Time",
+   "custom": false,
+   "type": "DateTime"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Event.IsReminderSet",
+  "label": "Reminder Set",
+  "body": {
+   "fullName": "IsReminderSet",
+   "label": "Reminder Set",
+   "custom": false,
+   "type": "Checkbox",
+   "defaultValue": "false"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Event.IsTask",
+  "label": "Task",
+  "body": {
+   "fullName": "IsTask",
+   "label": "Task",
+   "custom": false,
+   "type": "Checkbox",
+   "formula": "FALSE",
+   "formulaTreatBlanksAs": "BlankAsBlank"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Event.Phone",
+  "label": "Phone",
+  "body": {
+   "fullName": "Phone",
+   "label": "Phone",
+   "custom": false,
+   "type": "Text",
+   "formula": "Who.Phone",
+   "formulaTreatBlanksAs": "BlankAsBlank"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Event.Email",
+  "label": "Email",
+  "body": {
+   "fullName": "Email",
+   "label": "Email",
+   "custom": false,
+   "type": "Text",
+   "formula": "Who.Email",
+   "formulaTreatBlanksAs": "BlankAsBlank"
+  }
+ }
+]

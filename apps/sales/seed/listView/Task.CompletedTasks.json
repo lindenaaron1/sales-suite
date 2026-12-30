@@ -1,0 +1,27 @@
+{
+ "kind": "listView",
+ "name": "Task.CompletedTasks",
+ "label": "Completed Tasks",
+ "body": {
+  "label": "Completed Tasks",
+  "filterScope": "Everything",
+  "columns": [
+   "Subject",
+   "Who.Name",
+   "What.Name",
+   "ActivityDate",
+   "Status",
+   "Priority",
+   "Owner.Alias"
+  ],
+  "filters": [
+   {
+    "field": "IsClosed",
+    "operation": "equals",
+    "value": "True"
+   }
+  ],
+  "sortField": "CompletedDateTime",
+  "sortOrder": "Desc"
+ }
+}

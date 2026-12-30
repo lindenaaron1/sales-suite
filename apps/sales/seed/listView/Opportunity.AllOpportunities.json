@@ -1,0 +1,20 @@
+{
+ "kind": "listView",
+ "name": "Opportunity.AllOpportunities",
+ "label": "All Opportunities",
+ "body": {
+  "label": "All Opportunities",
+  "filterScope": "Everything",
+  "columns": [
+   "Name",
+   "Account.Name",
+   "Amount",
+   "CloseDate",
+   "StageName",
+   "Owner.Alias"
+  ],
+  "filters": [],
+  "sortField": "Name",
+  "sortOrder": "Asc"
+ }
+}

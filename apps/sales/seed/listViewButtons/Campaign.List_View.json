@@ -1,0 +1,15 @@
+{
+ "kind": "listViewButtons",
+ "name": "Campaign.List View",
+ "label": "Campaign List View",
+ "body": {
+  "object": "Campaign",
+  "standardButtons": [
+   "New",
+   "Import",
+   "AssignLabel",
+   "PrintableView"
+  ],
+  "customButtons": []
+ }
+}

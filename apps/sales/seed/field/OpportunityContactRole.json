@@ -1,0 +1,91 @@
+[
+ {
+  "kind": "field",
+  "name": "OpportunityContactRole.OpportunityId",
+  "label": "Opportunity",
+  "body": {
+   "fullName": "OpportunityId",
+   "label": "Opportunity",
+   "custom": false,
+   "type": "Lookup",
+   "referenceTo": "Opportunity",
+   "required": true,
+   "deleteConstraint": "Cascade"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "OpportunityContactRole.ContactId",
+  "label": "Contact",
+  "body": {
+   "fullName": "ContactId",
+   "label": "Contact",
+   "custom": false,
+   "type": "Lookup",
+   "referenceTo": "Contact",
+   "required": true,
+   "deleteConstraint": "Cascade"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "OpportunityContactRole.Role",
+  "label": "Role",
+  "body": {
+   "fullName": "Role",
+   "label": "Role",
+   "custom": false,
+   "type": "Picklist",
+   "valueSet": {
+    "restricted": true,
+    "valueSetDefinition": {
+     "sorted": false,
+     "value": [
+      {
+       "valueName": "Decision Maker",
+       "label": "Decision Maker",
+       "default": false
+      },
+      {
+       "valueName": "Buyer",
+       "label": "Buyer",
+       "default": false
+      },
+      {
+       "valueName": "Influencer",
+       "label": "Influencer",
+       "default": false
+      },
+      {
+       "valueName": "User",
+       "label": "User",
+       "default": false
+      },
+      {
+       "valueName": "Evaluator",
+       "label": "Evaluator",
+       "default": false
+      },
+      {
+       "valueName": "Other",
+       "label": "Other",
+       "default": false
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "kind": "field",
+  "name": "OpportunityContactRole.IsPrimary",
+  "label": "Primary",
+  "body": {
+   "fullName": "IsPrimary",
+   "label": "Primary",
+   "custom": false,
+   "type": "Checkbox",
+   "defaultValue": "false"
+  }
+ }
+]

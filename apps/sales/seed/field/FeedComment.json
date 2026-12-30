@@ -1,0 +1,28 @@
+[
+ {
+  "kind": "field",
+  "name": "FeedComment.FeedItemId",
+  "label": "Post",
+  "body": {
+   "fullName": "FeedItemId",
+   "label": "Post",
+   "custom": false,
+   "type": "Lookup",
+   "referenceTo": "FeedItem",
+   "required": true,
+   "deleteConstraint": "Cascade"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "FeedComment.CommentBody",
+  "label": "Text",
+  "body": {
+   "fullName": "CommentBody",
+   "label": "Text",
+   "custom": false,
+   "type": "Html",
+   "length": 10000
+  }
+ }
+]

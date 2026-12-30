@@ -1,0 +1,19 @@
+{
+ "kind": "listViewButtons",
+ "name": "Contact.List View",
+ "label": "Contact List View",
+ "body": {
+  "object": "Contact",
+  "standardButtons": [
+   "New",
+   "Import",
+   "IntelligenceView",
+   "AddToCampaign",
+   "SendEmail",
+   "AddToActionableList",
+   "AssignLabel",
+   "PrintableView"
+  ],
+  "customButtons": []
+ }
+}

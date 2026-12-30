@@ -1,0 +1,11 @@
+{
+ "kind": "reportType",
+ "name": "Event",
+ "label": "Events",
+ "body": {
+  "label": "Events",
+  "category": "Activities",
+  "baseObject": "Event",
+  "deployed": true
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "kind": "tab",
+ "name": "standard-Task",
+ "label": "Tasks",
+ "body": {
+  "label": "Tasks",
+  "object": "Task",
+  "icon": "standard:task"
+ }
+}

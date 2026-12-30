@@ -1,0 +1,20 @@
+{
+ "kind": "object",
+ "name": "Campaign",
+ "label": "Campaign",
+ "body": {
+  "label": "Campaign",
+  "pluralLabel": "Campaigns",
+  "keyPrefix": "701",
+  "nameField": {
+   "label": "Campaign Name",
+   "type": "Text",
+   "length": 80
+  },
+  "icon": "standard:campaign",
+  "enableActivities": true,
+  "enableFeeds": true,
+  "compactLayoutAssignment": "Highlights",
+  "layoutAssignment": "Campaign Layout"
+ }
+}

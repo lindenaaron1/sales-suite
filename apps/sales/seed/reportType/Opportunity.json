@@ -1,0 +1,11 @@
+{
+ "kind": "reportType",
+ "name": "Opportunity",
+ "label": "Opportunities",
+ "body": {
+  "label": "Opportunities",
+  "category": "Opportunities",
+  "baseObject": "Opportunity",
+  "deployed": true
+ }
+}

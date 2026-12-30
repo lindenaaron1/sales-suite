@@ -1,0 +1,27 @@
+{
+ "kind": "searchLayout",
+ "name": "Task.Search",
+ "label": "Task Search",
+ "body": {
+  "object": "Task",
+  "searchFields": [
+   "Subject",
+   "Description"
+  ],
+  "searchResults": {
+   "fields": [
+    "Subject",
+    "Who.Name",
+    "ActivityDate",
+    "Status",
+    "Owner.Alias"
+   ]
+  },
+  "lookupDialog": {
+   "fields": [
+    "Subject",
+    "ActivityDate"
+   ]
+  }
+ }
+}

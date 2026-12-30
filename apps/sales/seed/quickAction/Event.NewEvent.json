@@ -1,0 +1,59 @@
+{
+ "kind": "quickAction",
+ "name": "Event.NewEvent",
+ "label": "New Event",
+ "body": {
+  "label": "New Event",
+  "type": "Create",
+  "targetObject": "Event",
+  "quickActionLayout": {
+   "layoutSectionStyle": "OneColumn",
+   "quickActionLayoutColumns": [
+    {
+     "quickActionLayoutItems": [
+      {
+       "field": "Subject",
+       "uiBehavior": "Required"
+      },
+      {
+       "field": "StartDateTime",
+       "uiBehavior": "Required"
+      },
+      {
+       "field": "EndDateTime",
+       "uiBehavior": "Required"
+      },
+      {
+       "field": "IsAllDayEvent",
+       "uiBehavior": "Edit"
+      },
+      {
+       "field": "WhoId",
+       "uiBehavior": "Edit"
+      },
+      {
+       "field": "WhatId",
+       "uiBehavior": "Edit"
+      },
+      {
+       "field": "Location",
+       "uiBehavior": "Edit"
+      },
+      {
+       "field": "Attendees",
+       "uiBehavior": "Edit"
+      },
+      {
+       "field": "OwnerId",
+       "uiBehavior": "Required"
+      },
+      {
+       "field": "Description",
+       "uiBehavior": "Edit"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

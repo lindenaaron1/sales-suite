@@ -1,0 +1,360 @@
+[
+ {
+  "kind": "field",
+  "name": "Contact.LastName",
+  "label": "Last Name",
+  "body": {
+   "fullName": "LastName",
+   "label": "Last Name",
+   "custom": false,
+   "type": "Text",
+   "length": 80,
+   "required": true
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Contact.FirstName",
+  "label": "First Name",
+  "body": {
+   "fullName": "FirstName",
+   "label": "First Name",
+   "custom": false,
+   "type": "Text",
+   "length": 40
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Contact.Salutation",
+  "label": "Salutation",
+  "body": {
+   "fullName": "Salutation",
+   "label": "Salutation",
+   "custom": false,
+   "type": "Picklist",
+   "valueSet": {
+    "restricted": false,
+    "valueSetDefinition": {
+     "sorted": false,
+     "value": [
+      {
+       "valueName": "Mr.",
+       "label": "Mr.",
+       "default": false
+      },
+      {
+       "valueName": "Ms.",
+       "label": "Ms.",
+       "default": false
+      },
+      {
+       "valueName": "Mrs.",
+       "label": "Mrs.",
+       "default": false
+      },
+      {
+       "valueName": "Dr.",
+       "label": "Dr.",
+       "default": false
+      },
+      {
+       "valueName": "Prof.",
+       "label": "Prof.",
+       "default": false
+      },
+      {
+       "valueName": "Mx.",
+       "label": "Mx.",
+       "default": false
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Contact.AccountId",
+  "label": "Account Name",
+  "body": {
+   "fullName": "AccountId",
+   "label": "Account Name",
+   "custom": false,
+   "type": "Lookup",
+   "referenceTo": "Account",
+   "relationshipName": "Account"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Contact.Title",
+  "label": "Title",
+  "body": {
+   "fullName": "Title",
+   "label": "Title",
+   "custom": false,
+   "type": "Text",
+   "length": 128
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Contact.Department",
+  "label": "Department",
+  "body": {
+   "fullName": "Department",
+   "label": "Department",
+   "custom": false,
+   "type": "Text",
+   "length": 80
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Contact.Phone",
+  "label": "Phone",
+  "body": {
+   "fullName": "Phone",
+   "label": "Phone",
+   "custom": false,
+   "type": "Phone"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Contact.MobilePhone",
+  "label": "Mobile",
+  "body": {
+   "fullName": "MobilePhone",
+   "label": "Mobile",
+   "custom": false,
+   "type": "Phone"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Contact.Email",
+  "label": "Email",
+  "body": {
+   "fullName": "Email",
+   "label": "Email",
+   "custom": false,
+   "type": "Email"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Contact.ReportsToId",
+  "label": "Reports To",
+  "body": {
+   "fullName": "ReportsToId",
+   "label": "Reports To",
+   "custom": false,
+   "type": "Lookup",
+   "referenceTo": "Contact",
+   "relationshipName": "ReportsTo"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Contact.MailingStreet",
+  "label": "Mailing Street",
+  "body": {
+   "fullName": "MailingStreet",
+   "label": "Mailing Street",
+   "custom": false,
+   "type": "TextArea",
+   "length": 255
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Contact.MailingCity",
+  "label": "Mailing City",
+  "body": {
+   "fullName": "MailingCity",
+   "label": "Mailing City",
+   "custom": false,
+   "type": "Text",
+   "length": 40
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Contact.MailingState",
+  "label": "Mailing State/Province",
+  "body": {
+   "fullName": "MailingState",
+   "label": "Mailing State/Province",
+   "custom": false,
+   "type": "Text",
+   "length": 80
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Contact.MailingPostalCode",
+  "label": "Mailing Postal Code",
+  "body": {
+   "fullName": "MailingPostalCode",
+   "label": "Mailing Postal Code",
+   "custom": false,
+   "type": "Text",
+   "length": 20
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Contact.MailingCountry",
+  "label": "Mailing Country",
+  "body": {
+   "fullName": "MailingCountry",
+   "label": "Mailing Country",
+   "custom": false,
+   "type": "Text",
+   "length": 80
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Contact.MailingAddress",
+  "label": "Mailing Address",
+  "body": {
+   "fullName": "MailingAddress",
+   "label": "Mailing Address",
+   "custom": false,
+   "type": "Address"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Contact.LeadSource",
+  "label": "Lead Source",
+  "body": {
+   "fullName": "LeadSource",
+   "label": "Lead Source",
+   "custom": false,
+   "type": "Picklist",
+   "valueSet": {
+    "restricted": false,
+    "valueSetDefinition": {
+     "sorted": false,
+     "value": [
+      {
+       "valueName": "Website",
+       "label": "Website",
+       "default": false
+      },
+      {
+       "valueName": "Referral",
+       "label": "Referral",
+       "default": false
+      },
+      {
+       "valueName": "Event",
+       "label": "Event",
+       "default": false
+      },
+      {
+       "valueName": "Advertisement",
+       "label": "Advertisement",
+       "default": false
+      },
+      {
+       "valueName": "Phone Inquiry",
+       "label": "Phone Inquiry",
+       "default": false
+      },
+      {
+       "valueName": "Partner",
+       "label": "Partner",
+       "default": false
+      },
+      {
+       "valueName": "Social Media",
+       "label": "Social Media",
+       "default": false
+      },
+      {
+       "valueName": "Other",
+       "label": "Other",
+       "default": false
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Contact.Birthdate",
+  "label": "Birthdate",
+  "body": {
+   "fullName": "Birthdate",
+   "label": "Birthdate",
+   "custom": false,
+   "type": "Date"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Contact.Description",
+  "label": "Description",
+  "body": {
+   "fullName": "Description",
+   "label": "Description",
+   "custom": false,
+   "type": "LongTextArea",
+   "length": 32000,
+   "visibleLines": 4
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Contact.OwnerId",
+  "label": "Contact Owner",
+  "body": {
+   "fullName": "OwnerId",
+   "label": "Contact Owner",
+   "custom": false,
+   "type": "Lookup",
+   "referenceTo": "User",
+   "relationshipName": "Owner",
+   "required": true
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Contact.HasOptedOutOfEmail",
+  "label": "Email Opt Out",
+  "body": {
+   "fullName": "HasOptedOutOfEmail",
+   "label": "Email Opt Out",
+   "custom": false,
+   "type": "Checkbox",
+   "defaultValue": "false"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Contact.LastActivityDate",
+  "label": "Last Activity",
+  "body": {
+   "fullName": "LastActivityDate",
+   "label": "Last Activity",
+   "custom": false,
+   "type": "Summary",
+   "summaryForeignKey": "Task.WhoId",
+   "summaryOperation": "max",
+   "summarizedField": "Task.ActivityDate",
+   "summaryFilterItems": [
+    {
+     "field": "Task.IsClosed",
+     "operation": "equals",
+     "value": "True"
+    }
+   ]
+  }
+ }
+]

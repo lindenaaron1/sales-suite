@@ -1,0 +1,32 @@
+{
+ "kind": "setting",
+ "name": "List_Settings_Campaign",
+ "label": "List view settings: Campaign",
+ "body": {
+  "object": "Campaign",
+  "description": "How the lists of this object start out: the display, the board, the charts and the Intelligence View.",
+  "display": "table",
+  "kanban": {
+   "groupBy": "Status",
+   "summarizeBy": null
+  },
+  "charts": [
+   {
+    "name": "",
+    "type": "column",
+    "aggregate": "Count",
+    "field": null,
+    "groupBy": "Status"
+   },
+   {
+    "name": "",
+    "type": "donut",
+    "aggregate": "Count",
+    "field": null,
+    "groupBy": "OwnerId"
+   }
+  ],
+  "pickColumns": [],
+  "intelligence": null
+ }
+}

@@ -1,0 +1,5 @@
+/* Sales's own layout on top of ../ui. Colours come only from its tokens.css. */
+@import './page.css';
+@import './components.css';
+@import './lists.css';
+@import './shell.css';

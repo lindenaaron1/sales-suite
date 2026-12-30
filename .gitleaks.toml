@@ -1,0 +1,21 @@
+# Settings of the secret scan (gitleaks). All its usual rules count.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "SHA-256 sums of icon files. Icons with names such as key or token look like secrets to the scan."
+condition = "AND"
+paths = ['''^web/src/ui/vendor/icons/sha256\.json$''']
+regexes = ['''^[0-9a-f]{64}$''']
+
+[[allowlists]]
+description = "The name of a time zone in tests of the field TimeZoneSidKey, whose name ends like that of a key."
+condition = "AND"
+paths = ['''^apps/sales/test/''']
+regexes = ['''^America/[A-Z][a-z_]+$''']
+
+[[allowlists]]
+description = "Made-up values of three tests: a token for an invitation, the example secret printed in RFC 6238, and a list of easy passwords."
+condition = "AND"
+paths = ['''^apps/sales/test/(office/text|team/table)\.test\.ts$''', '''^web/test/team/words-and-rights\.test\.ts$''']
+regexes = ['''^(q7Zr0mW3kXv9LtB2nHc5YdPa8sEuJf1GiKoNxMwTzVb|GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ|qwertyuiop1234)$''']

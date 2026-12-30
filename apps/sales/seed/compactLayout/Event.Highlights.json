@@ -1,0 +1,15 @@
+{
+ "kind": "compactLayout",
+ "name": "Event.Highlights",
+ "label": "Highlights",
+ "body": {
+  "label": "Highlights",
+  "fields": [
+   "Subject",
+   "StartDateTime",
+   "EndDateTime",
+   "WhoId",
+   "WhatId"
+  ]
+ }
+}

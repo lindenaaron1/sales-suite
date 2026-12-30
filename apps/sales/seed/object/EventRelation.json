@@ -1,0 +1,18 @@
+{
+ "kind": "object",
+ "name": "EventRelation",
+ "label": "Event Attendee",
+ "body": {
+  "label": "Event Attendee",
+  "pluralLabel": "Event Attendees",
+  "keyPrefix": "0RE",
+  "nameField": {
+   "label": "Attendee",
+   "type": "Text",
+   "required": false
+  },
+  "icon": "standard:event",
+  "enableSearch": false,
+  "hasOwner": false
+ }
+}

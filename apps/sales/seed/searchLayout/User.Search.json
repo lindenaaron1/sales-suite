@@ -1,0 +1,26 @@
+{
+ "kind": "searchLayout",
+ "name": "User.Search",
+ "label": "User Search",
+ "body": {
+  "object": "User",
+  "searchFields": [
+   "Name",
+   "Email"
+  ],
+  "searchResults": {
+   "fields": [
+    "Name",
+    "Title",
+    "Email",
+    "Phone"
+   ]
+  },
+  "lookupDialog": {
+   "fields": [
+    "Name",
+    "Title"
+   ]
+  }
+ }
+}

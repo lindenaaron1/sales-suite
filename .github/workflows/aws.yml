@@ -1,0 +1,194 @@
+# The scripts of AWS-GUIDE.md and TEAM-GUIDE-AWS.md on a fresh Ubuntu of GitHub: Docker and the swap memory are taken away
+# first, so that the scripts bring them themselves. It runs when the scripts change or what the image is built with, and once a
+# week for all the rest.
+name: AWS scripts
+
+on:
+  push:
+    paths: [aws/**, compose.yaml, compose.team.yaml, Dockerfile, .dockerignore, package.json, package-lock.json, 'apps/*/package.json', 'packages/*/package.json', scripts/**, 'apps/mcp/scripts/**', 'apps/sales/src/server/backup/**', '**/migrations/**', web/vite.config.ts, web/build/**, .github/workflows/aws.yml]
+  schedule:
+    - cron: '23 10 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  server:
+    name: Launch, start again, update
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      NAME: sales-suite
+      PORT: '4620'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: The Mac file can be started with a double-click
+        run: |
+          mode=$(git ls-files -s aws/connect.command | cut -c1-6)
+          if [ "$mode" != 100755 ]; then echo "::error::aws/connect.command has the mode $mode. Without the mark of a program a Mac doesn't start it: git update-index --chmod=+x aws/connect.command"; exit 1; fi
+      - name: Take Docker and the swap memory away, and put this state of the program where the script can get it
+        run: |
+          set -euo pipefail
+          sudo systemctl stop docker.socket docker containerd || true
+          mapfile -t packages < <(dpkg-query -W -f '${Package}\n' 'docker*' 'containerd*' 'moby*' 2> /dev/null || true)
+          sudo apt-get purge -y "${packages[@]}"
+          sudo rm -rf /var/lib/docker /var/lib/containerd /etc/docker /usr/local/lib/docker /usr/libexec/docker "$HOME/.docker"
+          hash -r
+          if command -v docker; then echo "::error::Docker is still there."; exit 1; fi
+          sudo swapoff --all
+          sudo rm -f /swapfile
+          sudo sed -i '/swap/d' /etc/fstab
+          git init --quiet --bare --initial-branch main "$RUNNER_TEMP/program.git"
+          git push --quiet "$RUNNER_TEMP/program.git" HEAD:refs/heads/main
+          sudo git config --system --add safe.directory '*'
+      - name: The person's own way in, as Lightsail makes it - the user ubuntu, SSH and a new key
+        run: |
+          set -euo pipefail
+          id ubuntu > /dev/null 2>&1 || sudo useradd --create-home --shell /bin/bash ubuntu
+          sudo apt-get install -y openssh-server
+          sudo systemctl restart ssh
+          ssh-keygen -q -t ed25519 -N '' -f "$RUNNER_TEMP/my key"
+          home=$(getent passwd ubuntu | cut -d: -f6)
+          sudo install -d -m 700 -o ubuntu -g ubuntu "$home/.ssh"
+          sudo install -m 600 -o ubuntu -g ubuntu "$RUNNER_TEMP/my key.pub" "$home/.ssh/authorized_keys"
+      - name: The launch script, started as Lightsail starts it
+        run: sudo env -u HOME REPO_URL="file://$RUNNER_TEMP/program.git" TIME_ZONE=America/Denver sh "$PWD/aws/launch.sh"
+      - name: It answers, and only inside the server
+        run: |
+          set -euo pipefail
+          curl -fsS "http://127.0.0.1:$PORT/api/health"; echo
+          curl -fsS "http://127.0.0.1:$PORT/" | grep -i '<!doctype html>'
+          sudo docker compose -f "/opt/$NAME/compose.yaml" ps
+          open=$(sudo ss -Hltn "sport = :$PORT" | awk '{ print $4 }')
+          echo "$open"
+          [ "$open" = "127.0.0.1:$PORT" ]
+          swapon --show
+          [ "$(swapon --show=NAME,SIZE --noheadings | tr -s ' ')" = '/swapfile 2G' ]
+          grep -q '^/swapfile ' /etc/fstab
+          grep -qx 'TZ=America/Denver' "/opt/$NAME/.env"
+          # The restart at night goes by the server's own clock.
+          [ "$(readlink /etc/localtime)" = /usr/share/zoneinfo/America/Denver ]
+          [ "$(cat /etc/timezone)" = America/Denver ]
+      - name: An AI on the person's computer reaches it with the command of AWS-GUIDE.md
+        run: node scripts/try-ai-over-ssh.mjs "$RUNNER_TEMP/my key" 127.0.0.1
+      - name: A second start mends the swap memory that a first one left half made, and changes nothing else
+        run: |
+          set -euo pipefail
+          sudo swapoff /swapfile
+          sudo sed -i '/^\/swapfile /d' /etc/fstab
+          sudo truncate --size 1M /swapfile
+          before=$(sudo docker inspect --format '{{ .Id }} {{ .State.StartedAt }}' "$NAME")
+          sudo REPO_URL="file://$RUNNER_TEMP/program.git" sh "/opt/$NAME/aws/launch.sh"
+          [ "$(sudo docker inspect --format '{{ .Id }} {{ .State.StartedAt }}' "$NAME")" = "$before" ]
+          [ "$(swapon --show=NAME,SIZE --noheadings | tr -s ' ')" = '/swapfile 2G' ]
+          [ "$(grep -c '^/swapfile ' /etc/fstab)" = 1 ]
+      - name: The AI connection answers the command of the guide
+        run: |
+          set -euo pipefail
+          hello='{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"test","version":"1"}}}'
+          answer=$( (echo "$hello"; sleep 10) | sudo docker exec -i "$NAME" node /app/mcp.mjs | head -n 1)
+          echo "$answer" | cut -c 1-300
+          echo "$answer" | grep -q '"serverInfo"'
+      - name: A backup, and the way back to it
+        run: |
+          set -euo pipefail
+          lead() { sudo docker compose -f "/opt/$NAME/compose.yaml" exec -T database psql -v ON_ERROR_STOP=1 -At -U sales -d sales -c "$1"; }
+          table=$(lead "SELECT relname FROM pg_class WHERE relkind = 'r' AND relname ILIKE 'o\_%lead%' ORDER BY length(relname) LIMIT 1")
+          before=$(lead "SELECT count(*) FROM \"$table\""); echo "$table: $before"
+          [ "$before" -ge 1 ]
+          sudo sh "/opt/$NAME/aws/backup.sh"
+          # The person of the server can copy it to another computer.
+          [ "$(sudo stat -c '%u' "/var/backups/$NAME/sales-suite-by-hand.zip")" = 1000 ]
+          lead "DELETE FROM \"$table\""
+          echo YES | sudo sh "/opt/$NAME/aws/backup.sh" restore sales-suite-by-hand.zip
+          [ "$(lead "SELECT count(*) FROM \"$table\"")" = "$before" ]
+          curl -fsS "http://127.0.0.1:$PORT/api/health"
+          kept() { sudo find "/var/backups/$NAME" -name 'sales-suite-before-restore-*.zip' -size +0 | wc -l; }
+          [ "$(kept)" = 1 ]
+      - name: A restore while the program is stopped keeps the state of now all the same
+        run: |
+          set -euo pipefail
+          sudo docker compose -f "/opt/$NAME/compose.yaml" stop
+          said=$(echo YES | sudo sh "/opt/$NAME/aws/backup.sh" restore sales-suite-by-hand.zip); echo "$said"
+          grep -q "The state of now is kept in /var/backups/$NAME/sales-suite-before-restore-" <<< "$said"
+          [ "$(sudo find "/var/backups/$NAME" -name 'sales-suite-before-restore-*.zip' -size +0 | wc -l)" = 2 ]
+          curl -fsS "http://127.0.0.1:$PORT/api/health"
+      - name: An update brings the newer version with its change of the database, and keeps the data
+        run: |
+          set -euo pipefail
+          sql() { sudo docker compose -f "/opt/$NAME/compose.yaml" exec -T database sh -c 'psql -v ON_ERROR_STOP=1 -At -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "$0"' "$1"; }
+          sql "CREATE TABLE of_before (word text); INSERT INTO of_before VALUES ('still there')"
+          echo "CREATE TABLE of_the_update (word text);" > apps/sales/src/server/migrations/9998_newer.sql
+          git add apps/sales/src/server/migrations
+          git -c user.name=test -c user.email=test@example.com commit --quiet -m "A newer version"
+          git push --quiet "$RUNNER_TEMP/program.git" HEAD:refs/heads/main
+          sudo sh "/opt/$NAME/aws/update.sh"
+          [ "$(sudo git -C "/opt/$NAME" rev-parse HEAD)" = "$(git rev-parse HEAD)" ]
+          [ "$(sql 'SELECT word FROM of_before')" = "still there" ]
+          [ "$(sql 'SELECT count(*) FROM of_the_update')" = 0 ]
+          [ "$(sql "SELECT count(*) FROM pg_database WHERE datname ~ '_(before|failed)$'")" = 0 ]
+          curl -fsS "http://127.0.0.1:$PORT/api/health"
+          df -h /; free -m
+      - name: A second update right after it says that there is nothing newer, and all runs on
+        run: |
+          set -euo pipefail
+          before=$(sudo git -C "/opt/$NAME" rev-parse HEAD)
+          said=$(sudo sh "/opt/$NAME/aws/update.sh"); echo "$said"
+          grep -qF 'This is the newest version already, and it runs.' <<< "$said"
+          [ "$(sudo git -C "/opt/$NAME" rev-parse HEAD)" = "$before" ]
+          curl -fsS "http://127.0.0.1:$PORT/api/health"
+      - name: A version that damages the data and doesn't start gives way to the one before
+        run: |
+          set -euo pipefail
+          sql() { sudo docker compose -f "/opt/$NAME/compose.yaml" exec -T database sh -c 'psql -v ON_ERROR_STOP=1 -At -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "$0"' "$1"; }
+          good=$(git rev-parse HEAD)
+          # The first of them is written down for good before the second is tried.
+          echo "UPDATE of_before SET word = 'damaged';" > packages/platform/src/db/migrations/9999_bad.sql
+          echo "SELECT 1 / 0;" > apps/sales/src/server/migrations/9999_bad.sql
+          git add packages apps
+          git -c user.name=test -c user.email=test@example.com commit --quiet -m "A bad version"
+          git push --quiet "$RUNNER_TEMP/program.git" HEAD:refs/heads/main
+          if sudo sh "/opt/$NAME/aws/update.sh"; then echo "::error::The bad version was taken."; exit 1; fi
+          sudo grep -q 'Could not start' "/var/log/$NAME-update.log"
+          [ "$(sudo git -C "/opt/$NAME" rev-parse HEAD)" = "$good" ]
+          [ "$(sql 'SELECT word FROM of_before')" = "still there" ]
+          [ "$(sql "SELECT count(*) FROM pg_database WHERE datname ~ '_(before|failed)$'")" = 0 ]
+          curl -fsS "http://127.0.0.1:$PORT/api/health"
+      - name: The logs, when something went wrong
+        if: failure()
+        run: sudo docker compose -f "/opt/$NAME/compose.yaml" logs --tail 200
+
+  # Nobody at AWS or Let's Encrypt is asked: aws/test/team.sh says what answers for them. The server is a container that starts
+  # like a computer, with 2 GB of memory: a machine of GitHub can have something of its own at port 443. The stranger is another
+  # container. The renewal and the daily backup wait for their time: up to an hour and a half.
+  team:
+    name: "Team: launch, HTTPS, a stranger, address, move, backups, updates, renewal"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: bash aws/test/machine.sh new
+      - run: bash aws/test/machine.sh prepare launch
+      - name: What a stranger sees, from a computer of its own on the wire
+        run: bash aws/test/machine.sh outside
+      - run: bash aws/test/machine.sh address
+      - run: bash aws/test/machine.sh move
+      - run: bash aws/test/machine.sh backups
+      - run: bash aws/test/machine.sh updates
+      - name: After an update that was cut off, as after a power cut
+        run: bash aws/test/machine.sh restart restarted
+      - run: bash aws/test/machine.sh outside
+      - run: bash aws/test/machine.sh renewal
+      - run: bash aws/test/machine.sh daily
+      - run: bash aws/test/machine.sh rest
+      - name: The logs, when something went wrong
+        if: failure()
+        run: |
+          docker exec sales-suite-machine ss -Hltnp || true
+          docker exec sales-suite-machine sales-suite log || true

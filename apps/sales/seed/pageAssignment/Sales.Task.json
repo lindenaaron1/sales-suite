@@ -1,0 +1,12 @@
+{
+ "kind": "pageAssignment",
+ "name": "Sales.Task",
+ "label": "Sales: Task",
+ "body": {
+  "app": "Sales",
+  "actionName": "View",
+  "pageOrSobjectType": "Task",
+  "formFactor": "Large",
+  "page": "Task_Record_Page"
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "kind": "pageAssignment",
+ "name": "Sales.Account",
+ "label": "Sales: Account",
+ "body": {
+  "app": "Sales",
+  "actionName": "View",
+  "pageOrSobjectType": "Account",
+  "formFactor": "Large",
+  "page": "Account_Record_Page"
+ }
+}

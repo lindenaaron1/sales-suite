@@ -1,0 +1,21 @@
+{
+ "kind": "listView",
+ "name": "Event.AllEvents",
+ "label": "All Events",
+ "body": {
+  "label": "All Events",
+  "filterScope": "Everything",
+  "columns": [
+   "Subject",
+   "Who.Name",
+   "What.Name",
+   "StartDateTime",
+   "EndDateTime",
+   "Location",
+   "Owner.Alias"
+  ],
+  "filters": [],
+  "sortField": "StartDateTime",
+  "sortOrder": "Desc"
+ }
+}

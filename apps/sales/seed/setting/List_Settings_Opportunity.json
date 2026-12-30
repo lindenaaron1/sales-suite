@@ -1,0 +1,37 @@
+{
+ "kind": "setting",
+ "name": "List_Settings_Opportunity",
+ "label": "List view settings: Opportunity",
+ "body": {
+  "object": "Opportunity",
+  "description": "How the lists of this object start out: the display, the board, the charts and the Intelligence View.",
+  "display": "table",
+  "kanban": {
+   "groupBy": "StageName",
+   "summarizeBy": "Amount"
+  },
+  "charts": [
+   {
+    "name": "",
+    "type": "column",
+    "aggregate": "Count",
+    "field": null,
+    "groupBy": "StageName"
+   },
+   {
+    "name": "",
+    "type": "donut",
+    "aggregate": "Count",
+    "field": null,
+    "groupBy": "OwnerId"
+   }
+  ],
+  "pickColumns": [
+   "Name",
+   "AccountId",
+   "StageName",
+   "CloseDate"
+  ],
+  "intelligence": null
+ }
+}

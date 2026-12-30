@@ -1,0 +1,26 @@
+{
+ "kind": "listView",
+ "name": "Opportunity.OpenOpportunities",
+ "label": "Open Opportunities",
+ "body": {
+  "label": "Open Opportunities",
+  "filterScope": "Everything",
+  "columns": [
+   "Name",
+   "Account.Name",
+   "Amount",
+   "CloseDate",
+   "StageName",
+   "Owner.Alias"
+  ],
+  "filters": [
+   {
+    "field": "IsClosed",
+    "operation": "equals",
+    "value": "False"
+   }
+  ],
+  "sortField": "CloseDate",
+  "sortOrder": "Asc"
+ }
+}

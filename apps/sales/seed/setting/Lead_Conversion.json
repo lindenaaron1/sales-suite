@@ -1,0 +1,148 @@
+{
+ "kind": "setting",
+ "name": "Lead_Conversion",
+ "label": "Lead conversion",
+ "body": {
+  "object": "Lead",
+  "description": "What \"Convert\" copies from the lead into the new account, contact and opportunity.",
+  "mapping": [
+   {
+    "field": "Company",
+    "mapsTo": "Account.Name"
+   },
+   {
+    "field": "Street",
+    "mapsTo": "Account.BillingStreet"
+   },
+   {
+    "field": "City",
+    "mapsTo": "Account.BillingCity"
+   },
+   {
+    "field": "State",
+    "mapsTo": "Account.BillingState"
+   },
+   {
+    "field": "PostalCode",
+    "mapsTo": "Account.BillingPostalCode"
+   },
+   {
+    "field": "Country",
+    "mapsTo": "Account.BillingCountry"
+   },
+   {
+    "field": "Phone",
+    "mapsTo": "Account.Phone"
+   },
+   {
+    "field": "Website",
+    "mapsTo": "Account.Website"
+   },
+   {
+    "field": "Industry",
+    "mapsTo": "Account.Industry"
+   },
+   {
+    "field": "AnnualRevenue",
+    "mapsTo": "Account.AnnualRevenue"
+   },
+   {
+    "field": "NumberOfEmployees",
+    "mapsTo": "Account.NumberOfEmployees"
+   },
+   {
+    "field": "LeadSource",
+    "mapsTo": "Account.AccountSource"
+   },
+   {
+    "field": "Salutation",
+    "mapsTo": "Contact.Salutation"
+   },
+   {
+    "field": "FirstName",
+    "mapsTo": "Contact.FirstName"
+   },
+   {
+    "field": "LastName",
+    "mapsTo": "Contact.LastName"
+   },
+   {
+    "field": "Title",
+    "mapsTo": "Contact.Title"
+   },
+   {
+    "field": "Email",
+    "mapsTo": "Contact.Email"
+   },
+   {
+    "field": "Phone",
+    "mapsTo": "Contact.Phone"
+   },
+   {
+    "field": "LeadSource",
+    "mapsTo": "Contact.LeadSource"
+   },
+   {
+    "field": "Description",
+    "mapsTo": "Contact.Description"
+   },
+   {
+    "field": "HasOptedOutOfEmail",
+    "mapsTo": "Contact.HasOptedOutOfEmail"
+   },
+   {
+    "field": "Street",
+    "mapsTo": "Contact.MailingStreet"
+   },
+   {
+    "field": "City",
+    "mapsTo": "Contact.MailingCity"
+   },
+   {
+    "field": "State",
+    "mapsTo": "Contact.MailingState"
+   },
+   {
+    "field": "PostalCode",
+    "mapsTo": "Contact.MailingPostalCode"
+   },
+   {
+    "field": "Country",
+    "mapsTo": "Contact.MailingCountry"
+   },
+   {
+    "field": "Company",
+    "mapsTo": "Opportunity.Name"
+   },
+   {
+    "field": "LeadSource",
+    "mapsTo": "Opportunity.LeadSource"
+   }
+  ],
+  "stage": "Prospecting",
+  "closeInDays": null,
+  "shown": [
+   "Account.Name",
+   "Account.Phone",
+   "Account.Website",
+   "Account.OwnerId",
+   "Contact.Name",
+   "Contact.Title",
+   "Contact.Email",
+   "Contact.Phone",
+   "Opportunity.Name",
+   "Opportunity.StageName",
+   "Opportunity.CloseDate",
+   "Opportunity.Amount"
+  ],
+  "matches": [
+   "Account.BillingCity",
+   "Account.Phone",
+   "Contact.AccountId",
+   "Contact.Email",
+   "Contact.Phone",
+   "Opportunity.StageName",
+   "Opportunity.CloseDate"
+  ]
+ }
+}

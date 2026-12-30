@@ -1,0 +1,36 @@
+{
+ "kind": "setting",
+ "name": "Duplicate_Rules_Account",
+ "label": "Duplicate rules: Account",
+ "body": {
+  "object": "Account",
+  "description": "When a record looks like one that is already here. It warns and never stops a save.",
+  "rules": [
+   {
+    "fields": [
+     "Name",
+     "BillingCity"
+    ]
+   },
+   {
+    "fields": [
+     "Name",
+     "Phone"
+    ]
+   },
+   {
+    "fields": [
+     "Name",
+     "Website"
+    ]
+   }
+  ],
+  "columns": [
+   "Name",
+   "BillingCity",
+   "Phone",
+   "Website",
+   "OwnerId"
+  ]
+ }
+}

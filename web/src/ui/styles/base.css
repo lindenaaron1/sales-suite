@@ -1,0 +1,54 @@
+/* What every element inside the area starts from, whatever surrounds the area. */
+:root {
+  box-sizing: border-box;
+  font-family: var(--sf-font);
+  font-size: var(--sf-font-size);
+  font-style: normal;
+  font-weight: 400;
+  line-height: var(--sf-line-height);
+  letter-spacing: normal;
+  text-transform: none;
+  text-align: left;
+  white-space: normal;
+  color: var(--sf-value);
+  background: var(--sf-page);
+}
+:root.sf-portal { background: transparent; }
+a { color: var(--sf-link); text-decoration: none; }
+a:hover, a:focus { color: var(--sf-link-hover); text-decoration: underline; }
+a:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--sf-blue-40); outline-offset: 1px; border-radius: 4px; }
+::placeholder { color: var(--sf-placeholder); opacity: 1; }
+h1, h2, h3, h4 { margin: 0; padding: 0; font-size: inherit; font-weight: inherit; }
+.slds-text-title { color: var(--sf-weak); font-size: 13px; }
+.slds-text-color_weak { color: var(--sf-weak); }
+.slds-text-color_error { color: var(--sf-required); }
+.slds-text-heading_large { color: var(--sf-title); font-size: 28px; }
+.slds-text-heading_medium { color: var(--sf-title); font-size: 20px; }
+.slds-text-heading_small { color: var(--sf-title); font-size: 16px; }
+.sf-icon_brand { fill: var(--sf-brand); }
+.sf-icon_inherit { fill: currentColor; }
+.slds-icon_container { line-height: 1; }
+.sf-icon-circle { display: inline-flex; border-radius: var(--sf-object-icon-radius); }
+.sf-gold-star { display: inline-block; flex: none; vertical-align: middle; }
+/* Off-screen but found by the browser's width: the design system uses !important on it, ours only stops it from widening a page. */
+.slds-assistive-text { max-width: 1px; }
+.slds-badge { font-size: 12px; font-weight: 600; background-color: var(--sf-neutral-95); color: var(--sf-neutral-20); }
+.slds-badge_inverse { background-color: var(--sf-blue-20); color: #fff; }
+.slds-badge.slds-theme_success { background-color: var(--sf-green-50); color: #fff; }
+.slds-badge.slds-theme_warning { background-color: var(--sf-orange-70); color: var(--sf-neutral-10); }
+.slds-badge.slds-theme_error { background-color: var(--sf-red-40); color: #fff; }
+.slds-badge + .slds-badge { margin-left: 0; }
+.slds-pill { border-color: var(--sf-line-strong); border-radius: var(--sf-pill); background: #fff; }
+.slds-pill > .slds-pill__label:first-child, .slds-pill > .slds-pill__action:first-child { padding-left: 8px; }
+.slds-pill__container { border-radius: var(--sf-pill); }
+.slds-avatar { border-radius: 4px; }
+.slds-avatar_circle { border-radius: 50%; }
+.sf-avatar-initials { background: var(--sf-blue-20); color: #fff; }
+.slds-progress-bar { background: var(--sf-line); }
+.slds-progress-bar__value { background: var(--sf-brand); }
+.slds-spinner_brand .slds-spinner__dot-a::before, .slds-spinner_brand .slds-spinner__dot-a::after,
+.slds-spinner_brand .slds-spinner__dot-b::before, .slds-spinner_brand .slds-spinner__dot-b::after,
+.slds-spinner_brand.slds-spinner::before, .slds-spinner_brand.slds-spinner::after { background-color: var(--sf-brand); }
+/* In the flow of the text the design system still shifts it by half its size, over what stands before it. */
+.slds-spinner.slds-spinner_inline { transform: rotate(90deg); }
+.slds-progress__marker { border-color: var(--sf-line); }

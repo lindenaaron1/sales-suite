@@ -1,0 +1,17 @@
+{
+ "kind": "listView",
+ "name": "UserDefinedLabel.AllLabels",
+ "label": "All Labels",
+ "body": {
+  "label": "All Labels",
+  "filterScope": "Everything",
+  "columns": [
+   "Name",
+   "TotalAssignments",
+   "LastModifiedDate"
+  ],
+  "filters": [],
+  "sortField": "Name",
+  "sortOrder": "Asc"
+ }
+}

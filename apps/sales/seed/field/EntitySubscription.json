@@ -1,0 +1,39 @@
+[
+ {
+  "kind": "field",
+  "name": "EntitySubscription.ParentId",
+  "label": "Record",
+  "body": {
+   "fullName": "ParentId",
+   "label": "Record",
+   "custom": false,
+   "type": "Lookup",
+   "referenceTo": [
+    "Lead",
+    "Contact",
+    "Opportunity",
+    "Account",
+    "Campaign",
+    "Task",
+    "Event",
+    "User"
+   ],
+   "required": true,
+   "deleteConstraint": "Cascade"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "EntitySubscription.SubscriberId",
+  "label": "Person",
+  "body": {
+   "fullName": "SubscriberId",
+   "label": "Person",
+   "custom": false,
+   "type": "Lookup",
+   "referenceTo": "User",
+   "required": true,
+   "deleteConstraint": "Cascade"
+  }
+ }
+]

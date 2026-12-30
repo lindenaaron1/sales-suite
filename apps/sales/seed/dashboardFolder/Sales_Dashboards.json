@@ -1,0 +1,9 @@
+{
+ "kind": "dashboardFolder",
+ "name": "Sales_Dashboards",
+ "label": "Sales Dashboards",
+ "body": {
+  "label": "Sales Dashboards",
+  "accessType": "Public"
+ }
+}

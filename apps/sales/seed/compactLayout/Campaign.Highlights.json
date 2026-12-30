@@ -1,0 +1,15 @@
+{
+ "kind": "compactLayout",
+ "name": "Campaign.Highlights",
+ "label": "Highlights",
+ "body": {
+  "label": "Highlights",
+  "fields": [
+   "Name",
+   "Type",
+   "Status",
+   "StartDate",
+   "EndDate"
+  ]
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "kind": "tab",
+ "name": "standard-Note",
+ "label": "Notes",
+ "body": {
+  "label": "Notes",
+  "object": "Note",
+  "icon": "standard:note"
+ }
+}

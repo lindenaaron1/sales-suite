@@ -1,0 +1,12 @@
+{
+ "kind": "pageAssignment",
+ "name": "Sales.standard-home",
+ "label": "Sales: standard-home",
+ "body": {
+  "app": "Sales",
+  "actionName": "Tab",
+  "pageOrSobjectType": "standard-home",
+  "formFactor": "Large",
+  "page": "Sales_Home"
+ }
+}

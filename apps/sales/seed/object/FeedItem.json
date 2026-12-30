@@ -1,0 +1,19 @@
+{
+ "kind": "object",
+ "name": "FeedItem",
+ "label": "Post",
+ "body": {
+  "label": "Post",
+  "pluralLabel": "Posts",
+  "keyPrefix": "0D5",
+  "nameField": {
+   "label": "Title",
+   "type": "Text",
+   "length": 255,
+   "name": "Title",
+   "required": false
+  },
+  "icon": "standard:feed",
+  "enableSearch": false
+ }
+}

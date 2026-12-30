@@ -1,0 +1,519 @@
+[
+ {
+  "kind": "field",
+  "name": "Account.ParentId",
+  "label": "Parent Account",
+  "body": {
+   "fullName": "ParentId",
+   "label": "Parent Account",
+   "custom": false,
+   "type": "Lookup",
+   "referenceTo": "Account",
+   "relationshipName": "Parent"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Account.Type",
+  "label": "Type",
+  "body": {
+   "fullName": "Type",
+   "label": "Type",
+   "custom": false,
+   "type": "Picklist",
+   "valueSet": {
+    "restricted": false,
+    "valueSetDefinition": {
+     "sorted": false,
+     "value": [
+      {
+       "valueName": "Prospect",
+       "label": "Prospect",
+       "default": false
+      },
+      {
+       "valueName": "Customer",
+       "label": "Customer",
+       "default": false
+      },
+      {
+       "valueName": "Partner",
+       "label": "Partner",
+       "default": false
+      },
+      {
+       "valueName": "Supplier",
+       "label": "Supplier",
+       "default": false
+      },
+      {
+       "valueName": "Other",
+       "label": "Other",
+       "default": false
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Account.Phone",
+  "label": "Phone",
+  "body": {
+   "fullName": "Phone",
+   "label": "Phone",
+   "custom": false,
+   "type": "Phone"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Account.Website",
+  "label": "Website",
+  "body": {
+   "fullName": "Website",
+   "label": "Website",
+   "custom": false,
+   "type": "Url"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Account.Industry",
+  "label": "Industry",
+  "body": {
+   "fullName": "Industry",
+   "label": "Industry",
+   "custom": false,
+   "type": "Picklist",
+   "valueSet": {
+    "restricted": false,
+    "valueSetDefinition": {
+     "sorted": false,
+     "value": [
+      {
+       "valueName": "Agriculture",
+       "label": "Agriculture",
+       "default": false
+      },
+      {
+       "valueName": "Construction",
+       "label": "Construction",
+       "default": false
+      },
+      {
+       "valueName": "Consulting",
+       "label": "Consulting",
+       "default": false
+      },
+      {
+       "valueName": "Education",
+       "label": "Education",
+       "default": false
+      },
+      {
+       "valueName": "Energy",
+       "label": "Energy",
+       "default": false
+      },
+      {
+       "valueName": "Finance",
+       "label": "Finance",
+       "default": false
+      },
+      {
+       "valueName": "Food & Beverage",
+       "label": "Food & Beverage",
+       "default": false
+      },
+      {
+       "valueName": "Government",
+       "label": "Government",
+       "default": false
+      },
+      {
+       "valueName": "Healthcare",
+       "label": "Healthcare",
+       "default": false
+      },
+      {
+       "valueName": "Hospitality",
+       "label": "Hospitality",
+       "default": false
+      },
+      {
+       "valueName": "Insurance",
+       "label": "Insurance",
+       "default": false
+      },
+      {
+       "valueName": "Legal",
+       "label": "Legal",
+       "default": false
+      },
+      {
+       "valueName": "Manufacturing",
+       "label": "Manufacturing",
+       "default": false
+      },
+      {
+       "valueName": "Media",
+       "label": "Media",
+       "default": false
+      },
+      {
+       "valueName": "Nonprofit",
+       "label": "Nonprofit",
+       "default": false
+      },
+      {
+       "valueName": "Real Estate",
+       "label": "Real Estate",
+       "default": false
+      },
+      {
+       "valueName": "Retail",
+       "label": "Retail",
+       "default": false
+      },
+      {
+       "valueName": "Technology",
+       "label": "Technology",
+       "default": false
+      },
+      {
+       "valueName": "Telecommunications",
+       "label": "Telecommunications",
+       "default": false
+      },
+      {
+       "valueName": "Transportation",
+       "label": "Transportation",
+       "default": false
+      },
+      {
+       "valueName": "Utilities",
+       "label": "Utilities",
+       "default": false
+      },
+      {
+       "valueName": "Other",
+       "label": "Other",
+       "default": false
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Account.NumberOfEmployees",
+  "label": "Employees",
+  "body": {
+   "fullName": "NumberOfEmployees",
+   "label": "Employees",
+   "custom": false,
+   "type": "Number",
+   "precision": 9,
+   "scale": 0
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Account.AnnualRevenue",
+  "label": "Annual Revenue",
+  "body": {
+   "fullName": "AnnualRevenue",
+   "label": "Annual Revenue",
+   "custom": false,
+   "type": "Currency",
+   "precision": 18,
+   "scale": 0
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Account.BillingStreet",
+  "label": "Billing Street",
+  "body": {
+   "fullName": "BillingStreet",
+   "label": "Billing Street",
+   "custom": false,
+   "type": "TextArea",
+   "length": 255
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Account.BillingCity",
+  "label": "Billing City",
+  "body": {
+   "fullName": "BillingCity",
+   "label": "Billing City",
+   "custom": false,
+   "type": "Text",
+   "length": 40
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Account.BillingState",
+  "label": "Billing State/Province",
+  "body": {
+   "fullName": "BillingState",
+   "label": "Billing State/Province",
+   "custom": false,
+   "type": "Text",
+   "length": 80
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Account.BillingPostalCode",
+  "label": "Billing Postal Code",
+  "body": {
+   "fullName": "BillingPostalCode",
+   "label": "Billing Postal Code",
+   "custom": false,
+   "type": "Text",
+   "length": 20
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Account.BillingCountry",
+  "label": "Billing Country",
+  "body": {
+   "fullName": "BillingCountry",
+   "label": "Billing Country",
+   "custom": false,
+   "type": "Text",
+   "length": 80
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Account.BillingAddress",
+  "label": "Billing Address",
+  "body": {
+   "fullName": "BillingAddress",
+   "label": "Billing Address",
+   "custom": false,
+   "type": "Address"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Account.ShippingStreet",
+  "label": "Shipping Street",
+  "body": {
+   "fullName": "ShippingStreet",
+   "label": "Shipping Street",
+   "custom": false,
+   "type": "TextArea",
+   "length": 255
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Account.ShippingCity",
+  "label": "Shipping City",
+  "body": {
+   "fullName": "ShippingCity",
+   "label": "Shipping City",
+   "custom": false,
+   "type": "Text",
+   "length": 40
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Account.ShippingState",
+  "label": "Shipping State/Province",
+  "body": {
+   "fullName": "ShippingState",
+   "label": "Shipping State/Province",
+   "custom": false,
+   "type": "Text",
+   "length": 80
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Account.ShippingPostalCode",
+  "label": "Shipping Postal Code",
+  "body": {
+   "fullName": "ShippingPostalCode",
+   "label": "Shipping Postal Code",
+   "custom": false,
+   "type": "Text",
+   "length": 20
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Account.ShippingCountry",
+  "label": "Shipping Country",
+  "body": {
+   "fullName": "ShippingCountry",
+   "label": "Shipping Country",
+   "custom": false,
+   "type": "Text",
+   "length": 80
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Account.ShippingAddress",
+  "label": "Shipping Address",
+  "body": {
+   "fullName": "ShippingAddress",
+   "label": "Shipping Address",
+   "custom": false,
+   "type": "Address"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Account.Rating",
+  "label": "Rating",
+  "body": {
+   "fullName": "Rating",
+   "label": "Rating",
+   "custom": false,
+   "type": "Picklist",
+   "valueSet": {
+    "restricted": false,
+    "valueSetDefinition": {
+     "sorted": false,
+     "value": [
+      {
+       "valueName": "Hot",
+       "label": "Hot",
+       "default": false
+      },
+      {
+       "valueName": "Warm",
+       "label": "Warm",
+       "default": false
+      },
+      {
+       "valueName": "Cold",
+       "label": "Cold",
+       "default": false
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Account.AccountSource",
+  "label": "Account Source",
+  "body": {
+   "fullName": "AccountSource",
+   "label": "Account Source",
+   "custom": false,
+   "type": "Picklist",
+   "valueSet": {
+    "restricted": false,
+    "valueSetDefinition": {
+     "sorted": false,
+     "value": [
+      {
+       "valueName": "Website",
+       "label": "Website",
+       "default": false
+      },
+      {
+       "valueName": "Referral",
+       "label": "Referral",
+       "default": false
+      },
+      {
+       "valueName": "Event",
+       "label": "Event",
+       "default": false
+      },
+      {
+       "valueName": "Advertisement",
+       "label": "Advertisement",
+       "default": false
+      },
+      {
+       "valueName": "Phone Inquiry",
+       "label": "Phone Inquiry",
+       "default": false
+      },
+      {
+       "valueName": "Partner",
+       "label": "Partner",
+       "default": false
+      },
+      {
+       "valueName": "Social Media",
+       "label": "Social Media",
+       "default": false
+      },
+      {
+       "valueName": "Other",
+       "label": "Other",
+       "default": false
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Account.Description",
+  "label": "Description",
+  "body": {
+   "fullName": "Description",
+   "label": "Description",
+   "custom": false,
+   "type": "LongTextArea",
+   "length": 32000,
+   "visibleLines": 4
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Account.OwnerId",
+  "label": "Account Owner",
+  "body": {
+   "fullName": "OwnerId",
+   "label": "Account Owner",
+   "custom": false,
+   "type": "Lookup",
+   "referenceTo": "User",
+   "relationshipName": "Owner",
+   "required": true
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Account.LastActivityDate",
+  "label": "Last Activity",
+  "body": {
+   "fullName": "LastActivityDate",
+   "label": "Last Activity",
+   "custom": false,
+   "type": "Summary",
+   "summaryForeignKey": "Task.WhatId",
+   "summaryOperation": "max",
+   "summarizedField": "Task.ActivityDate",
+   "summaryFilterItems": [
+    {
+     "field": "Task.IsClosed",
+     "operation": "equals",
+     "value": "True"
+    }
+   ]
+  }
+ }
+]

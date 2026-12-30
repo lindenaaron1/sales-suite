@@ -1,0 +1,27 @@
+{
+ "kind": "listView",
+ "name": "Event.UpcomingEvents",
+ "label": "Upcoming Events",
+ "body": {
+  "label": "Upcoming Events",
+  "filterScope": "Everything",
+  "columns": [
+   "Subject",
+   "Who.Name",
+   "What.Name",
+   "StartDateTime",
+   "EndDateTime",
+   "Location",
+   "Owner.Alias"
+  ],
+  "filters": [
+   {
+    "field": "StartDateTime",
+    "operation": "greaterOrEqual",
+    "value": "TODAY"
+   }
+  ],
+  "sortField": "StartDateTime",
+  "sortOrder": "Asc"
+ }
+}

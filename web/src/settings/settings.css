@@ -1,0 +1,64 @@
+/* Inside .sf-area, because the look's element rules beat a class that stands alone. */
+.sf-area {
+.st-side-title { display: block; padding: 16px; color: var(--sf-title); font-size: 18px; text-decoration: none; }
+.st-side-title:hover, .st-side-title:focus { color: var(--sf-link); }
+.st-cards { display: flex; flex-direction: column; gap: 12px; max-width: 800px; }
+.st-cards_wide { max-width: 1200px; }
+.st-cards > .slds-card { margin: 0; }
+.st-form { display: flex; flex-direction: column; gap: 12px; }
+.st-form > .slds-form-element { max-width: 400px; }
+.st-form > .slds-form-element:has(.slds-radio, .slds-radio_button) { max-width: none; }
+
+.st-connected { border-left: 4px solid var(--sf-green, #2e844a); }
+.st-connected p { margin-bottom: 8px; }
+.st-connected-line { display: flex; align-items: center; gap: 8px; color: #2e844a; font-size: 16px; }
+
+.st-table { width: 100%; border-collapse: collapse; }
+.st-table th, .st-table td { padding: 8px 12px; border-bottom: 1px solid var(--sf-line); font-weight: 400; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.st-table thead th { background: var(--sf-table-head); color: var(--sf-table-head-text); font-weight: 600; }
+.st-more { padding: 12px; }
+.st-mail { padding-top: 12px; border-top: 1px solid var(--sf-line); white-space: pre-wrap; }
+}
+
+/* The pages about the team. */
+.sf-area {
+.st-form_narrow > * { max-width: 400px; }
+.st-form_narrow > .sf-inline-alert, .st-form_narrow > p { max-width: none; }
+.st-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; }
+.st-tools { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; padding: 12px; }
+.st-tools > .slds-form-element { width: 240px; margin: 0; }
+/* Its own place for the words for screen readers inside: they would stretch the page otherwise. */
+.st-scroll { position: relative; overflow-x: auto; }
+.st-scroll > .st-table { min-width: 560px; }
+.st-table td.st-end { text-align: right; white-space: nowrap; }
+.st-cell-button.slds-button { display: block; max-width: 100%; overflow: hidden; text-align: left; text-overflow: ellipsis; white-space: nowrap; }
+.st-break { overflow-wrap: anywhere; }
+.st-problem-line { display: flex; align-items: center; gap: 8px; color: var(--sf-red-40); font-size: 16px; }
+.st-under-tick { margin-left: 24px; }
+.st-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 8px; }
+.st-pair .st-copy { margin: 0; }
+
+.st-object { display: inline-flex; align-items: center; gap: 8px; min-width: 0; overflow-wrap: anywhere; }
+.st-follows { display: block; color: var(--sf-weak); font-size: 12px; }
+.st-rights th:not(:first-child), .st-rights td { width: 84px; text-align: center; vertical-align: middle; }
+.st-rights td .slds-form-element { display: inline-block; }
+.st-share { margin: 0; padding: 0; list-style: none; }
+.st-share > li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 320px); align-items: center; gap: 16px; padding: 8px 12px; border-bottom: 1px solid var(--sf-line); }
+.st-share > li:last-child { border-bottom: 0; }
+.st-fact { display: contents; }
+.st-log td:first-child { white-space: nowrap; }
+
+.st-turns { margin: 0; padding: 0; list-style: none; }
+.st-turn { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: 1px solid var(--sf-line); border-radius: 8px; background: #fff; }
+.st-turn + .st-turn { margin-top: 4px; }
+.st-turn-handle { flex: none; padding: 4px; cursor: grab; }
+.st-turn-number { flex: none; min-width: 20px; color: var(--sf-weak); text-align: right; }
+.st-turn-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+}
+@media (max-width: 640px) {
+  .sf-area .st-two, .sf-area .st-share > li, .sf-area .st-pair { grid-template-columns: minmax(0, 1fr); }
+  /* A row of choices doesn't fit: one under the other. */
+  .sf-area .st-form .sf-radio-buttons { display: flex; flex-direction: column; border-radius: 16px; }
+  .sf-area .st-form .sf-radio-buttons label { width: 100%; }
+  .sf-area .st-form .sf-radio-buttons .slds-button + .slds-button { border-top: 1px solid var(--sf-neutral-border); border-left: 0; }
+}

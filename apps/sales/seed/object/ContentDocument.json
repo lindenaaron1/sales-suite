@@ -1,0 +1,19 @@
+{
+ "kind": "object",
+ "name": "ContentDocument",
+ "label": "File",
+ "body": {
+  "label": "File",
+  "pluralLabel": "Files",
+  "keyPrefix": "069",
+  "nameField": {
+   "label": "Title",
+   "type": "Text",
+   "length": 255,
+   "name": "Title",
+   "required": true
+  },
+  "icon": "standard:file",
+  "enableSearch": true
+ }
+}

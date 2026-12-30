@@ -1,0 +1,111 @@
+[
+ {
+  "kind": "field",
+  "name": "User.LastName",
+  "label": "Last Name",
+  "body": {
+   "fullName": "LastName",
+   "label": "Last Name",
+   "custom": false,
+   "type": "Text",
+   "length": 80,
+   "required": true
+  }
+ },
+ {
+  "kind": "field",
+  "name": "User.FirstName",
+  "label": "First Name",
+  "body": {
+   "fullName": "FirstName",
+   "label": "First Name",
+   "custom": false,
+   "type": "Text",
+   "length": 40
+  }
+ },
+ {
+  "kind": "field",
+  "name": "User.Title",
+  "label": "Title",
+  "body": {
+   "fullName": "Title",
+   "label": "Title",
+   "custom": false,
+   "type": "Text",
+   "length": 80
+  }
+ },
+ {
+  "kind": "field",
+  "name": "User.Email",
+  "label": "Email",
+  "body": {
+   "fullName": "Email",
+   "label": "Email",
+   "custom": false,
+   "type": "Email"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "User.Phone",
+  "label": "Phone",
+  "body": {
+   "fullName": "Phone",
+   "label": "Phone",
+   "custom": false,
+   "type": "Phone"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "User.Username",
+  "label": "Username",
+  "body": {
+   "fullName": "Username",
+   "label": "Username",
+   "custom": false,
+   "type": "Text",
+   "length": 80,
+   "required": true
+  }
+ },
+ {
+  "kind": "field",
+  "name": "User.Alias",
+  "label": "Alias",
+  "body": {
+   "fullName": "Alias",
+   "label": "Alias",
+   "custom": false,
+   "type": "Text",
+   "length": 8,
+   "required": true
+  }
+ },
+ {
+  "kind": "field",
+  "name": "User.IsActive",
+  "label": "Active",
+  "body": {
+   "fullName": "IsActive",
+   "label": "Active",
+   "custom": false,
+   "type": "Checkbox",
+   "defaultValue": "true"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "User.TimeZoneSidKey",
+  "label": "Time Zone",
+  "body": {
+   "fullName": "TimeZoneSidKey",
+   "label": "Time Zone",
+   "custom": false,
+   "type": "Text",
+   "length": 100
+  }
+ }
+]

@@ -1,0 +1,10 @@
+{
+ "kind": "tab",
+ "name": "standard-report",
+ "label": "Reports",
+ "body": {
+  "label": "Reports",
+  "component": "reports",
+  "icon": "standard:report"
+ }
+}

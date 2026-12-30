@@ -1,0 +1,51 @@
+{
+ "kind": "report",
+ "name": "Open_Leads_by_Status",
+ "label": "Open leads by status",
+ "body": {
+  "name": "Open leads by status",
+  "description": "Leads that are not converted yet, grouped by their status.",
+  "folder": "Sales_Reports",
+  "format": "Summary",
+  "scope": "organization",
+  "showDetails": true,
+  "showGrandTotal": true,
+  "showSubTotals": true,
+  "reportType": "LeadList",
+  "columns": [
+   {
+    "field": "Name"
+   },
+   {
+    "field": "Company"
+   },
+   {
+    "field": "Phone"
+   },
+   {
+    "field": "Email"
+   },
+   {
+    "field": "LeadSource"
+   },
+   {
+    "field": "CreatedDate"
+   }
+  ],
+  "groupingsDown": [
+   {
+    "field": "Status",
+    "sortOrder": "Asc"
+   }
+  ],
+  "filter": {
+   "criteriaItems": [
+    {
+     "column": "IsConverted",
+     "operator": "equals",
+     "value": "False"
+    }
+   ]
+  }
+ }
+}

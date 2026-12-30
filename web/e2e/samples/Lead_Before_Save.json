@@ -1,0 +1,119 @@
+{
+ "kind": "flow",
+ "name": "Lead_Before_Save",
+ "label": "Lead rating",
+ "active": true,
+ "locked": true,
+ "lockReason": "This rule is part of the example and is fixed.",
+ "body": {
+  "apiVersion": 62,
+  "label": "Lead rating",
+  "interviewLabel": "Lead rating {!$Flow.CurrentDateTime}",
+  "processType": "AutoLaunchedFlow",
+  "environments": [
+   "Default"
+  ],
+  "status": "Active",
+  "description": "Before a lead is saved: a lead of a company with an account, or of a big company, is hot.",
+  "start": {
+   "connector": {
+    "targetReference": "Get_Account"
+   },
+   "locationX": 50,
+   "locationY": 0,
+   "object": "Lead",
+   "recordTriggerType": "CreateAndUpdate",
+   "triggerType": "RecordBeforeSave"
+  },
+  "recordLookups": [
+   {
+    "assignNullValuesIfNoRecordsFound": true,
+    "connector": {
+     "targetReference": "Is_Big"
+    },
+    "filterLogic": "and",
+    "filters": [
+     {
+      "field": "Name",
+      "operator": "EqualTo",
+      "value": {
+       "elementReference": "$Record.Company"
+      }
+     }
+    ],
+    "getFirstRecordOnly": true,
+    "label": "Get Account",
+    "locationX": 250,
+    "locationY": 100,
+    "name": "Get_Account",
+    "object": "Account",
+    "storeOutputAutomatically": true
+   }
+  ],
+  "formulas": [
+   {
+    "dataType": "Number",
+    "expression": "BLANKVALUE({!$Record.NumberOfEmployees},0)",
+    "name": "fEmployees",
+    "scale": 0
+   },
+   {
+    "dataType": "Boolean",
+    "expression": "NOT(ISBLANK({!Get_Account.Id}))",
+    "name": "fIsCustomer"
+   }
+  ],
+  "decisions": [
+   {
+    "defaultConnectorLabel": "No",
+    "label": "Is Big",
+    "locationX": 450,
+    "locationY": 100,
+    "name": "Is_Big",
+    "rules": [
+     {
+      "conditionLogic": "or",
+      "conditions": [
+       {
+        "leftValueReference": "fEmployees",
+        "operator": "GreaterThan",
+        "rightValue": {
+         "numberValue": 500
+        }
+       },
+       {
+        "leftValueReference": "fIsCustomer",
+        "operator": "EqualTo",
+        "rightValue": {
+         "booleanValue": true
+        }
+       }
+      ],
+      "connector": {
+       "targetReference": "Set_Hot"
+      },
+      "label": "Yes",
+      "name": "Yes"
+     }
+    ]
+   }
+  ],
+  "assignments": [
+   {
+    "assignmentItems": [
+     {
+      "assignToReference": "$Record.Rating",
+      "operator": "Assign",
+      "value": {
+       "stringValue": "Hot"
+      }
+     }
+    ],
+    "label": "Set Hot",
+    "locationX": 700,
+    "locationY": 100,
+    "name": "Set_Hot"
+   }
+  ]
+ }
+}

@@ -1,0 +1,82 @@
+/* List views. The header stays; only the rows scroll. */
+.dl-list { display: flex; flex-direction: column; height: 100%; min-height: 320px; }
+.sf-area .dl-list-card.slds-card { display: flex; flex-direction: column; flex: 1; min-height: 0; margin: 0; background: transparent; }
+.dl-list-body { display: flex; flex: 1; min-height: 0; border-top: 1px solid var(--sf-line); background: var(--sf-page); }
+.dl-list-main { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.dl-list-table-box { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.dl-list-table-box > .dl-list-table { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.dl-list-table-box > .dl-list-table > :first-child { flex: 1; min-height: 0; }
+.dl-list-table-box .sf-table-box { background: var(--sf-page); }
+.dl-list-table-box_editing .sf-td-pencil { opacity: 1; visibility: visible; }
+.dl-list-none { padding: 32px 16px; }
+.sf-area .dl-list-search { width: 224px; }
+.dl-cell-editor { min-width: 200px; }
+/* Several ticked rows are changed in a small window; the cell itself then holds only the place it opens at. */
+.sf-cell-editor:has(> .dl-cell-editor_many) { padding: 0; border: 0; background: transparent; box-shadow: none; }
+.sf-area .dl-name-link { font-weight: 500; }
+
+/* Split view: the list's header in its narrow column, the record's page beside it. */
+.dl-list .sf-split { border-radius: var(--sf-card-radius); overflow: hidden; }
+.dl-list .sf-split .sf-list-second-row { flex-wrap: wrap; gap: 8px; }
+.dl-list .sf-split .sf-list-second-row > :first-child { flex: 1; padding: 0; }
+.dl-list .sf-split .sf-list-controls { display: contents; }
+.dl-list .sf-split .sf-list-controls .slds-button_icon-more { border: 0; background: transparent; }
+.sf-area .sf-split .dl-list-search { flex: none; width: 100%; }
+/* The record fits its pane: where that is narrow, the page's columns stand under each other. !important, because the page writes its columns on the element. */
+.dl-list .sf-split-record { container: split-record / inline-size; }
+@container split-record (max-width: 1000px) {
+  .dl-page .dl-row { grid-template-columns: minmax(0, 1fr) !important; }
+  .sf-area .sf-highlights-fields { flex-wrap: wrap; row-gap: 8px; }
+}
+.dl-list .sf-split-record > .dl-split-none { display: flex; align-items: center; justify-content: center; height: 100%; background: #fff; }
+
+/* The panels at the right: Filters, Charts and Details. The white ends where their content ends, and what does not fit scrolls. */
+.sf-area .dl-side-panel { width: 320px; flex: none; min-height: 0; display: flex; flex-direction: column; }
+.dl-side-head, .dl-side-body { border-left: 1px solid var(--sf-line); background: var(--sf-card); }
+.dl-side-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; padding: 8px 12px; }
+.sf-area .dl-side-head h2 { font-size: 20px; font-weight: 400; color: var(--sf-weak); }
+/* `relative` keeps the invisible inputs of the tick boxes in the part that scrolls. */
+.dl-side-body { position: relative; flex: 0 1 auto; min-height: 0; overflow-y: auto; padding: 4px 12px 12px; }
+.sf-area .dl-chart-title { margin: 12px 0 0; text-align: center; font-size: 12px; color: var(--sf-weak); }
+.dl-chart-tools { display: flex; justify-content: flex-end; padding: 8px 0; border-bottom: 1px solid var(--sf-line); }
+.sf-area .dl-chart-values { margin: 0; color: var(--sf-title); font-size: 13px; }
+.dl-chart-values > div { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; }
+.sf-area .dl-chart-values dt { font-weight: 400; overflow-wrap: anywhere; }
+.sf-area .dl-chart-values dd { margin: 0; }
+.dl-chart-colour { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 2px; }
+.sf-area .dl-list > .slds-card { overflow: hidden; }
+.sf-area .dl-side-heading { margin: 12px 0 8px; color: var(--sf-weak); font-size: 13px; }
+.dl-side-links { display: flex; justify-content: space-between; margin: 8px 0; }
+.dl-filter-line { display: flex; align-items: flex-start; gap: 6px; margin-bottom: 8px; }
+.dl-filter-line > :last-child { flex: 1; min-width: 0; }
+.dl-filter-number { padding-top: 10px; color: var(--sf-weak); }
+.dl-filter-card { display: flex; align-items: flex-start; border: 1px solid var(--sf-line-strong); border-radius: 8px; background: var(--sf-card); padding: 4px; }
+.dl-filter-card_new { background: var(--sf-highlight); }
+.dl-filter-card_open { border-color: var(--sf-brand); box-shadow: 0 0 0 1px var(--sf-brand); }
+.dl-filter-main { flex: 1; min-width: 0; display: flex; flex-direction: column; border: 0; background: transparent; padding: 8px; text-align: left; color: var(--sf-title); font-size: 13px; cursor: pointer; overflow-wrap: anywhere; }
+.dl-filter-main:disabled { cursor: default; }
+.dl-filter-main:focus-visible { outline: 2px solid var(--sf-input-focus); border-radius: 2px; }
+.dl-filter-label { font-size: 12px; }
+.dl-filter-logic { margin-top: 8px; }
+
+/* "Select a List View": 600px wide. */
+.dl-picker-name { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.dl-picker-title { min-width: 0; cursor: pointer; }
+.sf-popover:has(> .slds-popover__body > .dl-picker) { width: 600px; max-width: calc(100vw - 32px); }
+.dl-picker { margin: -4px; }
+.dl-picker-lists { max-height: 320px; overflow-y: auto; }
+.sf-area .dl-picker-group { padding: 8px 8px 4px; font-weight: 700; color: var(--sf-weak); font-size: 12px; }
+.dl-picker-row { display: flex; align-items: center; gap: 6px; width: 100%; border: 0; background: transparent; padding: 6px 8px; text-align: left; color: var(--sf-value); cursor: pointer; }
+.dl-picker-row:hover, .dl-picker-row:focus-visible { background: var(--sf-table-row-hover); outline: 0; }
+.dl-picker-tick { width: 16px; flex: none; }
+
+/* Kanban. */
+.dl-kanban { display: flex; gap: 12px; flex: 1; min-height: 0; padding: 12px; background: var(--sf-page); }
+.dl-kanban-board { flex: 1; min-width: 0; overflow: auto; }
+
+/* A related list on a page of its own, and search. */
+.sf-area .dl-crumbs { display: flex; gap: 8px; font-size: 13px; }
+.dl-crumbs-box { padding: 12px 16px 0; }
+.dl-search { display: grid; grid-template-columns: 224px minmax(0, 1fr); gap: var(--sf-gutter); align-items: start; }
+.sf-area .dl-search-side.slds-card { padding: 8px 0; margin: 0; }
+.dl-cl-more { display: flex; justify-content: center; padding: 12px; }

@@ -1,0 +1,10 @@
+{
+ "kind": "tab",
+ "name": "Feed",
+ "label": "Feed",
+ "body": {
+  "label": "Feed",
+  "page": "Feed",
+  "icon": "standard:feed"
+ }
+}

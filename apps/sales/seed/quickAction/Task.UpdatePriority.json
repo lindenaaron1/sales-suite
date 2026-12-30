@@ -1,0 +1,23 @@
+{
+ "kind": "quickAction",
+ "name": "Task.UpdatePriority",
+ "label": "Change Priority",
+ "body": {
+  "label": "Change Priority",
+  "type": "Update",
+  "targetObject": "Task",
+  "quickActionLayout": {
+   "layoutSectionStyle": "OneColumn",
+   "quickActionLayoutColumns": [
+    {
+     "quickActionLayoutItems": [
+      {
+       "field": "Priority",
+       "uiBehavior": "Required"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

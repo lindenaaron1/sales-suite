@@ -1,0 +1,13 @@
+{
+ "kind": "compactLayout",
+ "name": "ActionableList.Highlights",
+ "label": "Highlights",
+ "body": {
+  "label": "Highlights",
+  "fields": [
+   "Name",
+   "ObjectName",
+   "MemberCount"
+  ]
+ }
+}

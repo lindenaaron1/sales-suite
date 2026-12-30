@@ -1,0 +1,20 @@
+{
+ "kind": "listView",
+ "name": "Account.AllAccounts",
+ "label": "All Accounts",
+ "body": {
+  "label": "All Accounts",
+  "filterScope": "Everything",
+  "columns": [
+   "Name",
+   "BillingCity",
+   "BillingState",
+   "Phone",
+   "Type",
+   "Owner.Alias"
+  ],
+  "filters": [],
+  "sortField": "Name",
+  "sortOrder": "Asc"
+ }
+}

@@ -1,0 +1,38 @@
+[
+ {
+  "kind": "field",
+  "name": "TopicAssignment.TopicId",
+  "label": "Topic",
+  "body": {
+   "fullName": "TopicId",
+   "label": "Topic",
+   "custom": false,
+   "type": "Lookup",
+   "referenceTo": "Topic",
+   "required": true,
+   "deleteConstraint": "Cascade"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "TopicAssignment.EntityId",
+  "label": "Record",
+  "body": {
+   "fullName": "EntityId",
+   "label": "Record",
+   "custom": false,
+   "type": "Lookup",
+   "referenceTo": [
+    "Lead",
+    "Contact",
+    "Opportunity",
+    "Account",
+    "Campaign",
+    "Task",
+    "Event"
+   ],
+   "required": true,
+   "deleteConstraint": "Cascade"
+  }
+ }
+]

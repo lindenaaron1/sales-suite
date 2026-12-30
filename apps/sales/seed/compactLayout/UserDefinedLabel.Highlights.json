@@ -1,0 +1,12 @@
+{
+ "kind": "compactLayout",
+ "name": "UserDefinedLabel.Highlights",
+ "label": "Highlights",
+ "body": {
+  "label": "Highlights",
+  "fields": [
+   "Name",
+   "TotalAssignments"
+  ]
+ }
+}

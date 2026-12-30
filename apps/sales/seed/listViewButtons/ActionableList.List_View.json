@@ -1,0 +1,12 @@
+{
+ "kind": "listViewButtons",
+ "name": "ActionableList.List View",
+ "label": "ActionableList List View",
+ "body": {
+  "object": "ActionableList",
+  "standardButtons": [
+   "New"
+  ],
+  "customButtons": []
+ }
+}

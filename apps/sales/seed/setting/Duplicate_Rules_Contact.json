@@ -1,0 +1,37 @@
+{
+ "kind": "setting",
+ "name": "Duplicate_Rules_Contact",
+ "label": "Duplicate rules: Contact",
+ "body": {
+  "object": "Contact",
+  "description": "When a record looks like one that is already here. It warns and never stops a save.",
+  "rules": [
+   {
+    "fields": [
+     "Email"
+    ]
+   },
+   {
+    "fields": [
+     "FirstName",
+     "LastName",
+     "AccountId"
+    ]
+   },
+   {
+    "fields": [
+     "FirstName",
+     "LastName",
+     "Phone"
+    ]
+   }
+  ],
+  "columns": [
+   "Name",
+   "AccountId",
+   "Email",
+   "Phone",
+   "OwnerId"
+  ]
+ }
+}

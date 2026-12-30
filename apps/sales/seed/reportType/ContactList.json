@@ -1,0 +1,11 @@
+{
+ "kind": "reportType",
+ "name": "ContactList",
+ "label": "Contacts",
+ "body": {
+  "label": "Contacts",
+  "category": "Accounts & Contacts",
+  "baseObject": "Contact",
+  "deployed": true
+ }
+}

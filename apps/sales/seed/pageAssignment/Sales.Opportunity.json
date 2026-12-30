@@ -1,0 +1,12 @@
+{
+ "kind": "pageAssignment",
+ "name": "Sales.Opportunity",
+ "label": "Sales: Opportunity",
+ "body": {
+  "app": "Sales",
+  "actionName": "View",
+  "pageOrSobjectType": "Opportunity",
+  "formFactor": "Large",
+  "page": "Opportunity_Record_Page"
+ }
+}

@@ -1,0 +1,102 @@
+[
+ {
+  "kind": "field",
+  "name": "ContentVersion.ContentDocumentId",
+  "label": "File",
+  "body": {
+   "fullName": "ContentDocumentId",
+   "label": "File",
+   "custom": false,
+   "type": "Lookup",
+   "referenceTo": "ContentDocument",
+   "deleteConstraint": "Cascade"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "ContentVersion.VersionNumber",
+  "label": "Version Number",
+  "body": {
+   "fullName": "VersionNumber",
+   "label": "Version Number",
+   "custom": false,
+   "type": "Number",
+   "precision": 6,
+   "scale": 0
+  }
+ },
+ {
+  "kind": "field",
+  "name": "ContentVersion.IsLatest",
+  "label": "Is Latest",
+  "body": {
+   "fullName": "IsLatest",
+   "label": "Is Latest",
+   "custom": false,
+   "type": "Checkbox",
+   "defaultValue": "true"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "ContentVersion.PathOnClient",
+  "label": "File Name",
+  "body": {
+   "fullName": "PathOnClient",
+   "label": "File Name",
+   "custom": false,
+   "type": "Text",
+   "length": 255
+  }
+ },
+ {
+  "kind": "field",
+  "name": "ContentVersion.FileExtension",
+  "label": "File Extension",
+  "body": {
+   "fullName": "FileExtension",
+   "label": "File Extension",
+   "custom": false,
+   "type": "Text",
+   "length": 40
+  }
+ },
+ {
+  "kind": "field",
+  "name": "ContentVersion.ContentType",
+  "label": "Content Type",
+  "body": {
+   "fullName": "ContentType",
+   "label": "Content Type",
+   "custom": false,
+   "type": "Text",
+   "length": 120
+  }
+ },
+ {
+  "kind": "field",
+  "name": "ContentVersion.ContentSize",
+  "label": "Size",
+  "body": {
+   "fullName": "ContentSize",
+   "label": "Size",
+   "custom": false,
+   "type": "Number",
+   "precision": 12,
+   "scale": 0
+  }
+ },
+ {
+  "kind": "field",
+  "name": "ContentVersion.StorageKey",
+  "label": "Storage Key",
+  "body": {
+   "fullName": "StorageKey",
+   "label": "Storage Key",
+   "custom": false,
+   "type": "Text",
+   "length": 255,
+   "updateable": false
+  }
+ }
+]

@@ -1,0 +1,285 @@
+name: Release
+
+# At a tag like v1.0.0: makes the file for Windows and the two files for Mac, each on a computer of its own kind.
+# Each computer installs the file it made and tests the installed program. A fourth one makes the file that connects
+# Claude Desktop (sales-suite.mcpb) and tests its connection against the program. The files that passed go, with their
+# SHA-256, into a DRAFT release, which a person looks at and publishes by hand. Beside them lies the source code of the
+# libraries under the GNU Lesser General Public License that the files hold.
+#
+# Started by hand (Actions, Release, Run workflow): makes and tests the same and keeps the files with the run
+# for three days. No release is made.
+#
+# Signing is off until these secrets exist; nothing else has to change.
+#   Windows: WIN_CSC_LINK, WIN_CSC_KEY_PASSWORD
+#   Mac:     CSC_LINK, CSC_KEY_PASSWORD, and for Apple's check APPLE_ID, APPLE_APP_SPECIFIC_PASSWORD, APPLE_TEAM_ID
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      systems:
+        description: Which file to make and test
+        type: choice
+        default: all
+        options: [all, win32-x64, darwin-arm64, darwin-x64]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    name: Which files
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      systems: ${{ steps.pick.outputs.systems }}
+    steps:
+      - id: pick
+        env:
+          WANTED: ${{ inputs.systems || 'all' }}
+        run: |
+          all='[{"name":"Windows","runner":"windows-2025","target":"win32-x64","arch":"x64"},{"name":"Mac with Apple silicon","runner":"macos-26","target":"darwin-arm64","arch":"arm64"},{"name":"Mac with Intel","runner":"macos-26-intel","target":"darwin-x64","arch":"x64"}]'
+          echo "systems=$(echo "$all" | jq -c --arg wanted "$WANTED" '[.[] | select($wanted == "all" or .target == $wanted)]')" >> "$GITHUB_OUTPUT"
+
+  build:
+    name: ${{ matrix.name }}
+    needs: plan
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.systems) }}
+    defaults:
+      run:
+        # The same shell on all three kinds of computer. It stops a step at the first command that fails.
+        shell: bash
+    env:
+      # The server's packages need no browser of their own here.
+      PUPPETEER_SKIP_DOWNLOAD: 'true'
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: The tag and the version numbers agree
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          program=$(node -p "require('./package.json').version")
+          window=$(node -p "require('./desktop/package.json').version")
+          if [ "v$program" != "$GITHUB_REF_NAME" ] || [ "v$window" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::The tag is $GITHUB_REF_NAME, but package.json says $program and desktop/package.json says $window. Make them the same, then make the tag again."
+            exit 1
+          fi
+
+      - name: Build the program
+        run: |
+          npm ci
+          npm run build
+
+      - name: Packages of the window program
+        working-directory: desktop
+        run: npm ci
+
+      - name: Node.js, PostgreSQL and licences for the installer
+        working-directory: desktop
+        run: npm run prepare:files -- ${{ matrix.target }}
+
+      - name: Type check and tests of the window program
+        working-directory: desktop
+        run: |
+          npm run typecheck
+          npm test
+
+      - name: Make the file
+        working-directory: desktop
+        env:
+          # The Mac certificate is given to the Mac computers only: on Windows the builder would take it for the Windows file.
+          CSC_LINK: ${{ runner.os == 'macOS' && secrets.CSC_LINK || '' }}
+          CSC_KEY_PASSWORD: ${{ runner.os == 'macOS' && secrets.CSC_KEY_PASSWORD || '' }}
+          APPLE_ID: ${{ runner.os == 'macOS' && secrets.APPLE_ID || '' }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ runner.os == 'macOS' && secrets.APPLE_APP_SPECIFIC_PASSWORD || '' }}
+          APPLE_TEAM_ID: ${{ runner.os == 'macOS' && secrets.APPLE_TEAM_ID || '' }}
+          WIN_CSC_LINK: ${{ runner.os == 'Windows' && secrets.WIN_CSC_LINK || '' }}
+          WIN_CSC_KEY_PASSWORD: ${{ runner.os == 'Windows' && secrets.WIN_CSC_KEY_PASSWORD || '' }}
+        run: |
+          # An empty setting would be taken for a broken certificate. Without the secret there is no setting at all.
+          for name in CSC_LINK CSC_KEY_PASSWORD APPLE_ID APPLE_APP_SPECIFIC_PASSWORD APPLE_TEAM_ID WIN_CSC_LINK WIN_CSC_KEY_PASSWORD; do
+            if [ -z "${!name}" ]; then unset "$name"; fi
+          done
+          npm run make -- --${{ matrix.arch }}
+
+      - name: SHA-256 of the file
+        working-directory: desktop/release
+        run: |
+          shopt -s nullglob
+          files=(*-Setup.exe *.dmg)
+          if [ "${#files[@]}" -ne 1 ]; then echo "::error::Expected one file to give out, found ${#files[@]}."; exit 1; fi
+          if command -v sha256sum > /dev/null; then sha256sum "${files[0]}"; else shasum -a 256 "${files[0]}"; fi
+
+      - name: Install the file (Windows)
+        if: runner.os == 'Windows'
+        working-directory: desktop
+        shell: pwsh
+        run: |
+          $package = Get-Content package.json -Raw | ConvertFrom-Json
+          $setup = (Get-Item "release\*-Setup.exe").FullName
+          $installer = Start-Process -FilePath $setup -ArgumentList '/S' -Wait -PassThru
+          if ($installer.ExitCode -ne 0) { throw "The installer ended with $($installer.ExitCode)." }
+          # Where a person gets it who double-clicks the file: in a folder of its own under Programs.
+          $program = Get-ChildItem -Path (Join-Path $env:LOCALAPPDATA 'Programs') -Filter "$($package.productName).exe" -Recurse -Depth 1 -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName
+          if (-not $program) { throw "The installer did not put $($package.productName) under $env:LOCALAPPDATA\Programs." }
+          "PROGRAM=$program" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+      - name: Install the file (Mac)
+        if: runner.os == 'macOS'
+        working-directory: desktop
+        run: |
+          title=$(node -p "require('./package.json').productName")
+          hdiutil attach release/*.dmg -nobrowse -readonly -mountpoint "$RUNNER_TEMP/image"
+          ditto "$RUNNER_TEMP/image/$title.app" "/Applications/$title.app"
+          hdiutil detach "$RUNNER_TEMP/image"
+          codesign --verify --deep --strict --verbose=2 "/Applications/$title.app"
+          echo "PROGRAM=/Applications/$title.app" >> "$GITHUB_ENV"
+
+      - name: Test the installed program
+        working-directory: desktop
+        run: npm run test:installed
+
+      - name: Keep the file
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: file-${{ matrix.target }}
+          path: |
+            desktop/release/*-Setup.exe
+            desktop/release/*.dmg
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+
+      - name: Keep the logs of a test that failed
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: failed-test-${{ matrix.target }}
+          path: desktop/test-results
+          if-no-files-found: ignore
+          retention-days: 7
+
+  connection:
+    name: File for Claude Desktop
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Build the program and the file
+        run: |
+          npm ci
+          npm run build
+          npm run build:mcpb
+      - name: SHA-256 of the file
+        run: sha256sum dist/sales-suite.mcpb
+      - name: Test the file with the program
+        working-directory: apps/mcp
+        env:
+          MCP_TEST_POSTGRES: postgresql://postgres:test@127.0.0.1:5432/postgres
+        run: npx vitest run --config vitest.e2e.config.ts e2e/mcpb.e2e.ts
+      - name: Keep the file
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: file-claude-desktop
+          path: dist/sales-suite.mcpb
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+
+  release:
+    name: Draft release
+    needs: [build, connection]
+    # A file whose own test failed is left out; the notes of the draft then say which one is missing.
+    # Without the file for Windows or the one for Claude Desktop there is no draft: the program's own pages lead to them.
+    if: ${{ !cancelled() && startsWith(github.ref, 'refs/tags/v') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: file-*
+          merge-multiple: true
+          path: files
+      - name: Source code of the libraries under the GNU Lesser General Public License
+        # From their makers' servers, each checked against the SHA-256 or the commit stored in desktop/build/sources.mjs.
+        run: node desktop/build/library-sources.mjs library-sources
+      - name: Put the files and their SHA-256 into a draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          title=$(node -p "require('./desktop/package.json').productName")
+          dashed="${title// /-}"
+          sources=("$PWD"/library-sources/*)
+          cd files
+          found=()
+          {
+            echo "| File | For | SHA-256 |"
+            echo "|---|---|---|"
+            for row in "$dashed-Setup.exe|Windows 10 and 11" "$dashed-mac-arm64.dmg|Mac with Apple silicon" "$dashed-mac-x64.dmg|Mac with an Intel processor" "sales-suite.mcpb|Claude Desktop, to build with your AI"; do
+              file="${row%%|*}"
+              if [ -f "$file" ]; then
+                found+=("$file")
+                echo "| $file | ${row#*|} | \`$(sha256sum "$file" | cut -d' ' -f1)\` |"
+              else
+                echo "| No file in this release | ${row#*|} | |"
+              fi
+            done
+            echo
+            echo "The README says how to install, what the warning at the first start means, and how to compare the SHA-256."
+            echo
+            echo "**For developers: source code of libraries.** The files for Windows and Mac hold a few parts under the GNU Lesser General Public License, version 2.1 or later: libiconv and gettext in the database, FFmpeg in the window program, and two plug-ins of the installer for Windows (StdUtils and Nsis7z, which is made from 7-Zip). This is the source code of exactly the versions inside, as their makers published it. Files of WebKit inside Chromium are under this license too; their source code is in [that of Chromium 156.0.8078.159](https://chromium.googlesource.com/chromium/src/+/refs/tags/156.0.8078.159). To use the program you don't need it."
+            echo
+            echo "| Source code | Used in | SHA-256 |"
+            echo "|---|---|---|"
+            node ../desktop/build/library-sources.mjs ../library-sources --table
+          } > "$RUNNER_TEMP/notes.md"
+          cat "$RUNNER_TEMP/notes.md"
+          if [ ! -f "$dashed-Setup.exe" ]; then echo "::error::There is no file for Windows, so no release is made."; exit 1; fi
+          if [ ! -f sales-suite.mcpb ]; then echo "::error::There is no file for Claude Desktop, so no release is made."; exit 1; fi
+          if [ "${#sources[@]}" -ne 8 ]; then echo "::error::Expected eight files with source code, found ${#sources[@]}."; exit 1; fi
+          if state=$(gh release view "$TAG" --json isDraft --jq .isDraft 2> /dev/null); then
+            if [ "$state" != "true" ]; then echo "::error::The release $TAG is already published. A published release is never changed: make a new tag."; exit 1; fi
+            gh release upload "$TAG" "${found[@]}" "${sources[@]}" --clobber
+            gh release edit "$TAG" --draft --title "$title ${TAG#v}" --notes-file "$RUNNER_TEMP/notes.md"
+          else
+            gh release create "$TAG" --draft --verify-tag --title "$title ${TAG#v}" --notes-file "$RUNNER_TEMP/notes.md" "${found[@]}" "${sources[@]}"
+          fi

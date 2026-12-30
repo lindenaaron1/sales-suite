@@ -1,0 +1,26 @@
+{
+ "kind": "listView",
+ "name": "Account.NewThisWeek",
+ "label": "New This Week",
+ "body": {
+  "label": "New This Week",
+  "filterScope": "Everything",
+  "columns": [
+   "Name",
+   "BillingCity",
+   "BillingState",
+   "Phone",
+   "Type",
+   "Owner.Alias"
+  ],
+  "filters": [
+   {
+    "field": "CreatedDate",
+    "operation": "equals",
+    "value": "THIS_WEEK"
+   }
+  ],
+  "sortField": "CreatedDate",
+  "sortOrder": "Desc"
+ }
+}

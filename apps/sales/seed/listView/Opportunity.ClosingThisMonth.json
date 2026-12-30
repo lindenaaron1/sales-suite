@@ -1,0 +1,31 @@
+{
+ "kind": "listView",
+ "name": "Opportunity.ClosingThisMonth",
+ "label": "Closing This Month",
+ "body": {
+  "label": "Closing This Month",
+  "filterScope": "Everything",
+  "columns": [
+   "Name",
+   "Account.Name",
+   "Amount",
+   "CloseDate",
+   "StageName",
+   "Owner.Alias"
+  ],
+  "filters": [
+   {
+    "field": "IsClosed",
+    "operation": "equals",
+    "value": "False"
+   },
+   {
+    "field": "CloseDate",
+    "operation": "equals",
+    "value": "THIS_MONTH"
+   }
+  ],
+  "sortField": "CloseDate",
+  "sortOrder": "Asc"
+ }
+}

@@ -1,0 +1,21 @@
+// The one place these screens take the automation engine from, beside ../engine. Only modules that also run in a browser.
+export { Catalog, fieldType, type CatalogObject } from '../../../../packages/platform/src/automation/catalog';
+export { triggeredFlow, withOrder, type ProgramStep, type TriggeredFlow, type TriggerEvent, type TriggerMoment, type TriggersView } from '../../../../packages/platform/src/automation/explorer';
+export { matchOf, severalName } from '../../../../packages/platform/src/automation/match';
+export { byOrder, LAST_ORDER, numbersFor } from '../../../../packages/platform/src/automation/order';
+export { ELEMENT_KINDS, RESOURCE_KINDS, type AssignmentOperator, type ElementKind, type FlowBody, type FlowOperator, type ResourceKind } from '../../../../packages/platform/src/automation/metadata';
+export { actionKey, allFields, Program, type Resolved } from '../../../../packages/platform/src/automation/program';
+export { ADDRESS_COMPONENT, ADDRESS_PARTS, EMAIL_COMPONENT, PHONE_COMPONENT } from '../../../../packages/platform/src/automation/screen-inputs';
+export { LOOKUP_COMPONENT } from '../../../../packages/platform/src/automation/screen-lookup';
+export { partOf } from '../../../../packages/platform/src/automation/screen-parts';
+export { headerOf, selectionMode, TABLE_COMPONENT, tableColumns, type SelectionMode, type TableColumn } from '../../../../packages/platform/src/automation/screen-table';
+export { UPLOAD_COMPONENT } from '../../../../packages/platform/src/automation/screen-upload';
+export { mergePaths, referencesOf, type ReferenceSite } from '../../../../packages/platform/src/automation/references';
+export type { DebugResult } from '../../../../packages/platform/src/automation/debug';
+export type { FailedRun, InvocableAction, TraceStep, ValueType } from '../../../../packages/platform/src/automation/types';
+export { diffBodies, sameJson } from '../../../../packages/platform/src/design-store/diff';
+export { brokenLock, parseLockPath } from '../../../../packages/platform/src/design-store/locks';
+export { numberHint, readNumber } from '../../../../packages/platform/src/numbers';
+export { parseInstant } from '../../../../packages/platform/src/records/query/dates';
+export { FUNCTION_CATALOG, type FunctionInfo } from '../../../../packages/platform/src/formula/functions/catalog';
+export { SCREEN_COMPONENTS } from '../../../../packages/platform/src/page-engine/catalogue/sales';

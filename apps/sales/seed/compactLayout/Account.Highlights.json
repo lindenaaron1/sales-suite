@@ -1,0 +1,16 @@
+{
+ "kind": "compactLayout",
+ "name": "Account.Highlights",
+ "label": "Highlights",
+ "body": {
+  "label": "Highlights",
+  "fields": [
+   "Name",
+   "Type",
+   "Phone",
+   "Website",
+   "Industry",
+   "OwnerId"
+  ]
+ }
+}

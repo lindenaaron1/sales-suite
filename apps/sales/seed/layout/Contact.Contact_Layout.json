@@ -1,0 +1,241 @@
+{
+ "kind": "layout",
+ "name": "Contact.Contact Layout",
+ "label": "Contact Layout",
+ "body": {
+  "layoutSections": [
+   {
+    "label": "Contact Information",
+    "customLabel": true,
+    "detailHeading": true,
+    "editHeading": true,
+    "style": "TwoColumnsTopToBottom",
+    "layoutColumns": [
+     {
+      "layoutItems": [
+       {
+        "behavior": "Required",
+        "field": "OwnerId"
+       },
+       {
+        "behavior": "Required",
+        "field": "Name"
+       },
+       {
+        "behavior": "Edit",
+        "field": "AccountId"
+       },
+       {
+        "behavior": "Edit",
+        "field": "Title"
+       },
+       {
+        "behavior": "Edit",
+        "field": "Department"
+       },
+       {
+        "behavior": "Edit",
+        "field": "ReportsToId"
+       },
+       {
+        "behavior": "Edit",
+        "field": "Birthdate"
+       }
+      ]
+     },
+     {
+      "layoutItems": [
+       {
+        "behavior": "Edit",
+        "field": "Phone"
+       },
+       {
+        "behavior": "Edit",
+        "field": "MobilePhone"
+       },
+       {
+        "behavior": "Edit",
+        "field": "Email"
+       },
+       {
+        "behavior": "Edit",
+        "field": "HasOptedOutOfEmail"
+       },
+       {
+        "behavior": "Edit",
+        "field": "LeadSource"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Address Information",
+    "customLabel": true,
+    "detailHeading": true,
+    "editHeading": true,
+    "style": "OneColumn",
+    "layoutColumns": [
+     {
+      "layoutItems": [
+       {
+        "behavior": "Edit",
+        "field": "MailingAddress"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Description Information",
+    "customLabel": true,
+    "detailHeading": true,
+    "editHeading": true,
+    "style": "OneColumn",
+    "layoutColumns": [
+     {
+      "layoutItems": [
+       {
+        "behavior": "Edit",
+        "field": "Description"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "System Information",
+    "customLabel": true,
+    "detailHeading": true,
+    "editHeading": true,
+    "style": "TwoColumnsTopToBottom",
+    "layoutColumns": [
+     {
+      "layoutItems": [
+       {
+        "behavior": "Readonly",
+        "field": "CreatedById"
+       }
+      ]
+     },
+     {
+      "layoutItems": [
+       {
+        "behavior": "Readonly",
+        "field": "LastModifiedById"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "platformActionList": {
+   "actionListContext": "Record",
+   "platformActionListItems": [
+    {
+     "actionName": "SendEmail",
+     "actionType": "QuickAction",
+     "sortOrder": 0
+    },
+    {
+     "actionName": "NewEvent",
+     "actionType": "QuickAction",
+     "sortOrder": 1
+    },
+    {
+     "actionName": "NewTask",
+     "actionType": "QuickAction",
+     "sortOrder": 2
+    },
+    {
+     "actionName": "LogACall",
+     "actionType": "QuickAction",
+     "sortOrder": 3
+    },
+    {
+     "actionName": "NewOpportunity",
+     "actionType": "QuickAction",
+     "sortOrder": 4
+    },
+    {
+     "actionName": "Edit",
+     "actionType": "StandardButton",
+     "sortOrder": 5
+    },
+    {
+     "actionName": "FindDup",
+     "actionType": "StandardButton",
+     "sortOrder": 6
+    },
+    {
+     "actionName": "AddToCampaign",
+     "actionType": "StandardButton",
+     "sortOrder": 7
+    },
+    {
+     "actionName": "AssignLabel",
+     "actionType": "StandardButton",
+     "sortOrder": 8
+    },
+    {
+     "actionName": "Clone",
+     "actionType": "StandardButton",
+     "sortOrder": 9
+    },
+    {
+     "actionName": "Delete",
+     "actionType": "StandardButton",
+     "sortOrder": 10
+    },
+    {
+     "actionName": "PrintableView",
+     "actionType": "StandardButton",
+     "sortOrder": 11
+    }
+   ]
+  },
+  "relatedLists": [
+   {
+    "relatedList": "OpportunityContactRole.ContactId",
+    "fields": [
+     "OpportunityId",
+     "Role",
+     "IsPrimary"
+    ]
+   },
+   {
+    "relatedList": "CampaignMember.ContactId",
+    "fields": [
+     "CampaignId",
+     "Status",
+     "FirstRespondedDate"
+    ]
+   },
+   {
+    "relatedList": "RelatedActivityList",
+    "fields": [
+     "Subject",
+     "ActivityDate",
+     "Status",
+     "Priority",
+     "Owner.Name"
+    ]
+   },
+   {
+    "relatedList": "RelatedHistoryList",
+    "fields": [
+     "Subject",
+     "ActivityDate",
+     "Owner.Name",
+     "LastModifiedDate"
+    ]
+   },
+   {
+    "relatedList": "RelatedNoteList"
+   },
+   {
+    "relatedList": "RelatedFileList"
+   }
+  ]
+ }
+}

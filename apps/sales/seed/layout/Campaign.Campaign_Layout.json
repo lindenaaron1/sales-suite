@@ -1,0 +1,275 @@
+{
+ "kind": "layout",
+ "name": "Campaign.Campaign Layout",
+ "label": "Campaign Layout",
+ "body": {
+  "layoutSections": [
+   {
+    "label": "Campaign Information",
+    "customLabel": true,
+    "detailHeading": true,
+    "editHeading": true,
+    "style": "TwoColumnsTopToBottom",
+    "layoutColumns": [
+     {
+      "layoutItems": [
+       {
+        "behavior": "Required",
+        "field": "OwnerId"
+       },
+       {
+        "behavior": "Required",
+        "field": "Name"
+       },
+       {
+        "behavior": "Edit",
+        "field": "IsActive"
+       },
+       {
+        "behavior": "Edit",
+        "field": "Type"
+       },
+       {
+        "behavior": "Edit",
+        "field": "ParentId"
+       }
+      ]
+     },
+     {
+      "layoutItems": [
+       {
+        "behavior": "Edit",
+        "field": "Status"
+       },
+       {
+        "behavior": "Edit",
+        "field": "StartDate"
+       },
+       {
+        "behavior": "Edit",
+        "field": "EndDate"
+       },
+       {
+        "behavior": "Edit",
+        "field": "NumberSent"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Planning",
+    "customLabel": true,
+    "detailHeading": true,
+    "editHeading": true,
+    "style": "TwoColumnsTopToBottom",
+    "layoutColumns": [
+     {
+      "layoutItems": [
+       {
+        "behavior": "Edit",
+        "field": "ExpectedResponse"
+       },
+       {
+        "behavior": "Edit",
+        "field": "ExpectedRevenue"
+       }
+      ]
+     },
+     {
+      "layoutItems": [
+       {
+        "behavior": "Edit",
+        "field": "BudgetedCost"
+       },
+       {
+        "behavior": "Edit",
+        "field": "ActualCost"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Results",
+    "customLabel": true,
+    "detailHeading": true,
+    "editHeading": true,
+    "style": "TwoColumnsTopToBottom",
+    "layoutColumns": [
+     {
+      "layoutItems": [
+       {
+        "behavior": "Readonly",
+        "field": "NumberOfLeads"
+       },
+       {
+        "behavior": "Readonly",
+        "field": "NumberOfContacts"
+       },
+       {
+        "behavior": "Readonly",
+        "field": "NumberOfResponses"
+       }
+      ]
+     },
+     {
+      "layoutItems": [
+       {
+        "behavior": "Readonly",
+        "field": "NumberOfOpportunities"
+       },
+       {
+        "behavior": "Readonly",
+        "field": "NumberOfWonOpportunities"
+       },
+       {
+        "behavior": "Readonly",
+        "field": "AmountAllOpportunities"
+       },
+       {
+        "behavior": "Readonly",
+        "field": "AmountWonOpportunities"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Description Information",
+    "customLabel": true,
+    "detailHeading": true,
+    "editHeading": true,
+    "style": "OneColumn",
+    "layoutColumns": [
+     {
+      "layoutItems": [
+       {
+        "behavior": "Edit",
+        "field": "Description"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "System Information",
+    "customLabel": true,
+    "detailHeading": true,
+    "editHeading": true,
+    "style": "TwoColumnsTopToBottom",
+    "layoutColumns": [
+     {
+      "layoutItems": [
+       {
+        "behavior": "Readonly",
+        "field": "CreatedById"
+       }
+      ]
+     },
+     {
+      "layoutItems": [
+       {
+        "behavior": "Readonly",
+        "field": "LastModifiedById"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "platformActionList": {
+   "actionListContext": "Record",
+   "platformActionListItems": [
+    {
+     "actionName": "NewEvent",
+     "actionType": "QuickAction",
+     "sortOrder": 0
+    },
+    {
+     "actionName": "NewTask",
+     "actionType": "QuickAction",
+     "sortOrder": 1
+    },
+    {
+     "actionName": "Edit",
+     "actionType": "StandardButton",
+     "sortOrder": 2
+    },
+    {
+     "actionName": "AssignLabel",
+     "actionType": "StandardButton",
+     "sortOrder": 3
+    },
+    {
+     "actionName": "Clone",
+     "actionType": "StandardButton",
+     "sortOrder": 4
+    },
+    {
+     "actionName": "Delete",
+     "actionType": "StandardButton",
+     "sortOrder": 5
+    },
+    {
+     "actionName": "PrintableView",
+     "actionType": "StandardButton",
+     "sortOrder": 6
+    }
+   ]
+  },
+  "relatedLists": [
+   {
+    "relatedList": "CampaignMember.CampaignId",
+    "fields": [
+     "Type",
+     "Status",
+     "Name",
+     "Title",
+     "CompanyOrAccount"
+    ]
+   },
+   {
+    "relatedList": "Opportunity.CampaignId",
+    "fields": [
+     "Name",
+     "StageName",
+     "Amount",
+     "CloseDate"
+    ]
+   },
+   {
+    "relatedList": "Campaign.ParentId",
+    "fields": [
+     "Name",
+     "Status",
+     "StartDate"
+    ]
+   },
+   {
+    "relatedList": "RelatedActivityList",
+    "fields": [
+     "Subject",
+     "Who.Name",
+     "ActivityDate",
+     "Status",
+     "Priority",
+     "Owner.Name"
+    ]
+   },
+   {
+    "relatedList": "RelatedHistoryList",
+    "fields": [
+     "Subject",
+     "Who.Name",
+     "ActivityDate",
+     "Owner.Name",
+     "LastModifiedDate"
+    ]
+   },
+   {
+    "relatedList": "RelatedFileList"
+   }
+  ]
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "kind": "listView",
+ "name": "Lead.RecentlyViewedLeads",
+ "label": "Recently Viewed Leads",
+ "body": {
+  "label": "Recently Viewed Leads",
+  "filterScope": "RecentlyViewed",
+  "columns": [
+   "Name",
+   "Title",
+   "Company",
+   "Phone",
+   "Email",
+   "Status",
+   "Owner.Alias"
+  ],
+  "filters": []
+ }
+}

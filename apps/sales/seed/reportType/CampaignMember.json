@@ -1,0 +1,11 @@
+{
+ "kind": "reportType",
+ "name": "CampaignMember",
+ "label": "Campaigns with Members",
+ "body": {
+  "label": "Campaigns with Members",
+  "category": "Campaigns",
+  "baseObject": "CampaignMember",
+  "deployed": true
+ }
+}

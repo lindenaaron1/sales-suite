@@ -1,0 +1,11 @@
+{
+ "kind": "reportType",
+ "name": "LeadList",
+ "label": "Leads",
+ "body": {
+  "label": "Leads",
+  "category": "Leads",
+  "baseObject": "Lead",
+  "deployed": true
+ }
+}

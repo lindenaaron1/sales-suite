@@ -1,0 +1,63 @@
+{
+ "kind": "setting",
+ "name": "List_Settings_Lead",
+ "label": "List view settings: Lead",
+ "body": {
+  "object": "Lead",
+  "description": "How the lists of this object start out: the display, the board, the charts and the Intelligence View.",
+  "display": "table",
+  "kanban": {
+   "groupBy": "Status",
+   "summarizeBy": null
+  },
+  "charts": [
+   {
+    "name": "",
+    "type": "donut",
+    "aggregate": "Count",
+    "field": null,
+    "groupBy": "LeadSource"
+   },
+   {
+    "name": "",
+    "type": "column",
+    "aggregate": "Count",
+    "field": null,
+    "groupBy": "Status"
+   },
+   {
+    "name": "",
+    "type": "donut",
+    "aggregate": "Count",
+    "field": null,
+    "groupBy": "OwnerId"
+   }
+  ],
+  "pickColumns": [
+   "Name",
+   "Company",
+   "City",
+   "Phone",
+   "Email",
+   "Status"
+  ],
+  "intelligence": {
+   "columns": [
+    "Title",
+    "Company",
+    "Status",
+    "LeadSource"
+   ],
+   "editable": [
+    "Company",
+    "Status",
+    "LeadSource"
+   ],
+   "filterFields": [
+    "Status",
+    "LeadSource"
+   ],
+   "idleDays": 30
+  }
+ }
+}

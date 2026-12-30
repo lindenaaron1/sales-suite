@@ -1,0 +1,14 @@
+{
+ "kind": "compactLayout",
+ "name": "Task.Highlights",
+ "label": "Highlights",
+ "body": {
+  "label": "Highlights",
+  "fields": [
+   "Subject",
+   "ActivityDate",
+   "WhoId",
+   "WhatId"
+  ]
+ }
+}

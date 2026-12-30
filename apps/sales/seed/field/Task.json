@@ -1,0 +1,364 @@
+[
+ {
+  "kind": "field",
+  "name": "Task.WhoId",
+  "label": "Name",
+  "body": {
+   "fullName": "WhoId",
+   "label": "Name",
+   "custom": false,
+   "type": "Lookup",
+   "referenceTo": [
+    "Lead",
+    "Contact"
+   ],
+   "relationshipName": "Who"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Task.WhatId",
+  "label": "Related To",
+  "body": {
+   "fullName": "WhatId",
+   "label": "Related To",
+   "custom": false,
+   "type": "Lookup",
+   "referenceTo": [
+    "Opportunity",
+    "Account",
+    "Campaign"
+   ],
+   "relationshipName": "What"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Task.ActivityDate",
+  "label": "Due Date",
+  "body": {
+   "fullName": "ActivityDate",
+   "label": "Due Date",
+   "custom": false,
+   "type": "Date"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Task.Status",
+  "label": "Status",
+  "body": {
+   "fullName": "Status",
+   "label": "Status",
+   "custom": false,
+   "type": "Picklist",
+   "valueSet": {
+    "restricted": false,
+    "valueSetDefinition": {
+     "sorted": false,
+     "value": [
+      {
+       "valueName": "Not Started",
+       "label": "Not Started",
+       "default": true
+      },
+      {
+       "valueName": "In Progress",
+       "label": "In Progress",
+       "default": false
+      },
+      {
+       "valueName": "Completed",
+       "label": "Completed",
+       "default": false,
+       "closed": true
+      },
+      {
+       "valueName": "Waiting on someone else",
+       "label": "Waiting on someone else",
+       "default": false
+      },
+      {
+       "valueName": "Deferred",
+       "label": "Deferred",
+       "default": false
+      }
+     ]
+    }
+   },
+   "required": true
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Task.Priority",
+  "label": "Priority",
+  "body": {
+   "fullName": "Priority",
+   "label": "Priority",
+   "custom": false,
+   "type": "Picklist",
+   "valueSet": {
+    "restricted": false,
+    "valueSetDefinition": {
+     "sorted": false,
+     "value": [
+      {
+       "valueName": "High",
+       "label": "High",
+       "default": false
+      },
+      {
+       "valueName": "Normal",
+       "label": "Normal",
+       "default": true
+      },
+      {
+       "valueName": "Low",
+       "label": "Low",
+       "default": false
+      }
+     ]
+    }
+   },
+   "required": true
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Task.Type",
+  "label": "Type",
+  "body": {
+   "fullName": "Type",
+   "label": "Type",
+   "custom": false,
+   "type": "Picklist",
+   "valueSet": {
+    "restricted": false,
+    "valueSetDefinition": {
+     "sorted": false,
+     "value": [
+      {
+       "valueName": "Call",
+       "label": "Call",
+       "default": false
+      },
+      {
+       "valueName": "Email",
+       "label": "Email",
+       "default": false
+      },
+      {
+       "valueName": "Meeting",
+       "label": "Meeting",
+       "default": false
+      },
+      {
+       "valueName": "Other",
+       "label": "Other",
+       "default": false
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Task.Description",
+  "label": "Comments",
+  "body": {
+   "fullName": "Description",
+   "label": "Comments",
+   "custom": false,
+   "type": "LongTextArea",
+   "length": 32000,
+   "visibleLines": 4
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Task.OwnerId",
+  "label": "Assigned To",
+  "body": {
+   "fullName": "OwnerId",
+   "label": "Assigned To",
+   "custom": false,
+   "type": "Lookup",
+   "referenceTo": "User",
+   "relationshipName": "Owner",
+   "required": true
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Task.ReminderDateTime",
+  "label": "Reminder Date/Time",
+  "body": {
+   "fullName": "ReminderDateTime",
+   "label": "Reminder Date/Time",
+   "custom": false,
+   "type": "DateTime"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Task.IsReminderSet",
+  "label": "Reminder Set",
+  "body": {
+   "fullName": "IsReminderSet",
+   "label": "Reminder Set",
+   "custom": false,
+   "type": "Checkbox",
+   "defaultValue": "false"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Task.TaskSubtype",
+  "label": "Task Subtype",
+  "body": {
+   "fullName": "TaskSubtype",
+   "label": "Task Subtype",
+   "custom": false,
+   "type": "Picklist",
+   "valueSet": {
+    "restricted": true,
+    "valueSetDefinition": {
+     "sorted": false,
+     "value": [
+      {
+       "valueName": "Task",
+       "label": "Task",
+       "default": false
+      },
+      {
+       "valueName": "Email",
+       "label": "Email",
+       "default": false
+      },
+      {
+       "valueName": "Call",
+       "label": "Call",
+       "default": false
+      }
+     ]
+    }
+   },
+   "updateable": false
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Task.CallType",
+  "label": "Call Type",
+  "body": {
+   "fullName": "CallType",
+   "label": "Call Type",
+   "custom": false,
+   "type": "Picklist",
+   "valueSet": {
+    "restricted": true,
+    "valueSetDefinition": {
+     "sorted": false,
+     "value": [
+      {
+       "valueName": "Internal",
+       "label": "Internal",
+       "default": false
+      },
+      {
+       "valueName": "Inbound",
+       "label": "Inbound",
+       "default": false
+      },
+      {
+       "valueName": "Outbound",
+       "label": "Outbound",
+       "default": false
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Task.IsClosed",
+  "label": "Closed",
+  "body": {
+   "fullName": "IsClosed",
+   "label": "Closed",
+   "custom": false,
+   "type": "Checkbox",
+   "defaultValue": "false",
+   "createable": false,
+   "updateable": false
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Task.CompletedDateTime",
+  "label": "Completed Date/Time",
+  "body": {
+   "fullName": "CompletedDateTime",
+   "label": "Completed Date/Time",
+   "custom": false,
+   "type": "DateTime",
+   "createable": false,
+   "updateable": false
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Task.IsHighPriority",
+  "label": "High Priority",
+  "body": {
+   "fullName": "IsHighPriority",
+   "label": "High Priority",
+   "custom": false,
+   "type": "Checkbox",
+   "formula": "ISPICKVAL(Priority,\"High\")",
+   "formulaTreatBlanksAs": "BlankAsBlank"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Task.IsTask",
+  "label": "Task",
+  "body": {
+   "fullName": "IsTask",
+   "label": "Task",
+   "custom": false,
+   "type": "Checkbox",
+   "formula": "TRUE",
+   "formulaTreatBlanksAs": "BlankAsBlank"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Task.Phone",
+  "label": "Phone",
+  "body": {
+   "fullName": "Phone",
+   "label": "Phone",
+   "custom": false,
+   "type": "Text",
+   "formula": "Who.Phone",
+   "formulaTreatBlanksAs": "BlankAsBlank"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Task.Email",
+  "label": "Email",
+  "body": {
+   "fullName": "Email",
+   "label": "Email",
+   "custom": false,
+   "type": "Text",
+   "formula": "Who.Email",
+   "formulaTreatBlanksAs": "BlankAsBlank"
+  }
+ }
+]

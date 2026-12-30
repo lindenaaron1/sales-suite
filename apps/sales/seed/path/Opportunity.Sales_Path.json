@@ -1,0 +1,68 @@
+{
+ "kind": "path",
+ "name": "Opportunity.Sales_Path",
+ "label": "Sales Path",
+ "body": {
+  "masterLabel": "Sales Path",
+  "active": true,
+  "object": "Opportunity",
+  "picklistField": "StageName",
+  "recordTypeName": "__MASTER__",
+  "celebrations": false,
+  "pathAssistantSteps": [
+   {
+    "picklistValueName": "Prospecting",
+    "label": "Prospecting",
+    "fieldNames": [
+     "Amount",
+     "CloseDate",
+     "NextStep"
+    ],
+    "info": "Learn what the customer wants to reach."
+   },
+   {
+    "picklistValueName": "Qualification",
+    "label": "Qualification",
+    "fieldNames": [
+     "Amount",
+     "NextStep"
+    ],
+    "info": "Check the budget and who decides."
+   },
+   {
+    "picklistValueName": "Proposal",
+    "label": "Proposal",
+    "fieldNames": [
+     "Amount",
+     "CloseDate",
+     "NextStep"
+    ],
+    "info": "Send an offer and agree on a day to talk about it."
+   },
+   {
+    "picklistValueName": "Negotiation",
+    "label": "Negotiation",
+    "fieldNames": [
+     "Amount",
+     "CloseDate",
+     "NextStep"
+    ],
+    "info": "Settle the last open points."
+   },
+   {
+    "picklistValueName": "Closed Won",
+    "label": "Closed Won",
+    "fieldNames": [],
+    "info": ""
+   },
+   {
+    "picklistValueName": "Closed Lost",
+    "label": "Closed Lost",
+    "fieldNames": [
+     "Description"
+    ],
+    "info": "Write down why, for the next time."
+   }
+  ]
+ }
+}

@@ -1,0 +1,133 @@
+.slds-form-element__label, .slds-form-element__legend { color: var(--sf-label); font-size: 13px; font-weight: 600; padding-top: 4px; }
+.slds-required { color: var(--sf-required); text-decoration: none; border: 0; }
+.slds-form-element__help, .slds-has-error .slds-form-element__help { color: var(--sf-required); font-size: 12px; }
+.sf-hint, .sf-choice-note { color: var(--sf-weak); font-size: 12px; font-weight: 400; }
+.sf-choice-note { display: block; }
+.slds-form-element__static { color: var(--sf-value); font-size: 13px; font-weight: 400; }
+fieldset.slds-form-element { border: 0; margin: 0; padding: 0; min-width: 0; }
+
+.slds-input, .slds-textarea, .slds-select {
+  border: 1px solid var(--sf-input-border); border-radius: var(--sf-input-radius); background-color: #fff; color: var(--sf-input-text); font-size: 13px;
+}
+.slds-input { height: var(--sf-input-height); min-height: var(--sf-input-height); line-height: 30px; padding: 0 12px; }
+.slds-select { height: var(--sf-input-height); padding: 0 28px 0 12px; }
+.slds-textarea { border-color: var(--sf-textarea-border); border-radius: var(--sf-textarea-radius); padding: 8px 12px; min-height: 60px; resize: vertical; }
+.sf-textarea_notes { color: var(--sf-notes-text); font-size: var(--sf-notes-size); }
+.slds-input:focus, .slds-input:active, .slds-textarea:focus, .slds-textarea:active, .slds-select:focus, .slds-rich-text-editor:focus-within {
+  outline: 0; border-color: var(--sf-input-focus); box-shadow: 0 0 3px var(--sf-input-focus);
+}
+.slds-input[disabled], .slds-textarea[disabled], .slds-select[disabled] { background-color: var(--sf-neutral-95); border-color: var(--sf-line-strong); color: var(--sf-neutral-40); cursor: default; }
+.slds-input[readonly]:not(.slds-combobox__input) { background: transparent; border-color: transparent; box-shadow: none; padding-left: 0; }
+.slds-has-error .slds-input, .slds-has-error .slds-textarea, .slds-has-error .slds-select, .slds-has-error.slds-rich-text-editor {
+  border-color: var(--sf-required); box-shadow: inset 0 0 0 1px var(--sf-required);
+}
+.slds-input[type='search']::-webkit-search-cancel-button { display: none; }
+.slds-input-has-icon .slds-input__icon { fill: var(--sf-neutral-50); color: var(--sf-neutral-50); z-index: 2; line-height: 1; margin-top: 0; transform: translateY(-50%); }
+.slds-input-has-icon .slds-input__icon .slds-icon { fill: currentColor; display: block; }
+.slds-input-has-icon .slds-input__icon.slds-button { color: var(--sf-icon-button); }
+.slds-input-has-icon_left .slds-input, .slds-input-has-icon_left-right .slds-input { padding-left: 32px; }
+.slds-input-has-icon_right .slds-input, .slds-input-has-icon_left-right .slds-input { padding-right: 32px; }
+.sf-input-spinner { position: absolute; right: 10px; top: 50%; width: 14px; height: 14px; margin-top: -7px; border: 2px solid var(--sf-line-strong); border-top-color: var(--sf-brand); border-radius: 50%; animation: sf-turn 0.8s linear infinite; }
+.sf-input-spinner.sf-inline { position: static; display: inline-block; margin: 0; }
+@keyframes sf-turn { to { transform: rotate(360deg); } }
+
+/* Checkboxes, radio buttons, switches */
+.slds-checkbox .slds-checkbox__label .slds-form-element__label, .slds-radio .slds-radio__label .slds-form-element__label { color: var(--sf-value); font-weight: 400; font-size: 13px; padding: 0; }
+.slds-checkbox .slds-checkbox_faux, .slds-radio .slds-radio_faux { border-color: var(--sf-input-border); }
+.slds-checkbox .slds-checkbox_faux { border-radius: 4px; }
+.slds-checkbox [type='checkbox']:checked + .slds-checkbox__label .slds-checkbox_faux, .slds-checkbox [type='checkbox']:indeterminate + .slds-checkbox__label .slds-checkbox_faux { background: var(--sf-checked); border-color: var(--sf-checked); }
+.slds-checkbox [type='checkbox']:checked + .slds-checkbox__label .slds-checkbox_faux::after { border-color: #fff; }
+.slds-checkbox [type='checkbox']:indeterminate + .slds-checkbox__label .slds-checkbox_faux::after { border-color: #fff; }
+.slds-checkbox [type='checkbox']:focus-visible + .slds-checkbox__label .slds-checkbox_faux, .slds-radio [type='radio']:focus-visible + .slds-radio__label .slds-radio_faux { border-color: var(--sf-input-focus); box-shadow: 0 0 3px var(--sf-input-focus); }
+.slds-radio [type='radio']:checked + .slds-radio__label .slds-radio_faux { border-color: var(--sf-checked); }
+.slds-radio [type='radio']:checked + .slds-radio__label .slds-radio_faux::after { background: var(--sf-checked); }
+.slds-checkbox_toggle [type='checkbox']:checked + .slds-checkbox_faux_container .slds-checkbox_faux { background-color: var(--sf-toggle-on); border-color: var(--sf-toggle-on); }
+.slds-checkbox_toggle { align-items: center; }
+.sf-inline-control { display: flex; align-items: center; gap: 4px; }
+.sf-inline-control .sf-help { padding: 0; }
+.sf-radio-buttons { border: 1px solid var(--sf-neutral-border); border-radius: var(--sf-pill); overflow: hidden; background: #fff; }
+.sf-radio-buttons .slds-button { border: 0; border-radius: 0; line-height: 30px; }
+.sf-radio-buttons .slds-button + .slds-button { border-left: 1px solid var(--sf-neutral-border); }
+.sf-radio-buttons label { color: var(--sf-neutral-text); padding: 0 12px; }
+.sf-radio-buttons .slds-button [type='radio']:checked + label, .sf-radio-buttons .slds-button [type='checkbox']:checked + label { background: var(--sf-brand); color: #fff; }
+
+/* Picklists and lookups */
+.slds-combobox__input.sf-pick { cursor: pointer; padding-right: 32px; }
+.slds-combobox__input::placeholder { color: var(--sf-placeholder); }
+.sf-listbox { max-width: none; max-height: 266px; overflow-y: auto; padding: 4px 0; }
+.slds-listbox__option { padding: 8px 12px; }
+.slds-listbox__option.slds-has-focus, .slds-listbox__option:hover { background: var(--sf-neutral-hover); }
+.slds-listbox__option[aria-disabled='true'] { color: var(--sf-neutral-70); }
+.slds-listbox__option-header, .sf-listbox-title { font-size: 13px; font-weight: 700; color: var(--sf-value); }
+.slds-listbox__option .slds-media__body > .slds-truncate { display: block; }
+.slds-listbox__option .slds-listbox__option-meta { margin-top: 0; color: var(--sf-weak); font-size: 12px; }
+.sf-listbox-title { padding: 6px 12px; }
+.sf-listbox-empty { padding: 8px 12px; color: var(--sf-weak); }
+.sf-listbox mark { background: transparent; color: inherit; font-weight: 700; }
+.sf-pills { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px 0; }
+.slds-combobox_container.sf-lookup_objects { flex-direction: row; }
+.sf-lookup_objects .slds-combobox { flex: 1; min-width: 0; }
+.sf-lookup_objects .slds-input { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.slds-button.sf-lookup-object { flex: none; width: auto; height: 32px; padding: 0 6px; border: 1px solid var(--sf-input-border); border-right: 0; border-radius: var(--sf-input-radius) 0 0 var(--sf-input-radius); }
+.slds-input-has-icon_left-right .sf-no-entity-icon.slds-input { padding-left: 12px; }
+.slds-combobox__input-entity-icon { position: absolute; left: 6px; top: 50%; transform: translateY(-50%); z-index: 2; }
+.slds-combobox .slds-combobox__input-value { font-weight: 400; text-overflow: ellipsis; }
+.slds-combobox__input-entity-icon + .slds-input { padding-left: 38px; }
+
+/* Two lists side by side */
+.slds-dueling-list__options { border: 1px solid var(--sf-line-strong); border-radius: var(--sf-input-radius); background: #fff; overflow-y: auto; min-width: 200px; }
+.slds-dueling-list .slds-listbox__option.slds-is-selected { background: var(--sf-selection); color: inherit; }
+.slds-dueling-list .slds-listbox__option:focus { outline: 0; box-shadow: inset 0 0 0 2px var(--sf-brand); }
+
+/* Dates */
+.sf-calendar { max-width: none; padding: 8px 0; }
+.sf-calendar .slds-datepicker { border: 0; box-shadow: none; margin: 0; padding: 0; position: static; width: 20rem; max-width: none; }
+.slds-datepicker h2 { font-size: 16px; font-weight: 700; }
+.slds-datepicker .slds-day { border-radius: 50%; }
+.slds-datepicker td.slds-is-today > .slds-day { background: var(--sf-neutral-90); }
+.slds-datepicker td.slds-is-selected > .slds-day { background: var(--sf-brand); color: #fff; }
+.slds-datepicker td:focus { outline: 0; }
+.slds-datepicker td:focus > .slds-day { box-shadow: 0 0 0 2px var(--sf-blue-40); }
+.sf-today { display: flex; margin: 4px auto 0; }
+.sf-date-box, .sf-date-time > .slds-form-element { width: 100%; }
+.sf-date-time { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.sf-date-time .slds-form-element__label { font-weight: 400; }
+.sf-date-time > .slds-form-element { display: block; margin: 0; padding: 0; }
+/* Also where the labels stand beside their fields: half a field is too narrow for that. */
+.sf-date-time > .slds-form-element > .slds-form-element__label { display: block; float: none; max-width: none; }
+.sf-date-time > .slds-form-element > .slds-form-element__control { clear: none; padding-left: 0; }
+
+/* Rich text */
+.slds-rich-text-editor { border: 1px solid var(--sf-line-strong); border-radius: var(--sf-input-radius); background: #fff; overflow: hidden; }
+.slds-rich-text-editor__toolbar { background: var(--sf-neutral-95); border-bottom: 1px solid var(--sf-line-strong); border-radius: 0; padding: 8px 8px 4px; }
+.slds-rich-text-editor__toolbar .slds-button_icon { border-radius: 0; }
+.slds-rich-text-editor__toolbar li:first-child .slds-button_icon { border-top-left-radius: var(--sf-pill); border-bottom-left-radius: var(--sf-pill); }
+.slds-rich-text-editor__toolbar li:last-child .slds-button_icon { border-top-right-radius: var(--sf-pill); border-bottom-right-radius: var(--sf-pill); }
+.sf-rich-area { padding: 12px 16px; outline: 0; overflow-wrap: anywhere; }
+.sf-rich-area[data-placeholder]::before { content: attr(data-placeholder); color: var(--sf-placeholder); position: absolute; pointer-events: none; }
+.slds-rich-text-editor__toolbar .slds-button-group-list { flex-wrap: wrap; }
+.slds-rich-text-editor__toolbar .slds-button-group-list > li { flex: none; }
+.sf-tool-select.slds-select { width: auto; min-width: max-content; }
+.sf-tool-select { height: 24px; line-height: 22px; font-size: 12px; min-height: 0; padding: 0 20px 0 6px; border-radius: 4px; }
+.sf-text-color { display: inline-flex; width: 32px; height: 24px; }
+.sf-text-color input { width: 100%; height: 100%; padding: 2px; border: 1px solid var(--sf-input-border); border-radius: 4px; background: #fff; }
+
+/* A label and value on a record page */
+.sf-record-field { position: relative; padding: 4px; min-height: 48px; border-bottom: 1px solid var(--sf-line); margin: 0; }
+.sf-record-field > .slds-form-element__control { display: flex; align-items: flex-end; border: 0; padding: 0; }
+.sf-record-field .slds-form-element__static { flex: 1; min-width: 0; overflow-wrap: anywhere; min-height: 20px; }
+.sf-record-field .slds-form-element__label { padding: 0; margin: 0; }
+.sf-record-field.sf-changed { background: var(--sf-highlight); }
+.sf-pencil.slds-button_icon { flex: none; opacity: 0.85; color: var(--sf-weak); }
+.sf-field-button.slds-button_icon { flex: none; color: var(--sf-link); }
+.sf-record-field:hover .sf-pencil, .sf-pencil:focus { opacity: 1; }
+.sf-pencil.slds-button_icon:hover, .sf-pencil.slds-button_icon:focus { color: var(--sf-link-hover); }
+:root.sf-density-compact .sf-record-field { min-height: 32px; }
+/* The label's own column at the left, a third of the width. */
+:root.sf-density-compact .sf-record-field > .slds-form-element__label { width: calc(33% - 12px); max-width: calc(33% - 12px); overflow-wrap: anywhere; }
+/* A margin, because a flex box stands beside a floating label and not under it. */
+:root.sf-density-compact .sf-record-field > .slds-form-element__control { margin-left: 33%; }
+.slds-form-element_horizontal > .sf-hint { clear: left; margin-left: 33%; }
+.sf-help { display: inline-flex; vertical-align: middle; padding: 0 4px; position: static; }
+.sf-help .slds-button_icon { color: var(--sf-icon-button); }
+.sf-help .slds-button__icon { width: 14px; height: 14px; }

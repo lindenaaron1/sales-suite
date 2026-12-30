@@ -1,0 +1,382 @@
+[
+ {
+  "kind": "text",
+  "name": "Button_New",
+  "label": "Button: New",
+  "body": {
+   "value": "New",
+   "description": "The name of this button above lists.",
+   "category": "Button names"
+  }
+ },
+ {
+  "kind": "text",
+  "name": "Button_Edit",
+  "label": "Button: Edit",
+  "body": {
+   "value": "Edit",
+   "description": "The name of this button in the header of records, above lists and in the menu of a row.",
+   "category": "Button names"
+  }
+ },
+ {
+  "kind": "text",
+  "name": "Button_Delete",
+  "label": "Button: Delete",
+  "body": {
+   "value": "Delete",
+   "description": "The name of this button in the header of records, above lists and in the menu of a row.",
+   "category": "Button names"
+  }
+ },
+ {
+  "kind": "text",
+  "name": "Button_Clone",
+  "label": "Button: Clone",
+  "body": {
+   "value": "Clone",
+   "description": "The name of this button in the header of records.",
+   "category": "Button names"
+  }
+ },
+ {
+  "kind": "text",
+  "name": "Button_Convert",
+  "label": "Button: Convert",
+  "body": {
+   "value": "Convert",
+   "description": "The name of this button in the header of leads.",
+   "category": "Button names"
+  }
+ },
+ {
+  "kind": "text",
+  "name": "Button_Find_Duplicates",
+  "label": "Button: Find Duplicates",
+  "body": {
+   "value": "Find Duplicates",
+   "description": "The name of this button in the header of leads, contacts and accounts.",
+   "category": "Button names"
+  }
+ },
+ {
+  "kind": "text",
+  "name": "Button_Import",
+  "label": "Button: Import",
+  "body": {
+   "value": "Import",
+   "description": "The name of this button above lists.",
+   "category": "Button names"
+  }
+ },
+ {
+  "kind": "text",
+  "name": "Button_Printable_View",
+  "label": "Button: Printable View",
+  "body": {
+   "value": "Printable View",
+   "description": "The name of this button in the header of records and above lists.",
+   "category": "Button names"
+  }
+ },
+ {
+  "kind": "text",
+  "name": "Button_Email",
+  "label": "Button: Email",
+  "body": {
+   "value": "Email",
+   "description": "The name of this button on records.",
+   "category": "Button names"
+  }
+ },
+ {
+  "kind": "text",
+  "name": "Button_Send_Email",
+  "label": "Button: Write Email",
+  "body": {
+   "value": "Write Email",
+   "description": "The name of this button above lists.",
+   "category": "Button names"
+  }
+ },
+ {
+  "kind": "text",
+  "name": "Button_Write_Email",
+  "label": "Button: Write Email",
+  "body": {
+   "value": "Write Email",
+   "description": "The name of this button in the menu beside Email, in the Activities component of a page.",
+   "category": "Button names"
+  }
+ },
+ {
+  "kind": "text",
+  "name": "Button_New_Note",
+  "label": "Button: New Note",
+  "body": {
+   "value": "New Note",
+   "description": "The name of this button on records.",
+   "category": "Button names"
+  }
+ },
+ {
+  "kind": "text",
+  "name": "Button_Add_to_Campaign",
+  "label": "Button: Add to Campaign",
+  "body": {
+   "value": "Add to Campaign",
+   "description": "The name of this button on records and above lists.",
+   "category": "Button names"
+  }
+ },
+ {
+  "kind": "text",
+  "name": "Button_Add_to_Actionable_List",
+  "label": "Button: Add to an Actionable List",
+  "body": {
+   "value": "Add to an Actionable List",
+   "description": "The name of this button on records and above lists.",
+   "category": "Button names"
+  }
+ },
+ {
+  "kind": "text",
+  "name": "Button_Intelligence_View",
+  "label": "Button: Intelligence View",
+  "body": {
+   "value": "Intelligence View",
+   "description": "The name of this button above lists.",
+   "category": "Button names"
+  }
+ },
+ {
+  "kind": "text",
+  "name": "Button_Assign_Label",
+  "label": "Button: Assign Label",
+  "body": {
+   "value": "Assign Label",
+   "description": "The name of this button on records and above lists.",
+   "category": "Button names"
+  }
+ },
+ {
+  "kind": "text",
+  "name": "Button_Edit_Labels",
+  "label": "Button: Edit Labels",
+  "body": {
+   "value": "Edit Labels",
+   "description": "The name of this button on tasks and in the menu of a row.",
+   "category": "Button names"
+  }
+ },
+ {
+  "kind": "text",
+  "name": "Button_Mark_Complete",
+  "label": "Button: Mark Complete",
+  "body": {
+   "value": "Mark Complete",
+   "description": "The name of this button on tasks.",
+   "category": "Button names"
+  }
+ },
+ {
+  "kind": "text",
+  "name": "Button_Follow_Up_Task",
+  "label": "Button: Create Follow-Up Task",
+  "body": {
+   "value": "Create Follow-Up Task",
+   "description": "The name of this button on tasks.",
+   "category": "Button names"
+  }
+ },
+ {
+  "kind": "text",
+  "name": "Button_Follow_Up_Event",
+  "label": "Button: Create Follow-Up Event",
+  "body": {
+   "value": "Create Follow-Up Event",
+   "description": "The name of this button on tasks.",
+   "category": "Button names"
+  }
+ },
+ {
+  "kind": "text",
+  "name": "Subjects_Task",
+  "label": "Subjects offered for a task",
+  "body": {
+   "value": "Call\nEmail\nSend Quote\nOther",
+   "description": "What the field Subject of a task offers, one on each line. Any other subject can still be typed.",
+   "category": "Choices"
+  }
+ },
+ {
+  "kind": "text",
+  "name": "Subjects_Event",
+  "label": "Subjects offered for an event",
+  "body": {
+   "value": "Call\nMeeting\nDemo\nOther",
+   "description": "What the field Subject of an event offers, one on each line. Any other subject can still be typed.",
+   "category": "Choices"
+  }
+ },
+ {
+  "kind": "text",
+  "name": "Convert_Intro",
+  "label": "Convert: the text at the top of the window",
+  "body": {
+   "value": "Converting a lead makes an account, a contact and, if you want, an opportunity from it. Convert a lead when you know it is a real chance. Afterwards it is no longer in the lead lists, but lead reports still count it.",
+   "description": "Stands at the top of the window \"Convert Lead\".",
+   "category": "Messages"
+  }
+ },
+ {
+  "kind": "text",
+  "name": "email_signature_text",
+  "label": "Signature under e-mails",
+  "body": {
+   "value": "",
+   "description": "Goes under every e-mail written in the Email window. While it is empty, no signature is added.",
+   "category": "E-mail"
+  }
+ },
+ {
+  "kind": "text",
+  "name": "Timeline_Upcoming",
+  "label": "Activity timeline: group of what is still to do",
+  "body": {
+   "value": "Upcoming & Overdue",
+   "description": "Stands in the Activities component of a record's page.",
+   "category": "Activity timeline"
+  }
+ },
+ {
+  "kind": "text",
+  "name": "Timeline_None",
+  "label": "Activity timeline: nothing to do",
+  "body": {
+   "value": "No activities to show.\nWrite an email or plan a task to get started.",
+   "description": "Stands in the Activities component of a record's page.",
+   "category": "Activity timeline"
+  }
+ },
+ {
+  "kind": "text",
+  "name": "Timeline_More",
+  "label": "Activity timeline: button for older activities",
+  "body": {
+   "value": "Show More",
+   "description": "Stands in the Activities component of a record's page.",
+   "category": "Activity timeline"
+  }
+ },
+ {
+  "kind": "text",
+  "name": "Timeline_No_More",
+  "label": "Activity timeline: the end of the list",
+  "body": {
+   "value": "No more past activities to load.",
+   "description": "Stands in the Activities component of a record's page.",
+   "category": "Activity timeline"
+  }
+ },
+ {
+  "kind": "text",
+  "name": "Timeline_Filtered",
+  "label": "Activity timeline: the end of a filtered list",
+  "body": {
+   "value": "Change the filters to see more.",
+   "description": "Stands in the Activities component of a record's page.",
+   "category": "Activity timeline"
+  }
+ },
+ {
+  "kind": "text",
+  "name": "Timeline_Show_All",
+  "label": "Activity timeline: button that clears the filters",
+  "body": {
+   "value": "Show All Activities",
+   "description": "Stands in the Activities component of a record's page.",
+   "category": "Activity timeline"
+  }
+ },
+ {
+  "kind": "text",
+  "name": "Timeline_Change_Date",
+  "label": "Activity timeline: first choice in the menu of a task",
+  "body": {
+   "value": "Change Date",
+   "description": "Stands in the Activities component of a record's page.",
+   "category": "Activity timeline"
+  }
+ },
+ {
+  "kind": "text",
+  "name": "Tile_total",
+  "label": "Intelligence View: Total",
+  "body": {
+   "value": "Total {{object}}",
+   "description": "The name of this tile above the list of the Intelligence View.",
+   "category": "Intelligence View"
+  }
+ },
+ {
+  "kind": "text",
+  "name": "Tile_noActivity",
+  "label": "Intelligence View: No Activity",
+  "body": {
+   "value": "No Activity",
+   "description": "The name of this tile above the list of the Intelligence View.",
+   "category": "Intelligence View"
+  }
+ },
+ {
+  "kind": "text",
+  "name": "Tile_idle",
+  "label": "Intelligence View: Idle",
+  "body": {
+   "value": "Idle",
+   "description": "The name of this tile above the list of the Intelligence View.",
+   "category": "Intelligence View"
+  }
+ },
+ {
+  "kind": "text",
+  "name": "Tile_noUpcoming",
+  "label": "Intelligence View: No Upcoming",
+  "body": {
+   "value": "No Upcoming",
+   "description": "The name of this tile above the list of the Intelligence View.",
+   "category": "Intelligence View"
+  }
+ },
+ {
+  "kind": "text",
+  "name": "Tile_overdue",
+  "label": "Intelligence View: Overdue",
+  "body": {
+   "value": "Overdue",
+   "description": "The name of this tile above the list of the Intelligence View.",
+   "category": "Intelligence View"
+  }
+ },
+ {
+  "kind": "text",
+  "name": "Tile_dueToday",
+  "label": "Intelligence View: Due Today",
+  "body": {
+   "value": "Due Today",
+   "description": "The name of this tile above the list of the Intelligence View.",
+   "category": "Intelligence View"
+  }
+ },
+ {
+  "kind": "text",
+  "name": "Tile_upcoming",
+  "label": "Intelligence View: Upcoming",
+  "body": {
+   "value": "Upcoming",
+   "description": "The name of this tile above the list of the Intelligence View.",
+   "category": "Intelligence View"
+  }
+ }
+]

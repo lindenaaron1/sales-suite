@@ -1,0 +1,147 @@
+{
+ "kind": "layout",
+ "name": "Event.Event Layout",
+ "label": "Event Layout",
+ "body": {
+  "layoutSections": [
+   {
+    "label": "Event Information",
+    "customLabel": true,
+    "detailHeading": true,
+    "editHeading": true,
+    "style": "TwoColumnsTopToBottom",
+    "layoutColumns": [
+     {
+      "layoutItems": [
+       {
+        "behavior": "Required",
+        "field": "OwnerId"
+       },
+       {
+        "behavior": "Required",
+        "field": "Subject"
+       },
+       {
+        "behavior": "Required",
+        "field": "StartDateTime"
+       },
+       {
+        "behavior": "Required",
+        "field": "EndDateTime"
+       },
+       {
+        "behavior": "Edit",
+        "field": "IsAllDayEvent"
+       },
+       {
+        "behavior": "Edit",
+        "field": "IsPrivate"
+       }
+      ]
+     },
+     {
+      "layoutItems": [
+       {
+        "behavior": "Edit",
+        "field": "WhoId"
+       },
+       {
+        "behavior": "Edit",
+        "field": "WhatId"
+       },
+       {
+        "behavior": "Edit",
+        "field": "Location"
+       },
+       {
+        "behavior": "Edit",
+        "field": "Type"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Description Information",
+    "customLabel": true,
+    "detailHeading": true,
+    "editHeading": true,
+    "style": "OneColumn",
+    "layoutColumns": [
+     {
+      "layoutItems": [
+       {
+        "behavior": "Edit",
+        "field": "Description"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Contact Details",
+    "customLabel": true,
+    "detailHeading": true,
+    "editHeading": true,
+    "style": "TwoColumnsTopToBottom",
+    "layoutColumns": [
+     {
+      "layoutItems": [
+       {
+        "behavior": "Readonly",
+        "field": "Phone"
+       }
+      ]
+     },
+     {
+      "layoutItems": [
+       {
+        "behavior": "Readonly",
+        "field": "Email"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "System Information",
+    "customLabel": true,
+    "detailHeading": true,
+    "editHeading": true,
+    "style": "TwoColumnsTopToBottom",
+    "layoutColumns": [
+     {
+      "layoutItems": [
+       {
+        "behavior": "Readonly",
+        "field": "CreatedById"
+       }
+      ]
+     },
+     {
+      "layoutItems": [
+       {
+        "behavior": "Readonly",
+        "field": "LastModifiedById"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "relatedLists": [
+   {
+    "relatedList": "RelatedEventAttendeeNotDecided"
+   },
+   {
+    "relatedList": "RelatedEventAttendeeAccept"
+   },
+   {
+    "relatedList": "RelatedEventAttendeeDecline"
+   },
+   {
+    "relatedList": "RelatedFileList"
+   }
+  ]
+ }
+}

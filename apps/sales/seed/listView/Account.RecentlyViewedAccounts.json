@@ -1,0 +1,18 @@
+{
+ "kind": "listView",
+ "name": "Account.RecentlyViewedAccounts",
+ "label": "Recently Viewed Accounts",
+ "body": {
+  "label": "Recently Viewed Accounts",
+  "filterScope": "RecentlyViewed",
+  "columns": [
+   "Name",
+   "BillingCity",
+   "BillingState",
+   "Phone",
+   "Type",
+   "Owner.Alias"
+  ],
+  "filters": []
+ }
+}

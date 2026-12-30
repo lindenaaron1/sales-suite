@@ -1,0 +1,8 @@
+node_modules/
+cache/
+resources/
+out/
+release/
+release-old/
+test-results/
+build/icon.png

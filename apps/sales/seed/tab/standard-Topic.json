@@ -1,0 +1,10 @@
+{
+ "kind": "tab",
+ "name": "standard-Topic",
+ "label": "Topics",
+ "body": {
+  "label": "Topics",
+  "object": "Topic",
+  "icon": "standard:topic"
+ }
+}

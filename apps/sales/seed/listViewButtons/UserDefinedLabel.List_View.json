@@ -1,0 +1,12 @@
+{
+ "kind": "listViewButtons",
+ "name": "UserDefinedLabel.List View",
+ "label": "UserDefinedLabel List View",
+ "body": {
+  "object": "UserDefinedLabel",
+  "standardButtons": [
+   "New"
+  ],
+  "customButtons": []
+ }
+}

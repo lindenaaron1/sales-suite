@@ -1,0 +1,19 @@
+{
+ "kind": "listViewButtons",
+ "name": "Lead.List View",
+ "label": "Lead List View",
+ "body": {
+  "object": "Lead",
+  "standardButtons": [
+   "New",
+   "Import",
+   "IntelligenceView",
+   "AddToCampaign",
+   "SendEmail",
+   "AddToActionableList",
+   "AssignLabel",
+   "PrintableView"
+  ],
+  "customButtons": []
+ }
+}

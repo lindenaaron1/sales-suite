@@ -1,0 +1,21 @@
+{
+ "kind": "object",
+ "name": "Contact",
+ "label": "Contact",
+ "body": {
+  "label": "Contact",
+  "pluralLabel": "Contacts",
+  "keyPrefix": "003",
+  "nameField": {
+   "label": "Name",
+   "type": "PersonName",
+   "name": "Name"
+  },
+  "icon": "standard:contact",
+  "enableActivities": true,
+  "enableHistory": true,
+  "enableFeeds": true,
+  "compactLayoutAssignment": "Highlights",
+  "layoutAssignment": "Contact Layout"
+ }
+}

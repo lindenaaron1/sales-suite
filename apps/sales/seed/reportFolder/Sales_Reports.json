@@ -1,0 +1,9 @@
+{
+ "kind": "reportFolder",
+ "name": "Sales_Reports",
+ "label": "Sales Reports",
+ "body": {
+  "label": "Sales Reports",
+  "accessType": "Public"
+ }
+}

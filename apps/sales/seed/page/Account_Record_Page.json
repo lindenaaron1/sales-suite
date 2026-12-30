@@ -1,0 +1,311 @@
+{
+ "kind": "page",
+ "name": "Account_Record_Page",
+ "label": "Account Page",
+ "body": {
+  "type": "RecordPage",
+  "sobjectType": "Account",
+  "masterLabel": "Account Page",
+  "description": "The page of a record of the object Account.",
+  "template": {
+   "name": "flexipage:recordHomeTemplateDesktop"
+  },
+  "flexiPageRegions": [
+   {
+    "name": "header",
+    "type": "Region",
+    "itemInstances": [
+     {
+      "componentInstance": {
+       "componentName": "force:highlightsPanel",
+       "identifier": "force_highlightsPanel",
+       "componentInstanceProperties": [
+        {
+         "name": "collapsed",
+         "value": "false",
+         "valueList": null
+        },
+        {
+         "name": "hideChatterActions",
+         "value": "false",
+         "valueList": null
+        },
+        {
+         "name": "numVisibleActions",
+         "value": "3",
+         "valueList": null
+        },
+        {
+         "name": "enableActionsConfiguration",
+         "value": "false",
+         "valueList": null
+        },
+        {
+         "name": "actionNames",
+         "value": null,
+         "valueList": {
+          "valueListItems": []
+         }
+        },
+        {
+         "name": "enableActionsInNative",
+         "value": "false",
+         "valueList": null
+        }
+       ],
+       "visibilityRule": null
+      },
+      "fieldInstance": null
+     }
+    ]
+   },
+   {
+    "name": "main",
+    "type": "Region",
+    "itemInstances": [
+     {
+      "componentInstance": {
+       "componentName": "flexipage:tabset",
+       "identifier": "flexipage_tabset",
+       "componentInstanceProperties": [
+        {
+         "name": "tabs",
+         "value": "Facet3",
+         "valueList": null
+        },
+        {
+         "name": "defaultTab",
+         "value": "flexipage_tab",
+         "valueList": null
+        }
+       ],
+       "visibilityRule": null
+      },
+      "fieldInstance": null
+     }
+    ]
+   },
+   {
+    "name": "sidebar",
+    "type": "Region",
+    "itemInstances": [
+     {
+      "componentInstance": {
+       "componentName": "runtime_sales_activities:activityPanel",
+       "identifier": "runtime_sales_activities_activityPanel",
+       "componentInstanceProperties": [
+        {
+         "name": "showLegacyActivityComposer",
+         "value": "false",
+         "valueList": null
+        },
+        {
+         "name": "timelineRange",
+         "value": "months2",
+         "valueList": null
+        },
+        {
+         "name": "timelineOwner",
+         "value": "all",
+         "valueList": null
+        },
+        {
+         "name": "timelineOrder",
+         "value": "oldest",
+         "valueList": null
+        },
+        {
+         "name": "openTaskFields",
+         "value": null,
+         "valueList": {
+          "valueListItems": [
+           {
+            "value": "WhoId",
+            "visibilityRule": null
+           },
+           {
+            "value": "WhatId",
+            "visibilityRule": null
+           },
+           {
+            "value": "Priority",
+            "visibilityRule": null
+           },
+           {
+            "value": "Status",
+            "visibilityRule": null
+           },
+           {
+            "value": "Description",
+            "visibilityRule": null
+           }
+          ]
+         }
+        },
+        {
+         "name": "doneTaskFields",
+         "value": null,
+         "valueList": {
+          "valueListItems": [
+           {
+            "value": "WhoId",
+            "visibilityRule": null
+           },
+           {
+            "value": "WhatId",
+            "visibilityRule": null
+           },
+           {
+            "value": "Description",
+            "visibilityRule": null
+           }
+          ]
+         }
+        },
+        {
+         "name": "eventFields",
+         "value": null,
+         "valueList": {
+          "valueListItems": [
+           {
+            "value": "StartDateTime",
+            "visibilityRule": null
+           },
+           {
+            "value": "EndDateTime",
+            "visibilityRule": null
+           },
+           {
+            "value": "Location",
+            "visibilityRule": null
+           },
+           {
+            "value": "Description",
+            "visibilityRule": null
+           }
+          ]
+         }
+        },
+        {
+         "name": "showEmail",
+         "value": "true",
+         "valueList": null
+        },
+        {
+         "name": "showNewEvent",
+         "value": "true",
+         "valueList": null
+        },
+        {
+         "name": "showNewTask",
+         "value": "true",
+         "valueList": null
+        },
+        {
+         "name": "showLogACall",
+         "value": "true",
+         "valueList": null
+        }
+       ],
+       "visibilityRule": null
+      },
+      "fieldInstance": null
+     }
+    ]
+   },
+   {
+    "name": "Facet",
+    "type": "Facet",
+    "itemInstances": [
+     {
+      "componentInstance": {
+       "componentName": "force:detailPanel",
+       "identifier": "force_detailPanel",
+       "componentInstanceProperties": [],
+       "visibilityRule": null
+      },
+      "fieldInstance": null
+     }
+    ]
+   },
+   {
+    "name": "Facet2",
+    "type": "Facet",
+    "itemInstances": [
+     {
+      "componentInstance": {
+       "componentName": "force:relatedListContainer",
+       "identifier": "force_relatedListContainer",
+       "componentInstanceProperties": [
+        {
+         "name": "relatedListComponentOverride",
+         "value": "NONE",
+         "valueList": null
+        },
+        {
+         "name": "rowsToDisplay",
+         "value": "10",
+         "valueList": null
+        },
+        {
+         "name": "showActionBar",
+         "value": "true",
+         "valueList": null
+        }
+       ],
+       "visibilityRule": null
+      },
+      "fieldInstance": null
+     }
+    ]
+   },
+   {
+    "name": "Facet3",
+    "type": "Facet",
+    "itemInstances": [
+     {
+      "componentInstance": {
+       "componentName": "flexipage:tab",
+       "identifier": "flexipage_tab",
+       "componentInstanceProperties": [
+        {
+         "name": "body",
+         "value": "Facet",
+         "valueList": null
+        },
+        {
+         "name": "title",
+         "value": "Details",
+         "valueList": null
+        }
+       ],
+       "visibilityRule": null
+      },
+      "fieldInstance": null
+     },
+     {
+      "componentInstance": {
+       "componentName": "flexipage:tab",
+       "identifier": "flexipage_tab2",
+       "componentInstanceProperties": [
+        {
+         "name": "body",
+         "value": "Facet2",
+         "valueList": null
+        },
+        {
+         "name": "title",
+         "value": "Related",
+         "valueList": null
+        }
+       ],
+       "visibilityRule": null
+      },
+      "fieldInstance": null
+     }
+    ]
+   }
+  ]
+ },
+ "active": true
+}

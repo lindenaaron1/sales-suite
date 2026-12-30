@@ -1,0 +1,41 @@
+{
+  "name": "@sales-suite/sales",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The server of Sales Suite: records, lists, calendar, notes, campaigns, reports, and the designs it starts with.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fastify/cookie": "11.1.6",
+    "@peculiar/x509": "3.1.0",
+    "@sales-suite/app-builder": "1.0.0",
+    "@sales-suite/platform": "1.0.0",
+    "@zxcvbn-ts/core": "4.3.0",
+    "@zxcvbn-ts/language-common": "4.2.0",
+    "csv-parse": "7.0.3",
+    "fastify": "5.12.10",
+    "fflate": "0.8.4",
+    "otpauth": "9.6.0",
+    "pg": "8.23.1",
+    "pg-copy-streams": "7.0.0",
+    "reflect-metadata": "0.2.2",
+    "yauzl": "3.4.0",
+    "yazl": "3.3.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.4",
+    "@types/node": "26.6.12",
+    "@types/pg": "8.23.1",
+    "@types/pg-copy-streams": "1.2.5",
+    "@types/yauzl": "3.4.0",
+    "@types/yazl": "3.3.1",
+    "tsx": "4.23.16"
+  },
+  "license": "MIT"
+}

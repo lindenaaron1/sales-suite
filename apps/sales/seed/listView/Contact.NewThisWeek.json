@@ -1,0 +1,26 @@
+{
+ "kind": "listView",
+ "name": "Contact.NewThisWeek",
+ "label": "New This Week",
+ "body": {
+  "label": "New This Week",
+  "filterScope": "Everything",
+  "columns": [
+   "Name",
+   "Account.Name",
+   "Title",
+   "Phone",
+   "Email",
+   "Owner.Alias"
+  ],
+  "filters": [
+   {
+    "field": "CreatedDate",
+    "operation": "equals",
+    "value": "THIS_WEEK"
+   }
+  ],
+  "sortField": "CreatedDate",
+  "sortOrder": "Desc"
+ }
+}

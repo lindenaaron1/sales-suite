@@ -1,0 +1,43 @@
+{
+ "kind": "quickAction",
+ "name": "Opportunity.NewOpportunity",
+ "label": "New Opportunity",
+ "body": {
+  "label": "New Opportunity",
+  "type": "Create",
+  "targetObject": "Opportunity",
+  "quickActionLayout": {
+   "layoutSectionStyle": "OneColumn",
+   "quickActionLayoutColumns": [
+    {
+     "quickActionLayoutItems": [
+      {
+       "field": "Name",
+       "uiBehavior": "Required"
+      },
+      {
+       "field": "AccountId",
+       "uiBehavior": "Edit"
+      },
+      {
+       "field": "CloseDate",
+       "uiBehavior": "Required"
+      },
+      {
+       "field": "StageName",
+       "uiBehavior": "Required"
+      },
+      {
+       "field": "Amount",
+       "uiBehavior": "Edit"
+      },
+      {
+       "field": "NextStep",
+       "uiBehavior": "Edit"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

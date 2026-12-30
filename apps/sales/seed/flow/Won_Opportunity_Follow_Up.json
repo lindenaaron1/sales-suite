@@ -1,0 +1,99 @@
+{
+ "kind": "flow",
+ "name": "Won_Opportunity_Follow_Up",
+ "label": "Follow up on a won opportunity",
+ "body": {
+  "label": "Follow up on a won opportunity",
+  "description": "When an opportunity becomes Closed Won, this makes a task to follow up a week later.",
+  "processType": "AutoLaunchedFlow",
+  "status": "Active",
+  "interviewLabel": "Follow up on a won opportunity {!$Flow.CurrentDateTime}",
+  "start": {
+   "object": "Opportunity",
+   "recordTriggerType": "CreateAndUpdate",
+   "triggerType": "RecordAfterSave",
+   "doesRequireRecordChangedToMeetCriteria": true,
+   "filterLogic": "and",
+   "filters": [
+    {
+     "field": "StageName",
+     "operator": "EqualTo",
+     "value": {
+      "stringValue": "Closed Won"
+     }
+    }
+   ],
+   "connector": {
+    "targetReference": "Make_the_task"
+   },
+   "locationX": 50,
+   "locationY": 0
+  },
+  "formulas": [
+   {
+    "name": "InOneWeek",
+    "dataType": "Date",
+    "expression": "TODAY() + 7"
+   },
+   {
+    "name": "TaskSubject",
+    "dataType": "String",
+    "expression": "LEFT(\"Follow up: \" & {!$Record.Name}, 255)"
+   }
+  ],
+  "recordCreates": [
+   {
+    "name": "Make_the_task",
+    "label": "Make the task",
+    "object": "Task",
+    "locationX": 176,
+    "locationY": 276,
+    "inputAssignments": [
+     {
+      "field": "Subject",
+      "value": {
+       "elementReference": "TaskSubject"
+      }
+     },
+     {
+      "field": "ActivityDate",
+      "value": {
+       "elementReference": "InOneWeek"
+      }
+     },
+     {
+      "field": "OwnerId",
+      "value": {
+       "elementReference": "$Record.OwnerId"
+      }
+     },
+     {
+      "field": "WhatId",
+      "value": {
+       "elementReference": "$Record.Id"
+      }
+     },
+     {
+      "field": "Status",
+      "value": {
+       "stringValue": "Not Started"
+      }
+     },
+     {
+      "field": "Priority",
+      "value": {
+       "stringValue": "Normal"
+      }
+     },
+     {
+      "field": "Description",
+      "value": {
+       "stringValue": "Thank the customer, and ask whether everything is as it should be."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "active": true
+}

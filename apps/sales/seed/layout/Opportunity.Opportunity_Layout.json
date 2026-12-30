@@ -1,0 +1,208 @@
+{
+ "kind": "layout",
+ "name": "Opportunity.Opportunity Layout",
+ "label": "Opportunity Layout",
+ "body": {
+  "layoutSections": [
+   {
+    "label": "Opportunity Information",
+    "customLabel": true,
+    "detailHeading": true,
+    "editHeading": true,
+    "style": "TwoColumnsTopToBottom",
+    "layoutColumns": [
+     {
+      "layoutItems": [
+       {
+        "behavior": "Required",
+        "field": "OwnerId"
+       },
+       {
+        "behavior": "Required",
+        "field": "Name"
+       },
+       {
+        "behavior": "Edit",
+        "field": "AccountId"
+       },
+       {
+        "behavior": "Edit",
+        "field": "Type"
+       },
+       {
+        "behavior": "Edit",
+        "field": "LeadSource"
+       },
+       {
+        "behavior": "Edit",
+        "field": "CampaignId"
+       }
+      ]
+     },
+     {
+      "layoutItems": [
+       {
+        "behavior": "Required",
+        "field": "CloseDate"
+       },
+       {
+        "behavior": "Required",
+        "field": "StageName"
+       },
+       {
+        "behavior": "Edit",
+        "field": "Probability"
+       },
+       {
+        "behavior": "Edit",
+        "field": "ForecastCategoryName"
+       },
+       {
+        "behavior": "Edit",
+        "field": "Amount"
+       },
+       {
+        "behavior": "Edit",
+        "field": "NextStep"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Description Information",
+    "customLabel": true,
+    "detailHeading": true,
+    "editHeading": true,
+    "style": "OneColumn",
+    "layoutColumns": [
+     {
+      "layoutItems": [
+       {
+        "behavior": "Edit",
+        "field": "Description"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "System Information",
+    "customLabel": true,
+    "detailHeading": true,
+    "editHeading": true,
+    "style": "TwoColumnsTopToBottom",
+    "layoutColumns": [
+     {
+      "layoutItems": [
+       {
+        "behavior": "Readonly",
+        "field": "CreatedById"
+       }
+      ]
+     },
+     {
+      "layoutItems": [
+       {
+        "behavior": "Readonly",
+        "field": "LastModifiedById"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "platformActionList": {
+   "actionListContext": "Record",
+   "platformActionListItems": [
+    {
+     "actionName": "SendEmail",
+     "actionType": "QuickAction",
+     "sortOrder": 0
+    },
+    {
+     "actionName": "NewEvent",
+     "actionType": "QuickAction",
+     "sortOrder": 1
+    },
+    {
+     "actionName": "NewTask",
+     "actionType": "QuickAction",
+     "sortOrder": 2
+    },
+    {
+     "actionName": "LogACall",
+     "actionType": "QuickAction",
+     "sortOrder": 3
+    },
+    {
+     "actionName": "Edit",
+     "actionType": "StandardButton",
+     "sortOrder": 4
+    },
+    {
+     "actionName": "AssignLabel",
+     "actionType": "StandardButton",
+     "sortOrder": 5
+    },
+    {
+     "actionName": "Clone",
+     "actionType": "StandardButton",
+     "sortOrder": 6
+    },
+    {
+     "actionName": "Delete",
+     "actionType": "StandardButton",
+     "sortOrder": 7
+    },
+    {
+     "actionName": "PrintableView",
+     "actionType": "StandardButton",
+     "sortOrder": 8
+    }
+   ]
+  },
+  "relatedLists": [
+   {
+    "relatedList": "RelatedContactRoleList",
+    "fields": [
+     "Contact.Name",
+     "Role",
+     "IsPrimary",
+     "Contact.Phone",
+     "Contact.Email"
+    ]
+   },
+   {
+    "relatedList": "RelatedActivityList",
+    "fields": [
+     "Subject",
+     "Who.Name",
+     "ActivityDate",
+     "Status",
+     "Priority",
+     "Owner.Name"
+    ]
+   },
+   {
+    "relatedList": "RelatedHistoryList",
+    "fields": [
+     "Subject",
+     "Who.Name",
+     "ActivityDate",
+     "Owner.Name",
+     "LastModifiedDate"
+    ]
+   },
+   {
+    "relatedList": "RelatedNoteList"
+   },
+   {
+    "relatedList": "RelatedFileList"
+   },
+   {
+    "relatedList": "RelatedOpportunityHistoryList"
+   }
+  ]
+ }
+}

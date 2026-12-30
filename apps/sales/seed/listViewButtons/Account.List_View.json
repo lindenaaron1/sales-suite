@@ -1,0 +1,17 @@
+{
+ "kind": "listViewButtons",
+ "name": "Account.List View",
+ "label": "Account List View",
+ "body": {
+  "object": "Account",
+  "standardButtons": [
+   "New",
+   "Import",
+   "IntelligenceView",
+   "AddToActionableList",
+   "AssignLabel",
+   "PrintableView"
+  ],
+  "customButtons": []
+ }
+}

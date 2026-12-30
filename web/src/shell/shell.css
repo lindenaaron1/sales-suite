@@ -1,0 +1,38 @@
+.st-logo { display: inline-flex; align-items: center; gap: 8px; color: var(--sf-title); font-size: 16px; font-weight: 700; white-space: nowrap; }
+.st-logo img { display: block; width: auto; height: 28px; }
+.st-mark_letters { font-size: 14px; font-weight: 700; line-height: 1; }
+.sf-rail-icon.st-mark_letters:not(.st-mark_colored) { background: rgba(255, 255, 255, 0.16); }
+.sf-rail-item:hover .st-mark_colored { filter: brightness(1.12); }
+.st-rail_team { display: flex; flex-direction: column; }
+.st-rail_team > ul { flex: none; }
+.sf-area .sf-rail.st-rail_team > .st-rail-foot { margin-top: auto; padding-top: 8px; }
+.sf-area .st-rail-foot .sf-avatar-initials { background: rgba(255, 255, 255, 0.24); }
+
+/* The frame of the App Builder and the settings. Inside .sf-area, because the look's element rules beat a class that stands alone. */
+.sf-area {
+.lb-frame { display: flex; height: var(--lb-height, 100vh); background: var(--sf-page); color: var(--sf-value); }
+.lb-stage { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.lb-stage > .sf-global-header { flex: none; border-bottom: 1px solid var(--sf-line-strong); }
+.lb-under-header { --lb-height: calc(100vh - var(--sf-header-height)); flex: 1; display: flex; min-height: 0; }
+.lb-logo { text-decoration: none; }
+.lb-avatar { border-radius: 50%; line-height: 1; }
+.lb-person { display: flex; gap: 12px; }
+.lb-person-name { color: var(--sf-title); font-size: 16px; font-weight: 700; }
+.lb-person-links { display: flex; gap: 12px; }
+.lb-side { flex: none; width: 240px; overflow-y: auto; background: #fff; border-right: 1px solid var(--sf-line-strong); }
+.lb-menu-button { display: none; }
+.lb-main { flex: 1; min-width: 0; overflow: auto; padding: 16px; outline: 0; }
+.lb-title { margin: 0 0 12px; color: var(--sf-title); font-size: 20px; font-weight: 400; }
+.lb-weak { color: var(--sf-weak); }
+.lb-frame { --sf-brand: #0454cc; --sf-neutral-text: #0454cc; --sf-table-head-text: var(--sf-neutral-30); --lb-setup-icon: #758afe; }
+}
+
+@media (max-width: 767px) {
+  .sf-area .lb-under-header { flex-direction: column; }
+  .sf-area .lb-menu-button { display: inline-flex; flex: none; align-self: flex-start; margin: 8px 16px; }
+  .sf-area .lb-side { width: 100%; max-height: 60vh; border-right: 0; border-bottom: 1px solid var(--sf-line-strong); }
+  .sf-area .lb-side_folded { display: none; }
+}
+
+/* A button whose press is still being saved. */
+.sf-area button[data-busy] { opacity: 0.4; cursor: not-allowed; }

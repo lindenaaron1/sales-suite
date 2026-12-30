@@ -1,0 +1,91 @@
+[
+ {
+  "kind": "field",
+  "name": "FeedItem.ParentId",
+  "label": "Record",
+  "body": {
+   "fullName": "ParentId",
+   "label": "Record",
+   "custom": false,
+   "type": "Lookup",
+   "referenceTo": [
+    "Lead",
+    "Contact",
+    "Opportunity",
+    "Account",
+    "Campaign",
+    "Task",
+    "Event",
+    "User"
+   ],
+   "deleteConstraint": "Cascade"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "FeedItem.Type",
+  "label": "Type",
+  "body": {
+   "fullName": "Type",
+   "label": "Type",
+   "custom": false,
+   "type": "Picklist",
+   "valueSet": {
+    "restricted": true,
+    "valueSetDefinition": {
+     "sorted": false,
+     "value": [
+      {
+       "valueName": "TextPost",
+       "label": "TextPost",
+       "default": true
+      },
+      {
+       "valueName": "LinkPost",
+       "label": "LinkPost",
+       "default": false
+      },
+      {
+       "valueName": "ContentPost",
+       "label": "ContentPost",
+       "default": false
+      },
+      {
+       "valueName": "PollPost",
+       "label": "PollPost",
+       "default": false
+      },
+      {
+       "valueName": "TrackedChange",
+       "label": "TrackedChange",
+       "default": false
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "kind": "field",
+  "name": "FeedItem.Body",
+  "label": "Body",
+  "body": {
+   "fullName": "Body",
+   "label": "Body",
+   "custom": false,
+   "type": "Html",
+   "length": 10000
+  }
+ },
+ {
+  "kind": "field",
+  "name": "FeedItem.LinkUrl",
+  "label": "Link",
+  "body": {
+   "fullName": "LinkUrl",
+   "label": "Link",
+   "custom": false,
+   "type": "Url"
+  }
+ }
+]

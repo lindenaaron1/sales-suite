@@ -1,0 +1,27 @@
+{
+ "kind": "listView",
+ "name": "Campaign.ActiveCampaigns",
+ "label": "Active Campaigns",
+ "body": {
+  "label": "Active Campaigns",
+  "filterScope": "Everything",
+  "columns": [
+   "Name",
+   "Type",
+   "Status",
+   "StartDate",
+   "EndDate",
+   "NumberOfResponses",
+   "Owner.Alias"
+  ],
+  "filters": [
+   {
+    "field": "IsActive",
+    "operation": "equals",
+    "value": "True"
+   }
+  ],
+  "sortField": "Name",
+  "sortOrder": "Asc"
+ }
+}

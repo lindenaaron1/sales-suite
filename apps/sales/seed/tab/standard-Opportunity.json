@@ -1,0 +1,10 @@
+{
+ "kind": "tab",
+ "name": "standard-Opportunity",
+ "label": "Opportunities",
+ "body": {
+  "label": "Opportunities",
+  "object": "Opportunity",
+  "icon": "standard:opportunity"
+ }
+}

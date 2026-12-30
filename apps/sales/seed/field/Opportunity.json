@@ -1,0 +1,359 @@
+[
+ {
+  "kind": "field",
+  "name": "Opportunity.AccountId",
+  "label": "Account Name",
+  "body": {
+   "fullName": "AccountId",
+   "label": "Account Name",
+   "custom": false,
+   "type": "Lookup",
+   "referenceTo": "Account",
+   "relationshipName": "Account"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Opportunity.StageName",
+  "label": "Stage",
+  "body": {
+   "fullName": "StageName",
+   "label": "Stage",
+   "custom": false,
+   "type": "Picklist",
+   "valueSet": {
+    "restricted": false,
+    "valueSetDefinition": {
+     "sorted": false,
+     "value": [
+      {
+       "valueName": "Prospecting",
+       "label": "Prospecting",
+       "default": false,
+       "probability": 10,
+       "forecastCategory": "Pipeline"
+      },
+      {
+       "valueName": "Qualification",
+       "label": "Qualification",
+       "default": false,
+       "probability": 25,
+       "forecastCategory": "Pipeline"
+      },
+      {
+       "valueName": "Proposal",
+       "label": "Proposal",
+       "default": false,
+       "probability": 50,
+       "forecastCategory": "Best Case"
+      },
+      {
+       "valueName": "Negotiation",
+       "label": "Negotiation",
+       "default": false,
+       "probability": 75,
+       "forecastCategory": "Commit"
+      },
+      {
+       "valueName": "Closed Won",
+       "label": "Closed Won",
+       "default": false,
+       "probability": 100,
+       "forecastCategory": "Closed",
+       "closed": true,
+       "won": true
+      },
+      {
+       "valueName": "Closed Lost",
+       "label": "Closed Lost",
+       "default": false,
+       "probability": 0,
+       "forecastCategory": "Omitted",
+       "closed": true
+      }
+     ]
+    }
+   },
+   "required": true,
+   "trackHistory": true
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Opportunity.Amount",
+  "label": "Amount",
+  "body": {
+   "fullName": "Amount",
+   "label": "Amount",
+   "custom": false,
+   "type": "Currency",
+   "precision": 18,
+   "scale": 2,
+   "trackHistory": true
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Opportunity.CloseDate",
+  "label": "Close Date",
+  "body": {
+   "fullName": "CloseDate",
+   "label": "Close Date",
+   "custom": false,
+   "type": "Date",
+   "required": true,
+   "trackHistory": true
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Opportunity.Probability",
+  "label": "Probability (%)",
+  "body": {
+   "fullName": "Probability",
+   "label": "Probability (%)",
+   "custom": false,
+   "type": "Percent",
+   "precision": 3,
+   "scale": 0
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Opportunity.ForecastCategoryName",
+  "label": "Forecast Category",
+  "body": {
+   "fullName": "ForecastCategoryName",
+   "label": "Forecast Category",
+   "custom": false,
+   "type": "Picklist",
+   "valueSet": {
+    "restricted": true,
+    "valueSetDefinition": {
+     "sorted": false,
+     "value": [
+      {
+       "valueName": "Omitted",
+       "label": "Omitted",
+       "default": false
+      },
+      {
+       "valueName": "Pipeline",
+       "label": "Pipeline",
+       "default": false
+      },
+      {
+       "valueName": "Best Case",
+       "label": "Best Case",
+       "default": false
+      },
+      {
+       "valueName": "Commit",
+       "label": "Commit",
+       "default": false
+      },
+      {
+       "valueName": "Closed",
+       "label": "Closed",
+       "default": false
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Opportunity.Type",
+  "label": "Type",
+  "body": {
+   "fullName": "Type",
+   "label": "Type",
+   "custom": false,
+   "type": "Picklist",
+   "valueSet": {
+    "restricted": false,
+    "valueSetDefinition": {
+     "sorted": false,
+     "value": [
+      {
+       "valueName": "New Business",
+       "label": "New Business",
+       "default": false
+      },
+      {
+       "valueName": "Existing Business",
+       "label": "Existing Business",
+       "default": false
+      },
+      {
+       "valueName": "Renewal",
+       "label": "Renewal",
+       "default": false
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Opportunity.NextStep",
+  "label": "Next Step",
+  "body": {
+   "fullName": "NextStep",
+   "label": "Next Step",
+   "custom": false,
+   "type": "Text",
+   "length": 255
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Opportunity.LeadSource",
+  "label": "Lead Source",
+  "body": {
+   "fullName": "LeadSource",
+   "label": "Lead Source",
+   "custom": false,
+   "type": "Picklist",
+   "valueSet": {
+    "restricted": false,
+    "valueSetDefinition": {
+     "sorted": false,
+     "value": [
+      {
+       "valueName": "Website",
+       "label": "Website",
+       "default": false
+      },
+      {
+       "valueName": "Referral",
+       "label": "Referral",
+       "default": false
+      },
+      {
+       "valueName": "Event",
+       "label": "Event",
+       "default": false
+      },
+      {
+       "valueName": "Advertisement",
+       "label": "Advertisement",
+       "default": false
+      },
+      {
+       "valueName": "Phone Inquiry",
+       "label": "Phone Inquiry",
+       "default": false
+      },
+      {
+       "valueName": "Partner",
+       "label": "Partner",
+       "default": false
+      },
+      {
+       "valueName": "Social Media",
+       "label": "Social Media",
+       "default": false
+      },
+      {
+       "valueName": "Other",
+       "label": "Other",
+       "default": false
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Opportunity.CampaignId",
+  "label": "Primary Campaign Source",
+  "body": {
+   "fullName": "CampaignId",
+   "label": "Primary Campaign Source",
+   "custom": false,
+   "type": "Lookup",
+   "referenceTo": "Campaign",
+   "relationshipName": "Campaign"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Opportunity.Description",
+  "label": "Description",
+  "body": {
+   "fullName": "Description",
+   "label": "Description",
+   "custom": false,
+   "type": "LongTextArea",
+   "length": 32000,
+   "visibleLines": 4
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Opportunity.IsClosed",
+  "label": "Closed",
+  "body": {
+   "fullName": "IsClosed",
+   "label": "Closed",
+   "custom": false,
+   "type": "Checkbox",
+   "defaultValue": "false",
+   "createable": false,
+   "updateable": false
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Opportunity.IsWon",
+  "label": "Won",
+  "body": {
+   "fullName": "IsWon",
+   "label": "Won",
+   "custom": false,
+   "type": "Checkbox",
+   "defaultValue": "false",
+   "createable": false,
+   "updateable": false
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Opportunity.OwnerId",
+  "label": "Opportunity Owner",
+  "body": {
+   "fullName": "OwnerId",
+   "label": "Opportunity Owner",
+   "custom": false,
+   "type": "Lookup",
+   "referenceTo": "User",
+   "relationshipName": "Owner",
+   "required": true
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Opportunity.LastActivityDate",
+  "label": "Last Activity",
+  "body": {
+   "fullName": "LastActivityDate",
+   "label": "Last Activity",
+   "custom": false,
+   "type": "Summary",
+   "summaryForeignKey": "Task.WhatId",
+   "summaryOperation": "max",
+   "summarizedField": "Task.ActivityDate",
+   "summaryFilterItems": [
+    {
+     "field": "Task.IsClosed",
+     "operation": "equals",
+     "value": "True"
+    }
+   ]
+  }
+ }
+]

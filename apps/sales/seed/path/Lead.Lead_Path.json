@@ -1,0 +1,58 @@
+{
+ "kind": "path",
+ "name": "Lead.Lead_Path",
+ "label": "Lead Path",
+ "body": {
+  "masterLabel": "Lead Path",
+  "active": true,
+  "object": "Lead",
+  "picklistField": "Status",
+  "recordTypeName": "__MASTER__",
+  "celebrations": false,
+  "pathAssistantSteps": [
+   {
+    "picklistValueName": "New",
+    "label": "New",
+    "fieldNames": [
+     "Phone",
+     "Email",
+     "LeadSource"
+    ],
+    "info": "Check that you can reach this person."
+   },
+   {
+    "picklistValueName": "Contacted",
+    "label": "Contacted",
+    "fieldNames": [
+     "Rating",
+     "Industry",
+     "NumberOfEmployees"
+    ],
+    "info": "Find out what they need, and when."
+   },
+   {
+    "picklistValueName": "Qualified",
+    "label": "Qualified",
+    "fieldNames": [
+     "AnnualRevenue",
+     "Description"
+    ],
+    "info": "Convert the lead when it is a real chance."
+   },
+   {
+    "picklistValueName": "Converted",
+    "label": "Converted",
+    "fieldNames": [],
+    "info": ""
+   },
+   {
+    "picklistValueName": "Unqualified",
+    "label": "Unqualified",
+    "fieldNames": [
+     "Description"
+    ],
+    "info": "Write down why it does not fit."
+   }
+  ]
+ }
+}

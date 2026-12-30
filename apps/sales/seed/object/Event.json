@@ -1,0 +1,20 @@
+{
+ "kind": "object",
+ "name": "Event",
+ "label": "Event",
+ "body": {
+  "label": "Event",
+  "pluralLabel": "Events",
+  "keyPrefix": "00U",
+  "nameField": {
+   "label": "Subject",
+   "type": "Text",
+   "length": 255,
+   "name": "Subject",
+   "required": false
+  },
+  "icon": "standard:event",
+  "compactLayoutAssignment": "Highlights",
+  "layoutAssignment": "Event Layout"
+ }
+}

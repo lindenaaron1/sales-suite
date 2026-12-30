@@ -1,0 +1,30 @@
+{
+ "kind": "app",
+ "name": "Sales",
+ "label": "Sales",
+ "body": {
+  "label": "Sales",
+  "description": "Leads, customers and deals, from the first contact to the signature.",
+  "formFactors": [
+   "Large"
+  ],
+  "navType": "Standard",
+  "uiType": "Lightning",
+  "utilityBar": "Sales_UtilityBar",
+  "icon": "utility:moneybag",
+  "color": "#0B827C",
+  "tabs": [
+   "standard-home",
+   "standard-Lead",
+   "standard-Account",
+   "standard-Contact",
+   "standard-Opportunity",
+   "standard-Task",
+   "standard-Event",
+   "standard-Note",
+   "standard-Campaign",
+   "standard-report",
+   "standard-Dashboard"
+  ]
+ }
+}

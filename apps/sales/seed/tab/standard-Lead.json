@@ -1,0 +1,10 @@
+{
+ "kind": "tab",
+ "name": "standard-Lead",
+ "label": "Leads",
+ "body": {
+  "label": "Leads",
+  "object": "Lead",
+  "icon": "standard:lead"
+ }
+}

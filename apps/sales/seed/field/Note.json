@@ -1,0 +1,51 @@
+[
+ {
+  "kind": "field",
+  "name": "Note.Body",
+  "label": "Body",
+  "body": {
+   "fullName": "Body",
+   "label": "Body",
+   "custom": false,
+   "type": "Html",
+   "length": 131072
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Note.ParentId",
+  "label": "Related To",
+  "body": {
+   "fullName": "ParentId",
+   "label": "Related To",
+   "custom": false,
+   "type": "Lookup",
+   "referenceTo": [
+    "Lead",
+    "Contact",
+    "Opportunity",
+    "Account",
+    "Campaign",
+    "Task",
+    "Event"
+   ],
+   "deleteConstraint": "Cascade"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "Note.IsPrivate",
+  "label": "Private",
+  "body": {
+   "fullName": "IsPrivate",
+   "label": "Private",
+   "inlineHelpText": "Only you and the people you share it with see this note, also when it is on a record. Without the tick, everybody who sees one of its records sees it. Admins see every note.",
+   "custom": false,
+   "type": "Checkbox",
+   "defaultValue": "false",
+   "access": {
+    "owner": "hidden"
+   }
+  }
+ }
+]

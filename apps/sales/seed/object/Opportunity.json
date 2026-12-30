@@ -1,0 +1,21 @@
+{
+ "kind": "object",
+ "name": "Opportunity",
+ "label": "Opportunity",
+ "body": {
+  "label": "Opportunity",
+  "pluralLabel": "Opportunities",
+  "keyPrefix": "006",
+  "nameField": {
+   "label": "Opportunity Name",
+   "type": "Text",
+   "length": 120
+  },
+  "icon": "standard:opportunity",
+  "enableActivities": true,
+  "enableHistory": true,
+  "enableFeeds": true,
+  "compactLayoutAssignment": "Highlights",
+  "layoutAssignment": "Opportunity Layout"
+ }
+}

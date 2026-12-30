@@ -1,0 +1,10 @@
+{
+ "kind": "tab",
+ "name": "standard-ContentDocument",
+ "label": "Files",
+ "body": {
+  "label": "Files",
+  "object": "ContentDocument",
+  "icon": "standard:file"
+ }
+}

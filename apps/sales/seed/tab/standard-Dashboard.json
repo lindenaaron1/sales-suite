@@ -1,0 +1,10 @@
+{
+ "kind": "tab",
+ "name": "standard-Dashboard",
+ "label": "Dashboards",
+ "body": {
+  "label": "Dashboards",
+  "component": "dashboards",
+  "icon": "standard:dashboard"
+ }
+}

@@ -1,0 +1,181 @@
+/* The one place for colours, sizes and shapes. */
+:root {
+  /* Page frame */
+  --sf-page: #f3f3f3;
+  --sf-rail: #002775;
+  --sf-rail-text: #ffffff;
+  --sf-rail-width: 76px;
+  --sf-header: #ffffff;
+  --sf-header-height: 50px;
+  --sf-search-width: 400px;
+  --sf-search-height: 31px;
+  --sf-badge-alert: #ea001e;
+  --sf-nav: #ffffff;
+  --sf-nav-height: 40px;
+  --sf-nav-app-size: 20px;
+  --sf-nav-tab-on: #0250d9;
+  --sf-nav-tab-text: #03234d;
+  --sf-nav-tab-radius: 12px;
+  --sf-utility-bar: #ffffff;
+  --sf-utility-bar-height: 40px;
+  --sf-utility-bar-shadow: rgba(0, 0, 0, 0.16) 0 0 5px;
+  --sf-gutter: 12px;
+  --sf-page-padding: 16px;
+
+  /* Text */
+  --sf-font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --sf-font-size: 13px;
+  --sf-line-height: 1.5;
+  --sf-title: #03234d;
+  --sf-record-name-size: 28px;
+  --sf-list-title-size: 20px;
+  --sf-list-view-title-size: 28px;
+  --sf-section-title-size: 20px;
+  --sf-label: #2e2e2e;
+  --sf-value: #181818;
+  --sf-weak: #5c5c5c;
+  --sf-link: #0250d9;
+  --sf-link-hover: #022ac0;
+  --sf-placeholder: #747474;
+  --sf-required: #ea001e;
+
+  /* Buttons */
+  --sf-brand: #066afe;
+  --sf-brand-hover: #014486;
+  --sf-brand-active: #032d60;
+  --sf-on-brand: #ffffff;
+  --sf-pill: 240px;
+  --sf-large-button-height: 45px;
+  --sf-large-button-text: 16px;
+  --sf-neutral: #ffffff;
+  --sf-neutral-text: #0250d9;
+  --sf-neutral-border: #5c5c5c;
+  --sf-neutral-hover: #f3f3f3;
+  --sf-button-weight: 600;
+  --sf-icon-button-radius: 50%;
+  --sf-object-icon-radius: 50%;
+  --sf-button-height: 32px;
+  --sf-icon-button: #0250d9;
+  --sf-destructive: #ba0517;
+
+  /* Inputs */
+  --sf-input-border: #5c5c5c;
+  --sf-input-text: #2e2e2e;
+  --sf-input-focus: #1b96ff;
+  --sf-input-radius: 8px;
+  --sf-input-height: 32px;
+  --sf-textarea-border: #c9c9c9;
+  --sf-textarea-radius: 4px;
+  --sf-notes-text: #000000;
+  --sf-notes-size: 15px;
+  --sf-checked: #1b96ff;
+  --sf-toggle-on: #014486;
+
+  /* Cards, sections, tables */
+  --sf-card: #ffffff;
+  --sf-card-border: 0;
+  --sf-card-radius: 20px;
+  --sf-highlights: #f3f3f3;
+  --sf-highlights-padding: 16px;
+  --sf-section-bar: #f3f3f3;
+  --sf-section-bar-radius: 8px;
+  --sf-section-bar-height: 31px;
+  --sf-table-head: #f3f3f3;
+  --sf-table-head-text: #5c5c5c;
+  --sf-table-text: #000000;
+  --sf-table-row-height: 37px;
+  --sf-table-row-hover: #f3f3f3;
+  --sf-table-row-selected: #0176d3;
+  --sf-line: #e5e5e5;
+  --sf-line-strong: #c9c9c9;
+  --sf-modal: #ffffff;
+  --sf-backdrop: rgba(8, 7, 7, 0.6);
+  --sf-popup-radius: 8px;
+  --sf-popup-shadow: 0 0 5px rgba(0, 0, 0, 0.16), 0 3px 3px rgba(0, 0, 0, 0.16), 0 -1px 2px rgba(0, 0, 0, 0.09);
+
+  /* Toasts */
+  --sf-toast-success: #2e844a;
+  --sf-toast-error: #ea001e;
+  --sf-toast-info: #747474;
+  --sf-toast-warning: #fe9339;
+  --sf-toast-short: 4.8s;
+  --sf-toast-medium: 9.6s;
+
+  /* Paths and stages */
+  --sf-stage-current: #032d60;
+  --sf-stage-other: #e5e5e5;
+  --sf-stage-other-text: #2e2e2e;
+  --sf-stage-done: #acf3e4;
+  --sf-stage-done-text: #056764;
+  --sf-stage-lost: #fddde3;
+  --sf-stage-lost-text: #b60554;
+  --sf-stage-height: 32px;
+  --sf-path-complete: #2e844a;
+  --sf-path-current: #014486;
+  --sf-path-incomplete: #f3f3f3;
+  --sf-path-won: #2e844a;
+  --sf-path-lost: #ea001e;
+  --sf-kanban-head: #066afe;
+  --sf-kanban-sum: #06a59a;
+  --sf-star: #d4af37;
+  --sf-star-outline: #8a6d2f;
+
+  /* App Builder */
+  --sf-builder-top: #032d60;
+  --sf-builder-top-height: 44px;
+  --sf-builder-toolbar-height: 56px;
+  --sf-builder-toolbar-text: #181818;
+  --sf-builder-panel-text: #444444;
+  --sf-builder-brand: #0176d3;
+  --sf-toolbar-button-border: var(--sf-neutral-border);
+  --sf-builder-left: 300px;
+  --sf-builder-right: 326px;
+  --sf-builder-selected: #1ab9ff;
+
+  /* The full colour palette */
+  --sf-blue-10: #001639; --sf-blue-15: #03234d; --sf-blue-20: #032d60; --sf-blue-30: #014486; --sf-blue-40: #0b5cab;
+  --sf-blue-50: #0176d3; --sf-blue-60: #1b96ff; --sf-blue-65: #57a3fd; --sf-blue-70: #78b0fd; --sf-blue-80: #aacbff;
+  --sf-blue-90: #d8e6fe; --sf-blue-95: #eef4ff;
+  --sf-neutral-10: #181818; --sf-neutral-20: #2e2e2e; --sf-neutral-30: #444444; --sf-neutral-40: #5c5c5c;
+  --sf-neutral-50: #747474; --sf-neutral-60: #939393; --sf-neutral-70: #aeaeae; --sf-neutral-80: #c9c9c9;
+  --sf-neutral-90: #e5e5e5; --sf-neutral-95: #f3f3f3; --sf-neutral-100: #ffffff;
+  --sf-green-50: #2e844a; --sf-green-60: #3ba755; --sf-green-70: #45c65a; --sf-green-90: #cdefc4;
+  --sf-red-40: #ba0517; --sf-red-50: #ea001e; --sf-red-60: #fe5c4c; --sf-red-90: #feded8;
+  --sf-orange-70: #fe9339; --sf-yellow-80: #fcc003; --sf-teal-60: #06a59a;
+  --sf-cloud-blue-60: #0d9dda; --sf-cloud-blue-70: #1ab9ff;
+  --sf-selection: #d8e6fe;
+  --sf-highlight: #faffbd;
+
+  /* The design system's own variables, set to these values so its rules follow. */
+  --slds-g-link-color: var(--sf-link);
+  --slds-g-link-color-hover: var(--sf-link-hover);
+  --slds-g-link-color-focus: var(--sf-link-hover);
+  --slds-g-link-color-active: var(--sf-link-hover);
+  --slds-c-card-radius-border: var(--sf-card-radius);
+  --slds-c-card-color-border: transparent;
+  --slds-c-card-shadow: none;
+  --slds-c-input-radius-border: var(--sf-input-radius);
+  --slds-c-input-color-border: var(--sf-input-border);
+  --slds-c-input-text-color: var(--sf-input-text);
+}
+
+/* The App Builder's look: another blue, 4px corners, plain button text. An .sf-area without this class inside one that
+   has it is in the normal look again. */
+.sf-area.sf-builder-look {
+  --sf-brand: var(--sf-builder-brand);
+  --sf-link: var(--sf-builder-brand);
+  --sf-title: var(--sf-neutral-10);
+  --sf-neutral-text: var(--sf-builder-brand);
+  --sf-neutral-border: var(--sf-neutral-50);
+  --sf-toolbar-button-border: var(--sf-builder-brand);
+  --sf-input-border: var(--sf-neutral-50);
+  --sf-icon-button: var(--sf-neutral-50);
+  --sf-button-weight: 400;
+  --sf-pill: 4px;
+  --sf-icon-button-radius: 4px;
+  --sf-object-icon-radius: 4px;
+  --sf-input-radius: 4px;
+  --sf-popup-radius: 4px;
+  --sf-card-radius: 4px;
+  --sf-card-border: 1px solid var(--sf-line-strong);
+}

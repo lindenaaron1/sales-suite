@@ -1,0 +1,51 @@
+{
+ "kind": "quickAction",
+ "name": "Task.NewTask",
+ "label": "New Task",
+ "body": {
+  "label": "New Task",
+  "type": "Create",
+  "targetObject": "Task",
+  "quickActionLayout": {
+   "layoutSectionStyle": "OneColumn",
+   "quickActionLayoutColumns": [
+    {
+     "quickActionLayoutItems": [
+      {
+       "field": "Subject",
+       "uiBehavior": "Required"
+      },
+      {
+       "field": "ActivityDate",
+       "uiBehavior": "Edit"
+      },
+      {
+       "field": "WhoId",
+       "uiBehavior": "Edit"
+      },
+      {
+       "field": "WhatId",
+       "uiBehavior": "Edit"
+      },
+      {
+       "field": "OwnerId",
+       "uiBehavior": "Required"
+      },
+      {
+       "field": "Status",
+       "uiBehavior": "Required"
+      },
+      {
+       "field": "Priority",
+       "uiBehavior": "Required"
+      },
+      {
+       "field": "Description",
+       "uiBehavior": "Edit"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

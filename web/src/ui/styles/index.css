@@ -1,0 +1,13 @@
+@charset "UTF-8";
+/* The build keeps every rule of this file, and of the files it brings in, inside .sf-area (build/scope-css.ts).
+   Order matters: the design system, then our values, then our rules. */
+@import '../vendor/design-system.css';
+@import './tokens.css';
+@import './base.css';
+@import './buttons.css';
+@import './forms.css';
+@import './surfaces.css';
+@import './frame.css';
+@import './data.css';
+@import './builder.css';
+@import './charts.css';

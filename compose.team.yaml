@@ -1,0 +1,147 @@
+# Sales Suite for a team, on a server of its own: the program, its database, and Caddy, which brings HTTPS.
+# The command "sales-suite" on the server starts it with the settings in /etc/sales-suite/settings (aws/sales-suite.sh).
+# Only the ports 80 and 443 are open. The program and the database are on an inner network that leads nowhere else.
+name: sales-suite
+
+services:
+  sales-suite:
+    container_name: sales-suite
+    image: sales-suite
+    restart: unless-stopped
+    depends_on:
+      database:
+        condition: service_healthy
+    environment:
+      HOST: 0.0.0.0
+      PORT: "4620"
+      DATABASE_URL: postgres://sales:${DATABASE_PASSWORD:?}@database:5432/sales
+      DATA_FOLDER: /data
+      TEAM_SERVER: "1"
+      PUBLIC_ADDRESS: https://${SITE:?}
+      # The program makes a backup here every day; the hour is on its page "Team". It says there when one didn't work.
+      BACKUP_FOLDER: /backups
+      # The zone of "today".
+      TZ: ${TZ:-UTC}
+    networks: [inside]
+    volumes:
+      - /var/lib/sales-suite/data:/data
+      - /var/backups/sales-suite:/backups
+      # A backup that is being put back.
+      - /var/lib/sales-suite/exchange:/exchange
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    stop_grace_period: 15s
+
+  database:
+    image: postgres:16
+    restart: unless-stopped
+    # Time to write everything down before it is ended.
+    stop_grace_period: 60s
+    environment:
+      POSTGRES_USER: sales
+      POSTGRES_DB: sales
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:?}
+      # The program itself says how words are sorted. The last part makes it know the capitals of every language.
+      POSTGRES_INITDB_ARGS: --encoding=UTF8 --locale=C --lc-ctype=C.UTF-8
+    networks: [inside]
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sales -d sales"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      # So that a new address makes a new container.
+      SITE: ${SITE:?} ${CERTIFICATE_PROFILE:?}
+    networks: [inside, outside]
+    ports:
+      - "80:80"
+      - "443:443"
+    configs:
+      - source: caddyfile
+        target: /etc/caddy/Caddyfile
+    volumes:
+      # The certificate and its key.
+      - certificates:/data
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    security_opt: ["no-new-privileges:true"]
+
+networks:
+  inside:
+    internal: true
+  outside:
+
+volumes:
+  database:
+  certificates:
+
+configs:
+  caddyfile:
+    content: |
+      {
+        admin off
+        persist_config off
+        auto_https disable_redirects
+        # A browser that opens a bare address names no site.
+        default_sni ${SITE}
+        # No request is ever written down, not even one that fails: an address or a header could hold a secret. What is said
+        # about certificates stays.
+        log {
+          exclude http.log http.handlers
+        }
+        servers {
+          # HTTP/3 would need one more open port.
+          protocols h1 h2
+          timeouts {
+            read_header 10s
+            read_body 5m
+            idle 2m
+          }
+        }
+      }
+
+      # Port 80 is only there for the certificate and to lead people to HTTPS.
+      http:// {
+        redir https://${SITE}{uri} temporary
+      }
+
+      https://${SITE} {
+        tls {
+          issuer acme {
+            profile ${CERTIFICATE_PROFILE}
+          }
+        }
+        header Strict-Transport-Security max-age=31536000
+        header -Server
+        # Only a program on the same computer may stop the server.
+        respond /api/shutdown 404
+        # Answers with people's data are never packed: their length could tell something.
+        @pages not path /api/*
+        encode @pages zstd gzip
+        request_body {
+          max_size 12MB
+        }
+        # Caddy tells the program the visitor's own address in X-Forwarded-For, and drops what the visitor wrote there.
+        reverse_proxy sales-suite:4620 {
+          header_up -X-Desktop-Token
+        }
+        handle_errors 502 503 504 {
+          header Retry-After 10
+          header Cache-Control no-store
+          @api path /api/*
+          handle @api {
+            header Content-Type application/json
+            respond `{"message":"Sales Suite is starting. Try again in a minute."}` 503
+          }
+          handle {
+            header Content-Type "text/html; charset=utf-8"
+            respond `<!doctype html><html lang="en"><meta charset="utf-8"><meta http-equiv="refresh" content="10"><title>Sales Suite</title><body style="font-family:sans-serif;text-align:center;margin-top:20vh"><h1>Sales Suite is starting</h1><p>This page opens it by itself in a moment.</p></body></html>` 503
+          }
+        }
+      }

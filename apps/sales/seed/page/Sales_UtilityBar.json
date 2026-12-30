@@ -1,0 +1,106 @@
+{
+ "kind": "page",
+ "name": "Sales_UtilityBar",
+ "label": "Sales Utility Bar",
+ "body": {
+  "masterLabel": "Sales Utility Bar",
+  "type": "UtilityBar",
+  "template": {
+   "name": "one:utilityBarTemplateDesktop"
+  },
+  "flexiPageRegions": [
+   {
+    "name": "utilityItems",
+    "type": "Region",
+    "itemInstances": [
+     {
+      "componentInstance": {
+       "componentName": "flexipage:recentItems",
+       "identifier": "recentItems",
+       "componentInstanceProperties": [
+        {
+         "name": "label",
+         "type": "decorator",
+         "value": "Recent Items"
+        },
+        {
+         "name": "icon",
+         "type": "decorator",
+         "value": "recent"
+        },
+        {
+         "name": "width",
+         "type": "decorator",
+         "value": "420"
+        },
+        {
+         "name": "height",
+         "type": "decorator",
+         "value": "480"
+        },
+        {
+         "name": "eager",
+         "type": "decorator",
+         "value": "false"
+        },
+        {
+         "name": "entityNames",
+         "valueList": {
+          "valueListItems": [
+           {
+            "value": "Lead"
+           },
+           {
+            "value": "Account"
+           },
+           {
+            "value": "Contact"
+           },
+           {
+            "value": "Opportunity"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     },
+     {
+      "componentInstance": {
+       "componentName": "notes:notesUtilityItem",
+       "identifier": "notes",
+       "componentInstanceProperties": [
+        {
+         "name": "label",
+         "type": "decorator",
+         "value": "Notes"
+        },
+        {
+         "name": "icon",
+         "type": "decorator",
+         "value": "note"
+        },
+        {
+         "name": "width",
+         "type": "decorator",
+         "value": "420"
+        },
+        {
+         "name": "height",
+         "type": "decorator",
+         "value": "480"
+        },
+        {
+         "name": "eager",
+         "type": "decorator",
+         "value": "false"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "active": true
+}

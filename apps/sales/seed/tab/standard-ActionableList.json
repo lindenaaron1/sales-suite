@@ -1,0 +1,10 @@
+{
+ "kind": "tab",
+ "name": "standard-ActionableList",
+ "label": "Actionable Lists",
+ "body": {
+  "label": "Actionable Lists",
+  "object": "ActionableList",
+  "icon": "standard:actions_and_buttons"
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "kind": "searchLayout",
+ "name": "Opportunity.Search",
+ "label": "Opportunity Search",
+ "body": {
+  "object": "Opportunity",
+  "searchFields": [
+   "Name",
+   "NextStep"
+  ],
+  "searchResults": {
+   "fields": [
+    "Name",
+    "Account.Name",
+    "StageName",
+    "Amount",
+    "CloseDate",
+    "Owner.Alias"
+   ]
+  },
+  "lookupDialog": {
+   "fields": [
+    "Name",
+    "Account.Name",
+    "StageName"
+   ]
+  }
+ }
+}

@@ -1,0 +1,37 @@
+.sf-chart { --sf-chart-surface: #fff; --sf-chart-ink: var(--sf-neutral-20); --sf-chart-grid: var(--sf-line); margin: 0; background: var(--sf-chart-surface); color: var(--sf-chart-ink); min-width: 0; }
+.sf-chart_dark { --sf-chart-surface: #03234d; --sf-chart-ink: #fff; --sf-chart-grid: rgba(255, 255, 255, 0.24); padding: 12px; border-radius: 12px; }
+.sf-chart-title { color: var(--sf-title); font-size: 16px; font-weight: 400; padding-bottom: 4px; }
+.sf-chart_dark .sf-chart-title { color: #fff; }
+.sf-chart-subtitle, .sf-chart-footer { color: var(--sf-weak); font-size: 12px; margin: 0; }
+.sf-chart_dark .sf-chart-subtitle, .sf-chart_dark .sf-chart-footer { color: #fff; }
+.sf-chart-body { display: flex; gap: 12px; }
+.sf-chart-body_bottom { flex-direction: column; }
+.sf-chart-plot { position: relative; flex: 1; min-width: 0; }
+.sf-chart-plot svg { display: block; font-family: var(--sf-font); overflow: visible; }
+.sf-chart text { fill: var(--sf-chart-ink); font-size: 12px; }
+.sf-chart text.sf-gauge-value { font-size: 24px; }
+.sf-chart:not(.sf-chart_dark) text.sf-axis-name { fill: var(--sf-weak); }
+.sf-grid { stroke: var(--sf-chart-grid); stroke-width: 1; shape-rendering: crispEdges; }
+.sf-axis { stroke: var(--sf-neutral-60); stroke-width: 1; shape-rendering: crispEdges; }
+.sf-reference { stroke: var(--sf-weak); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.sf-needle { fill: var(--sf-chart-ink); }
+.sf-mark { outline: 0; }
+.sf-mark_press { cursor: pointer; }
+.sf-mark:hover { opacity: 0.85; }
+.sf-mark:focus-visible { stroke: var(--sf-blue-40); stroke-width: 2; }
+.sf-chart-legend { flex: none; display: flex; flex-direction: column; gap: 4px; max-width: 160px; max-height: 240px; overflow-y: auto; margin: 0; padding: 0; list-style: none; font-size: 12px; }
+.sf-chart-body_bottom .sf-chart-legend { flex-direction: row; flex-wrap: wrap; max-width: none; column-gap: 12px; }
+.sf-chart-legend li { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.sf-chart-legend-title { font-weight: 600; }
+.sf-chart-legend i, .sf-chart-tip i { flex: none; width: 10px; height: 10px; border-radius: 50%; }
+.sf-chart-tip { position: absolute; z-index: 5; pointer-events: none; min-width: 120px; max-width: 260px; padding: 8px 12px; background: #fff; color: var(--sf-value); border: 1px solid var(--sf-line); border-radius: 8px; box-shadow: var(--sf-popup-shadow); font-size: 12px; }
+.sf-chart-tip div { display: flex; align-items: center; gap: 6px; }
+.sf-chart-tip b { margin-left: auto; padding-left: 12px; font-weight: 600; }
+.sf-chart-empty { display: flex; align-items: center; justify-content: center; color: var(--sf-weak); }
+.sf-chart-table { max-height: 320px; overflow: auto; }
+.sf-chart-table table { width: 100%; font-size: 12px; }
+.sf-chart-table th, .sf-chart-table td { padding: 4px 8px; text-align: left; border-bottom: 1px solid var(--sf-chart-grid); }
+.sf-chart-table td { text-align: right; }
+.sf-metric { display: flex; align-items: center; justify-content: center; }
+.sf-metric-value { border: 0; background: transparent; padding: 0; color: var(--sf-title); font-size: 56px; line-height: 1.2; }
+button.sf-metric-value { cursor: pointer; }

@@ -1,0 +1,31 @@
+{
+ "kind": "setting",
+ "name": "List_Settings_Account",
+ "label": "List view settings: Account",
+ "body": {
+  "object": "Account",
+  "description": "How the lists of this object start out: the display, the board, the charts and the Intelligence View.",
+  "display": "table",
+  "kanban": null,
+  "charts": null,
+  "pickColumns": [
+   "Name",
+   "BillingCity",
+   "Phone",
+   "Website"
+  ],
+  "intelligence": {
+   "columns": [
+    "Type",
+    "Industry",
+    "Phone"
+   ],
+   "editable": [],
+   "filterFields": [
+    "Type",
+    "Industry"
+   ],
+   "idleDays": 30
+  }
+ }
+}

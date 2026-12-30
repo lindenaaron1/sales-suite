@@ -1,0 +1,12 @@
+{
+ "kind": "pageAssignment",
+ "name": "Sales.Contact",
+ "label": "Sales: Contact",
+ "body": {
+  "app": "Sales",
+  "actionName": "View",
+  "pageOrSobjectType": "Contact",
+  "formFactor": "Large",
+  "page": "Contact_Record_Page"
+ }
+}

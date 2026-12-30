@@ -1,0 +1,18 @@
+{
+ "kind": "reportType",
+ "name": "LeadActivity",
+ "label": "Leads with Tasks",
+ "body": {
+  "label": "Leads with Tasks",
+  "category": "Leads",
+  "baseObject": "Task",
+  "deployed": true,
+  "joins": [
+   {
+    "relationship": "Who",
+    "object": "Lead",
+    "required": true
+   }
+  ]
+ }
+}

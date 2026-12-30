@@ -1,0 +1,16 @@
+{
+ "kind": "listView",
+ "name": "Topic.AllTopics",
+ "label": "All Topics",
+ "body": {
+  "label": "All Topics",
+  "filterScope": "Everything",
+  "columns": [
+   "Name",
+   "CreatedDate"
+  ],
+  "filters": [],
+  "sortField": "Name",
+  "sortOrder": "Asc"
+ }
+}

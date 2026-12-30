@@ -1,0 +1,12 @@
+{
+ "kind": "pageAssignment",
+ "name": "Sales.Event",
+ "label": "Sales: Event",
+ "body": {
+  "app": "Sales",
+  "actionName": "View",
+  "pageOrSobjectType": "Event",
+  "formFactor": "Large",
+  "page": "Event_Record_Page"
+ }
+}

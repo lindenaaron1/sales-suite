@@ -1,0 +1,18 @@
+{
+ "kind": "object",
+ "name": "FeedComment",
+ "label": "Comment",
+ "body": {
+  "label": "Comment",
+  "pluralLabel": "Comments",
+  "keyPrefix": "0D7",
+  "nameField": {
+   "label": "Comment",
+   "type": "Text",
+   "required": false
+  },
+  "icon": "standard:feed",
+  "enableSearch": false,
+  "hasOwner": false
+ }
+}

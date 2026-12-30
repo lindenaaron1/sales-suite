@@ -1,0 +1,11 @@
+**/node_modules
+**/dist
+**/test-results
+**/playwright-report
+.git
+.github
+.env*
+desktop
+aws
+docs
+*.log

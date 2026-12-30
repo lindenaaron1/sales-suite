@@ -1,0 +1,21 @@
+{
+ "kind": "object",
+ "name": "Lead",
+ "label": "Lead",
+ "body": {
+  "label": "Lead",
+  "pluralLabel": "Leads",
+  "keyPrefix": "00Q",
+  "nameField": {
+   "label": "Name",
+   "type": "PersonName",
+   "name": "Name"
+  },
+  "icon": "standard:lead",
+  "enableActivities": true,
+  "enableHistory": true,
+  "enableFeeds": true,
+  "compactLayoutAssignment": "Highlights",
+  "layoutAssignment": "Lead Layout"
+ }
+}

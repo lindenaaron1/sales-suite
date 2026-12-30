@@ -1,0 +1,12 @@
+{
+ "kind": "pageAssignment",
+ "name": "Sales.Lead",
+ "label": "Sales: Lead",
+ "body": {
+  "app": "Sales",
+  "actionName": "View",
+  "pageOrSobjectType": "Lead",
+  "formFactor": "Large",
+  "page": "Lead_Record_Page"
+ }
+}

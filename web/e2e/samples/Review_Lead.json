@@ -1,0 +1,904 @@
+{
+ "kind": "flow",
+ "name": "Review_Lead",
+ "label": "Review a lead",
+ "body": {
+  "apiVersion": 62,
+  "assignments": [
+   {
+    "assignmentItems": [
+     {
+      "assignToReference": "varTalk",
+      "operator": "Assign",
+      "value": {
+       "elementReference": "Talk_When"
+      }
+     }
+    ],
+    "connector": {
+     "targetReference": "Dec_Pending"
+    },
+    "label": "Set Time",
+    "locationX": 450,
+    "locationY": 850,
+    "name": "Asg_Talk"
+   },
+   {
+    "assignmentItems": [
+     {
+      "assignToReference": "varRetry",
+      "operator": "Assign",
+      "value": {
+       "elementReference": "fRetry"
+      }
+     }
+    ],
+    "connector": {
+     "targetReference": "Dec_Pending"
+    },
+    "label": "Set Retry",
+    "locationX": 700,
+    "locationY": 850,
+    "name": "Asg_Retry"
+   }
+  ],
+  "choices": [
+   {
+    "choiceText": "No answer",
+    "dataType": "String",
+    "name": "ch0",
+    "value": {
+     "stringValue": "No answer"
+    }
+   },
+   {
+    "choiceText": "Wants to talk later",
+    "dataType": "String",
+    "name": "ch1",
+    "value": {
+     "stringValue": "Wants to talk later"
+    }
+   },
+   {
+    "choiceText": "Interested",
+    "dataType": "String",
+    "name": "ch2",
+    "value": {
+     "stringValue": "Interested"
+    }
+   },
+   {
+    "choiceText": "Wrong contact",
+    "dataType": "String",
+    "name": "ch3",
+    "value": {
+     "stringValue": "Wrong contact"
+    }
+   },
+   {
+    "choiceText": "Not interested",
+    "dataType": "String",
+    "name": "ch4",
+    "value": {
+     "stringValue": "Not interested"
+    }
+   }
+  ],
+  "decisions": [
+   {
+    "defaultConnector": {
+     "targetReference": "Upd_Lead"
+    },
+    "defaultConnectorLabel": "No",
+    "label": "Follow-up Needed",
+    "locationX": 200,
+    "locationY": 850,
+    "name": "Dec_FollowUp",
+    "rules": [
+     {
+      "conditionLogic": "and",
+      "conditions": [
+       {
+        "leftValueReference": "Result",
+        "operator": "EqualTo",
+        "rightValue": {
+         "stringValue": "No answer"
+        }
+       }
+      ],
+      "connector": {
+       "targetReference": "Create_FollowUp"
+      },
+      "label": "Need Follow-up",
+      "name": "Need_FollowUp"
+     }
+    ]
+   },
+   {
+    "defaultConnector": {
+     "targetReference": "Screen_Done"
+    },
+    "defaultConnectorLabel": "No",
+    "label": "Create Opportunity",
+    "locationX": 450,
+    "locationY": 1150,
+    "name": "Dec_Opp",
+    "rules": [
+     {
+      "conditionLogic": "and",
+      "conditions": [
+       {
+        "leftValueReference": "Result",
+        "operator": "EqualTo",
+        "rightValue": {
+         "stringValue": "Interested"
+        }
+       },
+       {
+        "leftValueReference": "Create_Opp",
+        "operator": "EqualTo",
+        "rightValue": {
+         "booleanValue": true
+        }
+       },
+       {
+        "leftValueReference": "fClosed",
+        "operator": "EqualTo",
+        "rightValue": {
+         "booleanValue": false
+        }
+       }
+      ],
+      "connector": {
+       "targetReference": "Create_Opp_Rec"
+      },
+      "label": "Make Opportunity",
+      "name": "Make_Opp"
+     }
+    ]
+   },
+   {
+    "defaultConnector": {
+     "targetReference": "Create_Task"
+    },
+    "defaultConnectorLabel": "No open task",
+    "label": "Has Open Task",
+    "locationX": 950,
+    "locationY": 700,
+    "name": "Dec_Pending",
+    "rules": [
+     {
+      "conditionLogic": "and",
+      "conditions": [
+       {
+        "leftValueReference": "Get_Open_Task",
+        "operator": "IsNull",
+        "rightValue": {
+         "booleanValue": false
+        }
+       }
+      ],
+      "connector": {
+       "targetReference": "Upd_Task"
+      },
+      "label": "Has Open Task",
+      "name": "Has_Pending"
+     }
+    ]
+   },
+   {
+    "defaultConnector": {
+     "targetReference": "Dec_Pending"
+    },
+    "defaultConnectorLabel": "Other",
+    "label": "Result Type",
+    "locationX": 700,
+    "locationY": 700,
+    "name": "Dec_Result",
+    "rules": [
+     {
+      "conditionLogic": "and",
+      "conditions": [
+       {
+        "leftValueReference": "Result",
+        "operator": "EqualTo",
+        "rightValue": {
+         "stringValue": "Wants to talk later"
+        }
+       }
+      ],
+      "connector": {
+       "targetReference": "Asg_Talk"
+      },
+      "label": "Later",
+      "name": "Later"
+     },
+     {
+      "conditionLogic": "and",
+      "conditions": [
+       {
+        "leftValueReference": "Result",
+        "operator": "EqualTo",
+        "rightValue": {
+         "stringValue": "No answer"
+        }
+       }
+      ],
+      "connector": {
+       "targetReference": "Asg_Retry"
+      },
+      "label": "No Answer",
+      "name": "No_Answer"
+     }
+    ]
+   },
+   {
+    "defaultConnector": {
+     "targetReference": "Dec_Result"
+    },
+    "defaultConnectorLabel": "OK",
+    "label": "Valid",
+    "locationX": 450,
+    "locationY": 700,
+    "name": "Dec_Valid",
+    "rules": [
+     {
+      "conditionLogic": "and",
+      "conditions": [
+       {
+        "leftValueReference": "fTimeBad",
+        "operator": "EqualTo",
+        "rightValue": {
+         "booleanValue": true
+        }
+       }
+      ],
+      "connector": {
+       "targetReference": "Screen_Fix"
+      },
+      "label": "Time Is Missing",
+      "name": "Time_Bad"
+     }
+    ]
+   }
+  ],
+  "description": "Asks how a talk with a lead went, keeps it as a task, plans the next step and can make an opportunity.",
+  "environments": [
+   "Default"
+  ],
+  "formulas": [
+   {
+    "dataType": "Boolean",
+    "expression": "{!Result}=\"Not interested\"",
+    "name": "fClosed"
+   },
+   {
+    "dataType": "Boolean",
+    "expression": "AND({!Result}=\"Wants to talk later\",OR(ISBLANK({!Talk_When}),{!Talk_When}<NOW()))",
+    "name": "fTimeBad"
+   },
+   {
+    "dataType": "String",
+    "expression": "IF({!fClosed},\"Unqualified\",IF({!Result}=\"Interested\",\"Contacted\",TEXT({!Get_Lead.Status})))",
+    "name": "fNewStatus"
+   },
+   {
+    "dataType": "Date",
+    "expression": "TODAY()+30",
+    "name": "fOppClose"
+   },
+   {
+    "dataType": "Date",
+    "expression": "TODAY()+7",
+    "name": "fOppFollowUp"
+   },
+   {
+    "dataType": "String",
+    "expression": "LEFT(BLANKVALUE({!Get_Lead.Company},\"Opportunity\"),120)",
+    "name": "fOppName"
+   },
+   {
+    "dataType": "String",
+    "expression": "IF(ISBLANK({!varOppId}),\"\",\" An opportunity was made, with a task in 7 days.\")",
+    "name": "fOppNote"
+   },
+   {
+    "dataType": "String",
+    "expression": "LEFT(\"Follow up: \"&BLANKVALUE({!Get_Lead.Company},\"Opportunity\"),255)",
+    "name": "fOppTaskSubject"
+   },
+   {
+    "dataType": "String",
+    "expression": "IF(ISBLANK({!Get_Open_Task.Id}),\"\",\"There is an open task for this lead.\")",
+    "name": "fTaskNote"
+   },
+   {
+    "dataType": "Date",
+    "expression": "TODAY()+2",
+    "name": "fRetry"
+   },
+   {
+    "dataType": "String",
+    "expression": "\"Talk: \"&{!Result}",
+    "name": "fSubject"
+   },
+   {
+    "dataType": "Date",
+    "expression": "TODAY()",
+    "name": "fToday"
+   }
+  ],
+  "interviewLabel": "Review a lead {!$Flow.CurrentDateTime}",
+  "label": "Review a lead",
+  "processType": "Flow",
+  "recordCreates": [
+   {
+    "connector": {
+     "targetReference": "Close_Retries"
+    },
+    "inputAssignments": [
+     {
+      "field": "ActivityDate",
+      "value": {
+       "elementReference": "fToday"
+      }
+     },
+     {
+      "field": "Description",
+      "value": {
+       "elementReference": "Notes"
+      }
+     },
+     {
+      "field": "OwnerId",
+      "value": {
+       "elementReference": "$User.Id"
+      }
+     },
+     {
+      "field": "Priority",
+      "value": {
+       "stringValue": "Normal"
+      }
+     },
+     {
+      "field": "Status",
+      "value": {
+       "stringValue": "Completed"
+      }
+     },
+     {
+      "field": "Subject",
+      "value": {
+       "elementReference": "fSubject"
+      }
+     },
+     {
+      "field": "WhoId",
+      "value": {
+       "elementReference": "recordId"
+      }
+     }
+    ],
+    "label": "Create Task With Result",
+    "locationX": 700,
+    "locationY": 1000,
+    "name": "Create_Task",
+    "object": "Task",
+    "storeOutputAutomatically": true
+   },
+   {
+    "connector": {
+     "targetReference": "Upd_Lead"
+    },
+    "inputAssignments": [
+     {
+      "field": "ActivityDate",
+      "value": {
+       "elementReference": "fRetry"
+      }
+     },
+     {
+      "field": "OwnerId",
+      "value": {
+       "elementReference": "$User.Id"
+      }
+     },
+     {
+      "field": "Priority",
+      "value": {
+       "stringValue": "Normal"
+      }
+     },
+     {
+      "field": "Status",
+      "value": {
+       "stringValue": "Not Started"
+      }
+     },
+     {
+      "field": "Subject",
+      "value": {
+       "stringValue": "Try again"
+      }
+     },
+     {
+      "field": "WhoId",
+      "value": {
+       "elementReference": "recordId"
+      }
+     }
+    ],
+    "label": "Create Retry Task",
+    "locationX": 950,
+    "locationY": 1000,
+    "name": "Create_FollowUp",
+    "object": "Task",
+    "storeOutputAutomatically": true
+   },
+   {
+    "assignRecordIdToReference": "varOppId",
+    "connector": {
+     "targetReference": "Create_Opp_Task"
+    },
+    "inputAssignments": [
+     {
+      "field": "CloseDate",
+      "value": {
+       "elementReference": "fOppClose"
+      }
+     },
+     {
+      "field": "Name",
+      "value": {
+       "elementReference": "fOppName"
+      }
+     },
+     {
+      "field": "OwnerId",
+      "value": {
+       "elementReference": "$User.Id"
+      }
+     },
+     {
+      "field": "StageName",
+      "value": {
+       "stringValue": "Prospecting"
+      }
+     }
+    ],
+    "label": "Create Opportunity Record",
+    "locationX": 700,
+    "locationY": 1150,
+    "name": "Create_Opp_Rec",
+    "object": "Opportunity"
+   },
+   {
+    "connector": {
+     "targetReference": "Mark_Hot"
+    },
+    "inputAssignments": [
+     {
+      "field": "ActivityDate",
+      "value": {
+       "elementReference": "fOppFollowUp"
+      }
+     },
+     {
+      "field": "OwnerId",
+      "value": {
+       "elementReference": "$User.Id"
+      }
+     },
+     {
+      "field": "Priority",
+      "value": {
+       "stringValue": "Normal"
+      }
+     },
+     {
+      "field": "Status",
+      "value": {
+       "stringValue": "Not Started"
+      }
+     },
+     {
+      "field": "Subject",
+      "value": {
+       "elementReference": "fOppTaskSubject"
+      }
+     },
+     {
+      "field": "WhatId",
+      "value": {
+       "elementReference": "varOppId"
+      }
+     }
+    ],
+    "label": "Create Opportunity Follow-up",
+    "locationX": 950,
+    "locationY": 1150,
+    "name": "Create_Opp_Task",
+    "object": "Task",
+    "storeOutputAutomatically": true
+   }
+  ],
+  "recordLookups": [
+   {
+    "assignNullValuesIfNoRecordsFound": false,
+    "connector": {
+     "targetReference": "Get_Open_Task"
+    },
+    "filterLogic": "and",
+    "filters": [
+     {
+      "field": "Id",
+      "operator": "EqualTo",
+      "value": {
+       "elementReference": "recordId"
+      }
+     }
+    ],
+    "getFirstRecordOnly": true,
+    "label": "Get Lead",
+    "locationX": 200,
+    "locationY": 550,
+    "name": "Get_Lead",
+    "object": "Lead",
+    "storeOutputAutomatically": true
+   },
+   {
+    "assignNullValuesIfNoRecordsFound": true,
+    "connector": {
+     "targetReference": "Screen_Result"
+    },
+    "filterLogic": "and",
+    "filters": [
+     {
+      "field": "WhoId",
+      "operator": "EqualTo",
+      "value": {
+       "elementReference": "recordId"
+      }
+     },
+     {
+      "field": "Status",
+      "operator": "NotEqualTo",
+      "value": {
+       "stringValue": "Completed"
+      }
+     }
+    ],
+    "getFirstRecordOnly": true,
+    "label": "Get Open Task",
+    "locationX": 450,
+    "locationY": 550,
+    "name": "Get_Open_Task",
+    "object": "Task",
+    "sortField": "CreatedDate",
+    "sortOrder": "Desc",
+    "storeOutputAutomatically": true
+   }
+  ],
+  "recordUpdates": [
+   {
+    "connector": {
+     "targetReference": "Dec_FollowUp"
+    },
+    "filterLogic": "and",
+    "filters": [
+     {
+      "field": "WhoId",
+      "operator": "EqualTo",
+      "value": {
+       "elementReference": "recordId"
+      }
+     },
+     {
+      "field": "Subject",
+      "operator": "EqualTo",
+      "value": {
+       "stringValue": "Try again"
+      }
+     },
+     {
+      "field": "Status",
+      "operator": "NotEqualTo",
+      "value": {
+       "stringValue": "Completed"
+      }
+     }
+    ],
+    "inputAssignments": [
+     {
+      "field": "Status",
+      "value": {
+       "stringValue": "Completed"
+      }
+     }
+    ],
+    "label": "Close Old Tasks",
+    "locationX": 200,
+    "locationY": 1000,
+    "name": "Close_Retries",
+    "object": "Task"
+   },
+   {
+    "connector": {
+     "targetReference": "Screen_Done"
+    },
+    "filterLogic": "and",
+    "filters": [
+     {
+      "field": "Id",
+      "operator": "EqualTo",
+      "value": {
+       "elementReference": "recordId"
+      }
+     }
+    ],
+    "inputAssignments": [
+     {
+      "field": "Rating",
+      "value": {
+       "stringValue": "Hot"
+      }
+     }
+    ],
+    "label": "Mark Lead As Hot",
+    "locationX": 1200,
+    "locationY": 1150,
+    "name": "Mark_Hot",
+    "object": "Lead"
+   },
+   {
+    "connector": {
+     "targetReference": "Close_Retries"
+    },
+    "filterLogic": "and",
+    "filters": [
+     {
+      "field": "Id",
+      "operator": "EqualTo",
+      "value": {
+       "elementReference": "Get_Open_Task.Id"
+      }
+     }
+    ],
+    "inputAssignments": [
+     {
+      "field": "Description",
+      "value": {
+       "elementReference": "Notes"
+      }
+     },
+     {
+      "field": "Status",
+      "value": {
+       "stringValue": "Completed"
+      }
+     },
+     {
+      "field": "Subject",
+      "value": {
+       "elementReference": "fSubject"
+      }
+     }
+    ],
+    "label": "Save Result On Task",
+    "locationX": 950,
+    "locationY": 850,
+    "name": "Upd_Task",
+    "object": "Task"
+   },
+   {
+    "connector": {
+     "targetReference": "Dec_Opp"
+    },
+    "filterLogic": "and",
+    "filters": [
+     {
+      "field": "Id",
+      "operator": "EqualTo",
+      "value": {
+       "elementReference": "recordId"
+      }
+     }
+    ],
+    "inputAssignments": [
+     {
+      "field": "Status",
+      "value": {
+       "elementReference": "fNewStatus"
+      }
+     },
+     {
+      "field": "Description",
+      "value": {
+       "elementReference": "Notes"
+      }
+     }
+    ],
+    "label": "Update Lead",
+    "locationX": 450,
+    "locationY": 1000,
+    "name": "Upd_Lead",
+    "object": "Lead"
+   }
+  ],
+  "screens": [
+   {
+    "allowBack": false,
+    "allowFinish": true,
+    "allowPause": false,
+    "fields": [
+     {
+      "fieldText": "<p><b>Saved.</b> Result: {!Result}. Status: {!fNewStatus}.{!fOppNote}</p>",
+      "fieldType": "DisplayText",
+      "name": "Done_Text"
+     }
+    ],
+    "label": "Saved",
+    "locationX": 200,
+    "locationY": 700,
+    "name": "Screen_Done",
+    "showFooter": true,
+    "showHeader": true
+   },
+   {
+    "allowBack": false,
+    "allowFinish": true,
+    "allowPause": false,
+    "connector": {
+     "targetReference": "Screen_Result"
+    },
+    "fields": [
+     {
+      "fieldText": "<p><b>Choose a date and time in the future.</b> Nothing was saved yet.</p>",
+      "fieldType": "DisplayText",
+      "name": "Fix_Text"
+     }
+    ],
+    "label": "A time is needed",
+    "locationX": 950,
+    "locationY": 550,
+    "name": "Screen_Fix",
+    "showFooter": true,
+    "showHeader": true
+   },
+   {
+    "allowBack": false,
+    "allowFinish": true,
+    "allowPause": false,
+    "connector": {
+     "targetReference": "Dec_Valid"
+    },
+    "fields": [
+     {
+      "fieldText": "<p><b>{!Get_Lead.Company}</b></p><p>{!fTaskNote}</p>",
+      "fieldType": "DisplayText",
+      "name": "Hdr"
+     },
+     {
+      "choiceReferences": [
+       "ch0",
+       "ch1",
+       "ch2",
+       "ch3",
+       "ch4"
+      ],
+      "dataType": "String",
+      "fieldText": "Result",
+      "fieldType": "RadioButtons",
+      "isRequired": true,
+      "name": "Result"
+     },
+     {
+      "dataType": "DateTime",
+      "fieldText": "When do you talk again?",
+      "fieldType": "InputField",
+      "isRequired": false,
+      "name": "Talk_When",
+      "visibilityRule": {
+       "conditionLogic": "and",
+       "conditions": [
+        {
+         "leftValueReference": "Result",
+         "operator": "EqualTo",
+         "rightValue": {
+          "stringValue": "Wants to talk later"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "dataType": "Boolean",
+      "fieldText": "Make an opportunity",
+      "fieldType": "InputField",
+      "helpText": "<p>Makes an opportunity, with a task in 7 days.</p>",
+      "isRequired": true,
+      "name": "Create_Opp",
+      "visibilityRule": {
+       "conditionLogic": "and",
+       "conditions": [
+        {
+         "leftValueReference": "Result",
+         "operator": "EqualTo",
+         "rightValue": {
+          "stringValue": "Interested"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "fieldText": "Notes",
+      "fieldType": "LargeTextArea",
+      "isRequired": false,
+      "name": "Notes"
+     }
+    ],
+    "label": "How did it go?",
+    "locationX": 700,
+    "locationY": 550,
+    "name": "Screen_Result",
+    "showFooter": true,
+    "showHeader": true
+   }
+  ],
+  "start": {
+   "connector": {
+    "targetReference": "Get_Lead"
+   },
+   "locationX": 50,
+   "locationY": 0
+  },
+  "status": "Active",
+  "variables": [
+   {
+    "dataType": "String",
+    "isCollection": false,
+    "isInput": true,
+    "isOutput": false,
+    "name": "recordId"
+   },
+   {
+    "dataType": "DateTime",
+    "isCollection": false,
+    "isInput": false,
+    "isOutput": false,
+    "name": "varTalk"
+   },
+   {
+    "dataType": "String",
+    "isCollection": false,
+    "isInput": false,
+    "isOutput": false,
+    "name": "varOppId"
+   },
+   {
+    "dataType": "Date",
+    "isCollection": false,
+    "isInput": false,
+    "isOutput": false,
+    "name": "varRetry"
+   }
+  ]
+ },
+ "active": true,
+ "lockedParts": [
+  {
+   "path": "choices[name=ch4]",
+   "reason": "This rule is part of the example and is fixed."
+  },
+  {
+   "path": "screens[name=Screen_Result].fields[name=Result].choiceReferences",
+   "reason": "This rule is part of the example and is fixed."
+  },
+  {
+   "path": "formulas[name=fClosed]",
+   "reason": "This rule is part of the example and is fixed."
+  }
+ ]
+}

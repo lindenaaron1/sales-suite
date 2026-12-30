@@ -1,0 +1,21 @@
+{
+ "kind": "listView",
+ "name": "Campaign.AllCampaigns",
+ "label": "All Campaigns",
+ "body": {
+  "label": "All Campaigns",
+  "filterScope": "Everything",
+  "columns": [
+   "Name",
+   "Type",
+   "Status",
+   "StartDate",
+   "EndDate",
+   "NumberOfResponses",
+   "Owner.Alias"
+  ],
+  "filters": [],
+  "sortField": "Name",
+  "sortOrder": "Asc"
+ }
+}

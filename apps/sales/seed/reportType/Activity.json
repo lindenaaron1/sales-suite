@@ -1,0 +1,11 @@
+{
+ "kind": "reportType",
+ "name": "Activity",
+ "label": "Tasks",
+ "body": {
+  "label": "Tasks",
+  "category": "Activities",
+  "baseObject": "Task",
+  "deployed": true
+ }
+}

@@ -1,0 +1,55 @@
+# Sales Suite with its database. Start: docker compose up -d --build   Open: http://127.0.0.1:4620
+# Only this computer can reach it. The records are in the volume "database", files and the key of encrypted fields in "data".
+name: sales-suite
+
+services:
+  sales-suite:
+    container_name: sales-suite
+    image: sales-suite
+    build: .
+    restart: unless-stopped
+    depends_on:
+      database:
+        condition: service_healthy
+    environment:
+      HOST: 0.0.0.0
+      PORT: "4620"
+      DATABASE_URL: postgres://sales:${DATABASE_PASSWORD:-sales-suite}@database:5432/sales
+      DATA_FOLDER: /data
+      # The program makes a backup here every day, and 14 stay (aws/backup.sh).
+      BACKUP_FOLDER: /backups
+      # The zone of "today". Empty: UTC. Set it in a file .env beside this one, for example TZ=America/New_York
+      TZ:
+    ports:
+      # The program answers only at the port it knows. For another one, change PORT above and both numbers here.
+      - "127.0.0.1:4620:4620"
+    volumes:
+      - data:/data
+      - ${BACKUPS:-backups}:/backups
+    stop_grace_period: 15s
+
+  database:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: sales
+      POSTGRES_DB: sales
+      # Nothing outside these two containers can reach the database. Set DATABASE_PASSWORD before the first start for one of your own.
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:-sales-suite}
+      # The program itself says how words are sorted. The last part makes it know the capitals of every language.
+      POSTGRES_INITDB_ARGS: --encoding=UTF8 --locale=C --lc-ctype=C.UTF-8
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sales -d sales"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    # Enough to write everything down before it ends.
+    stop_grace_period: 60s
+
+volumes:
+  data:
+  # Used when .env names no folder for them.
+  backups:
+  database:

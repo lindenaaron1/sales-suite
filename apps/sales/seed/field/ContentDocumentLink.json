@@ -1,0 +1,50 @@
+[
+ {
+  "kind": "field",
+  "name": "ContentDocumentLink.ContentDocumentId",
+  "label": "File",
+  "body": {
+   "fullName": "ContentDocumentId",
+   "label": "File",
+   "custom": false,
+   "type": "Lookup",
+   "referenceTo": "ContentDocument",
+   "required": true,
+   "deleteConstraint": "Cascade"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "ContentDocumentLink.LinkedEntityId",
+  "label": "Record",
+  "body": {
+   "fullName": "LinkedEntityId",
+   "label": "Record",
+   "custom": false,
+   "type": "Lookup",
+   "referenceTo": [
+    "Lead",
+    "Contact",
+    "Opportunity",
+    "Account",
+    "Campaign",
+    "Task",
+    "Event"
+   ],
+   "required": true,
+   "deleteConstraint": "Cascade"
+  }
+ },
+ {
+  "kind": "field",
+  "name": "ContentDocumentLink.ShareType",
+  "label": "Share Type",
+  "body": {
+   "fullName": "ShareType",
+   "label": "Share Type",
+   "custom": false,
+   "type": "Text",
+   "length": 1
+  }
+ }
+]

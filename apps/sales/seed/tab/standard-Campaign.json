@@ -1,0 +1,10 @@
+{
+ "kind": "tab",
+ "name": "standard-Campaign",
+ "label": "Campaigns",
+ "body": {
+  "label": "Campaigns",
+  "object": "Campaign",
+  "icon": "standard:campaign"
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "kind": "reportType",
+ "name": "CampaignList",
+ "label": "Campaigns",
+ "body": {
+  "label": "Campaigns",
+  "category": "Campaigns",
+  "baseObject": "Campaign",
+  "deployed": true
+ }
+}

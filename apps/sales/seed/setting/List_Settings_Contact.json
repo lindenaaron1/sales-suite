@@ -1,0 +1,33 @@
+{
+ "kind": "setting",
+ "name": "List_Settings_Contact",
+ "label": "List view settings: Contact",
+ "body": {
+  "object": "Contact",
+  "description": "How the lists of this object start out: the display, the board, the charts and the Intelligence View.",
+  "display": "table",
+  "kanban": null,
+  "charts": null,
+  "pickColumns": [
+   "Name",
+   "AccountId",
+   "Title",
+   "Phone",
+   "Email"
+  ],
+  "intelligence": {
+   "columns": [
+    "Title",
+    "AccountId",
+    "LeadSource"
+   ],
+   "editable": [
+    "LeadSource"
+   ],
+   "filterFields": [
+    "LeadSource"
+   ],
+   "idleDays": 30
+  }
+ }
+}

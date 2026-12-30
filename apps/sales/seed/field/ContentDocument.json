@@ -1,0 +1,64 @@
+[
+ {
+  "kind": "field",
+  "name": "ContentDocument.Description",
+  "label": "Description",
+  "body": {
+   "fullName": "Description",
+   "label": "Description",
+   "custom": false,
+   "type": "LongTextArea",
+   "length": 1000,
+   "visibleLines": 4
+  }
+ },
+ {
+  "kind": "field",
+  "name": "ContentDocument.FileExtension",
+  "label": "File Extension",
+  "body": {
+   "fullName": "FileExtension",
+   "label": "File Extension",
+   "custom": false,
+   "type": "Text",
+   "length": 40
+  }
+ },
+ {
+  "kind": "field",
+  "name": "ContentDocument.FileType",
+  "label": "File Type",
+  "body": {
+   "fullName": "FileType",
+   "label": "File Type",
+   "custom": false,
+   "type": "Text",
+   "length": 20
+  }
+ },
+ {
+  "kind": "field",
+  "name": "ContentDocument.ContentSize",
+  "label": "Size",
+  "body": {
+   "fullName": "ContentSize",
+   "label": "Size",
+   "custom": false,
+   "type": "Number",
+   "precision": 12,
+   "scale": 0
+  }
+ },
+ {
+  "kind": "field",
+  "name": "ContentDocument.LatestPublishedVersionId",
+  "label": "Latest Version",
+  "body": {
+   "fullName": "LatestPublishedVersionId",
+   "label": "Latest Version",
+   "custom": false,
+   "type": "Lookup",
+   "referenceTo": "ContentVersion"
+  }
+ }
+]

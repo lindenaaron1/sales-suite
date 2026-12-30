@@ -1,0 +1,19 @@
+{
+ "kind": "object",
+ "name": "EmailMessage",
+ "label": "Email Message",
+ "body": {
+  "label": "Email Message",
+  "pluralLabel": "Email Messages",
+  "keyPrefix": "02s",
+  "nameField": {
+   "label": "Subject",
+   "type": "Text",
+   "length": 255,
+   "name": "Subject",
+   "required": false
+  },
+  "icon": "standard:email",
+  "enableSearch": false
+ }
+}

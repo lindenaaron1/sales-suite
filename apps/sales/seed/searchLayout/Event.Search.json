@@ -1,0 +1,26 @@
+{
+ "kind": "searchLayout",
+ "name": "Event.Search",
+ "label": "Event Search",
+ "body": {
+  "object": "Event",
+  "searchFields": [
+   "Subject",
+   "Location"
+  ],
+  "searchResults": {
+   "fields": [
+    "Subject",
+    "Who.Name",
+    "StartDateTime",
+    "Owner.Alias"
+   ]
+  },
+  "lookupDialog": {
+   "fields": [
+    "Subject",
+    "StartDateTime"
+   ]
+  }
+ }
+}

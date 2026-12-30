@@ -1,0 +1,12 @@
+{
+ "kind": "pageAssignment",
+ "name": "Sales.Campaign",
+ "label": "Sales: Campaign",
+ "body": {
+  "app": "Sales",
+  "actionName": "View",
+  "pageOrSobjectType": "Campaign",
+  "formFactor": "Large",
+  "page": "Campaign_Record_Page"
+ }
+}

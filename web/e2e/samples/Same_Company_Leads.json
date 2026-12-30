@@ -1,0 +1,293 @@
+{
+ "kind": "flow",
+ "name": "Same_Company_Leads",
+ "label": "Leads of one company",
+ "body": {
+  "apiVersion": 62,
+  "assignments": [
+   {
+    "assignmentItems": [
+     {
+      "assignToReference": "vTask.WhoId",
+      "operator": "Assign",
+      "value": {
+       "elementReference": "Loop_Leads.Id"
+      }
+     },
+     {
+      "assignToReference": "vTask.OwnerId",
+      "operator": "Assign",
+      "value": {
+       "elementReference": "Loop_Leads.OwnerId"
+      }
+     },
+     {
+      "assignToReference": "vTask.Subject",
+      "operator": "Assign",
+      "value": {
+       "stringValue": "Another lead of this company was closed"
+      }
+     },
+     {
+      "assignToReference": "vTask.Status",
+      "operator": "Assign",
+      "value": {
+       "stringValue": "Completed"
+      }
+     },
+     {
+      "assignToReference": "vTask.ActivityDate",
+      "operator": "Assign",
+      "value": {
+       "elementReference": "fToday"
+      }
+     },
+     {
+      "assignToReference": "vTask.Description",
+      "operator": "Assign",
+      "value": {
+       "elementReference": "fDesc"
+      }
+     },
+     {
+      "assignToReference": "vTasks",
+      "operator": "Add",
+      "value": {
+       "elementReference": "vTask"
+      }
+     }
+    ],
+    "connector": {
+     "targetReference": "Loop_Leads"
+    },
+    "label": "Build Task",
+    "locationX": 200,
+    "locationY": 300,
+    "name": "Build_Task"
+   }
+  ],
+  "decisions": [
+   {
+    "defaultConnectorLabel": "None",
+    "label": "Any found",
+    "locationX": 700,
+    "locationY": 150,
+    "name": "Any_Found",
+    "rules": [
+     {
+      "conditionLogic": "and",
+      "conditions": [
+       {
+        "leftValueReference": "Get_Same_Company",
+        "operator": "IsNull",
+        "rightValue": {
+         "booleanValue": false
+        }
+       }
+      ],
+      "connector": {
+       "targetReference": "Loop_Leads"
+      },
+      "label": "Found",
+      "name": "Found"
+     }
+    ]
+   }
+  ],
+  "description": "When a lead becomes Unqualified, the other leads of its company do too, and each gets a completed task that says why.",
+  "environments": [
+   "Default"
+  ],
+  "formulas": [
+   {
+    "dataType": "String",
+    "expression": "\"Closed because another lead of \"&{!$Record.Company}&\" was closed.\"",
+    "name": "fDesc"
+   },
+   {
+    "dataType": "Date",
+    "expression": "TODAY()",
+    "name": "fToday"
+   }
+  ],
+  "interviewLabel": "Leads of one company {!$Flow.CurrentDateTime}",
+  "label": "Leads of one company",
+  "loops": [
+   {
+    "collectionReference": "Get_Same_Company",
+    "iterationOrder": "Asc",
+    "label": "Each lead",
+    "locationX": 950,
+    "locationY": 150,
+    "name": "Loop_Leads",
+    "nextValueConnector": {
+     "targetReference": "Build_Task"
+    },
+    "noMoreValuesConnector": {
+     "targetReference": "Mark_All"
+    }
+   }
+  ],
+  "processType": "AutoLaunchedFlow",
+  "recordCreates": [
+   {
+    "inputReference": "vTasks",
+    "label": "Create Tasks",
+    "locationX": 700,
+    "locationY": 300,
+    "name": "Create_Tasks"
+   }
+  ],
+  "recordLookups": [
+   {
+    "assignNullValuesIfNoRecordsFound": false,
+    "connector": {
+     "targetReference": "Any_Found"
+    },
+    "filterLogic": "and",
+    "filters": [
+     {
+      "field": "Company",
+      "operator": "EqualTo",
+      "value": {
+       "elementReference": "$Record.Company"
+      }
+     },
+     {
+      "field": "Status",
+      "operator": "NotEqualTo",
+      "value": {
+       "stringValue": "Unqualified"
+      }
+     },
+     {
+      "field": "Id",
+      "operator": "NotEqualTo",
+      "value": {
+       "elementReference": "$Record.Id"
+      }
+     },
+     {
+      "field": "IsConverted",
+      "operator": "EqualTo",
+      "value": {
+       "booleanValue": false
+      }
+     }
+    ],
+    "getFirstRecordOnly": false,
+    "label": "Get Other Leads of the Company",
+    "locationX": 450,
+    "locationY": 150,
+    "name": "Get_Same_Company",
+    "object": "Lead",
+    "queriedFields": [
+     "Id",
+     "OwnerId"
+    ],
+    "storeOutputAutomatically": true
+   }
+  ],
+  "recordUpdates": [
+   {
+    "connector": {
+     "targetReference": "Create_Tasks"
+    },
+    "filterLogic": "and",
+    "filters": [
+     {
+      "field": "Company",
+      "operator": "EqualTo",
+      "value": {
+       "elementReference": "$Record.Company"
+      }
+     },
+     {
+      "field": "Status",
+      "operator": "NotEqualTo",
+      "value": {
+       "stringValue": "Unqualified"
+      }
+     },
+     {
+      "field": "Id",
+      "operator": "NotEqualTo",
+      "value": {
+       "elementReference": "$Record.Id"
+      }
+     },
+     {
+      "field": "IsConverted",
+      "operator": "EqualTo",
+      "value": {
+       "booleanValue": false
+      }
+     }
+    ],
+    "inputAssignments": [
+     {
+      "field": "Status",
+      "value": {
+       "stringValue": "Unqualified"
+      }
+     }
+    ],
+    "label": "Mark Them",
+    "locationX": 450,
+    "locationY": 300,
+    "name": "Mark_All",
+    "object": "Lead"
+   }
+  ],
+  "start": {
+   "connector": {
+    "targetReference": "Get_Same_Company"
+   },
+   "doesRequireRecordChangedToMeetCriteria": true,
+   "filterLogic": "and",
+   "filters": [
+    {
+     "field": "Status",
+     "operator": "EqualTo",
+     "value": {
+      "stringValue": "Unqualified"
+     }
+    },
+    {
+     "field": "Company",
+     "operator": "IsNull",
+     "value": {
+      "booleanValue": false
+     }
+    }
+   ],
+   "locationX": 50,
+   "locationY": 0,
+   "object": "Lead",
+   "recordTriggerType": "CreateAndUpdate",
+   "triggerType": "RecordAfterSave"
+  },
+  "status": "Active",
+  "variables": [
+   {
+    "dataType": "SObject",
+    "isCollection": false,
+    "isInput": false,
+    "isOutput": false,
+    "name": "vTask",
+    "objectType": "Task"
+   },
+   {
+    "dataType": "SObject",
+    "isCollection": true,
+    "isInput": false,
+    "isOutput": false,
+    "name": "vTasks",
+    "objectType": "Task"
+   }
+  ]
+ },
+ "active": true,
+ "locked": true,
+ "lockReason": "This rule is part of the example and is fixed."
+}

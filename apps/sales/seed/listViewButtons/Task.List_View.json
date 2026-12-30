@@ -1,0 +1,12 @@
+{
+ "kind": "listViewButtons",
+ "name": "Task.List View",
+ "label": "Task List View",
+ "body": {
+  "object": "Task",
+  "standardButtons": [
+   "New"
+  ],
+  "customButtons": []
+ }
+}

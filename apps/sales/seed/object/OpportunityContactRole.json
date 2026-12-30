@@ -1,0 +1,18 @@
+{
+ "kind": "object",
+ "name": "OpportunityContactRole",
+ "label": "Contact Role",
+ "body": {
+  "label": "Contact Role",
+  "pluralLabel": "Contact Roles",
+  "keyPrefix": "00K",
+  "nameField": {
+   "label": "Contact Role",
+   "type": "Text",
+   "required": false
+  },
+  "icon": "standard:contact",
+  "enableSearch": false,
+  "hasOwner": false
+ }
+}

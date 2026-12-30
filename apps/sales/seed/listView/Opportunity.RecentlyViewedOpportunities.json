@@ -1,0 +1,18 @@
+{
+ "kind": "listView",
+ "name": "Opportunity.RecentlyViewedOpportunities",
+ "label": "Recently Viewed Opportunities",
+ "body": {
+  "label": "Recently Viewed Opportunities",
+  "filterScope": "RecentlyViewed",
+  "columns": [
+   "Name",
+   "Account.Name",
+   "Amount",
+   "CloseDate",
+   "StageName",
+   "Owner.Alias"
+  ],
+  "filters": []
+ }
+}
